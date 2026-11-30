@@ -2,8 +2,10 @@ import Layout from "@/components/layout/Layout";
 import HeroSection from "@/components/home/HeroSection";
 import StatsSection from "@/components/home/StatsSection";
 import AboutSection from "@/components/home/AboutSection";
+import ShowcaseSection from "@/components/home/ShowcaseSection";
 import FeaturedProjectsSection from "@/components/home/FeaturedProjectsSection";
 import WhyChooseSection from "@/components/home/WhyChooseSection";
+import BlueprintsSection from "@/components/home/BlueprintsSection";
 import ProcessSection from "@/components/home/ProcessSection";
 import QualitySection from "@/components/home/QualitySection";
 import GallerySection from "@/components/home/GallerySection";
@@ -25,8 +27,14 @@ export default function Home() {
           {/* SECTION 04: ABOUT SKY WORK CONSTRUCTION */}
           <AboutSection />
 
+          {/* CURATED RESIDENTIAL ARCHITECTURAL SHOWCASE (NEW IMAGES) */}
+          <ShowcaseSection />
+
           {/* SECTION 05: FEATURED PROJECTS */}
           <FeaturedProjectsSection onOpenEnquiry={onOpenEnquiry} />
+
+          {/* ARCHITECTURAL DRAWINGS & MASTER BLUEPRINTS */}
+          <BlueprintsSection />
 
           {/* SECTION 06: WHY CHOOSE SKY WORK */}
           <WhyChooseSection />
@@ -37,7 +45,7 @@ export default function Home() {
           {/* SECTION 08: CONSTRUCTION QUALITY */}
           <QualitySection />
 
-          {/* SECTION 09: IMAGE GALLERY */}
+          {/* SECTION 09: COMPLETE ARCHITECTURAL GALLERY */}
           <GallerySection />
 
           {/* SECTION 10: CUSTOMER TESTIMONIALS */}

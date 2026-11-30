@@ -35,7 +35,7 @@ export default function GallerySection() {
               Architectural <span className="text-brand-600">Gallery.</span>
             </h2>
             <p className="text-base text-slate-600">
-              Explore actual project elevations, master plans, floor layouts, and construction precision from our Bhubaneswar developments.
+              Explore all actual project elevations, community layouts, floor plans, and construction photographs from our Bhubaneswar developments.
             </p>
           </div>
 
@@ -57,13 +57,13 @@ export default function GallerySection() {
           </div>
         </div>
 
-        {/* Gallery Grid */}
+        {/* Gallery Grid - Displaying ALL filtered items */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredItems.slice(0, 6).map((item, idx) => (
+          {filteredItems.map((item, idx) => (
             <div
               key={item.id}
               onClick={() => handleOpenLightbox(idx)}
-              className="group relative h-72 rounded-2xl overflow-hidden cursor-pointer bg-slate-900 shadow-md hover:shadow-xl transition-all duration-300"
+              className="group relative h-72 sm:h-80 rounded-2xl overflow-hidden cursor-pointer bg-slate-900 shadow-md hover:shadow-2xl hover:shadow-brand-500/10 transition-all duration-300 border border-slate-200/60 hover:-translate-y-1"
             >
               <Image
                 src={item.image}
@@ -71,38 +71,53 @@ export default function GallerySection() {
                 fill
                 className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
 
               {/* Tag pill */}
               <div className="absolute top-4 left-4">
-                <span className="text-[11px] font-bold text-white bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
+                <span className="text-[11px] font-bold text-white bg-black/50 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
                   {item.category}
                 </span>
               </div>
 
               {/* Expand Icon */}
-              <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                 <Maximize2 className="w-4 h-4" />
               </div>
 
               {/* Bottom Caption */}
               <div className="absolute bottom-4 left-4 right-4 text-white space-y-1">
-                <h4 className="text-sm font-bold text-white group-hover:text-brand-300 transition-colors">
+                <div className="text-xs font-bold text-brand-300 uppercase tracking-wider">
+                  {item.project}
+                </div>
+                <h4 className="text-sm sm:text-base font-bold text-white group-hover:text-brand-200 transition-colors line-clamp-1">
                   {item.title}
                 </h4>
-                <p className="text-xs text-slate-300 line-clamp-1">{item.project}</p>
+                {item.desc && (
+                  <p className="text-xs text-slate-300 line-clamp-2">
+                    {item.desc}
+                  </p>
+                )}
               </div>
             </div>
           ))}
         </div>
 
-        {/* View Full Gallery Link */}
-        <div className="mt-12 text-center">
+        {/* Lightbox Information Bar */}
+        <div className="mt-12 p-6 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div>
+            <h4 className="text-sm font-bold text-slate-900">
+              Interactive Full-Screen View Available
+            </h4>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Click any image card above to launch high-resolution architectural inspection with next/previous controls.
+            </p>
+          </div>
           <Link
             href="/gallery"
-            className="inline-flex items-center space-x-2 bg-slate-900 hover:bg-brand-600 text-white font-bold px-7 py-3 rounded-xl text-sm transition-colors duration-300 shadow-md"
+            className="inline-flex items-center space-x-2 bg-slate-900 hover:bg-brand-600 text-white font-bold px-6 py-2.5 rounded-xl text-xs transition-colors duration-300 shadow-sm shrink-0"
           >
-            <span>Open Complete Gallery & Floor Plans</span>
+            <span>Open Dedicated Gallery Page</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

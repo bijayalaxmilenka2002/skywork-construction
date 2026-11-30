@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Compass, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, ShieldCheck, Home } from "lucide-react";
 import { COMPANY_INFO } from "@/data/companyData";
 
 export default function AboutSection() {
@@ -8,36 +8,49 @@ export default function AboutSection() {
     <section className="py-24 bg-slate-50/60 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: Architectural Photo with Floating Badge */}
+          {/* Left Column: Multi-Image Architectural Showcase */}
           <div className="lg:col-span-6 relative">
-            <div className="relative h-[440px] sm:h-[520px] w-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-900">
+            {/* Primary Main Image: Skywork Gravity Villa */}
+            <div className="relative h-[420px] sm:h-[480px] w-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-900 group">
               <Image
                 src="/images/projects/skywork-gravity-villa.png"
                 alt="Skywork Gravity Villa - Sky Work Construction"
                 fill
-                className="object-cover object-center hover:scale-105 transition-transform duration-700"
+                className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
+              <div className="absolute bottom-4 left-4 text-white text-xs font-semibold bg-black/40 backdrop-blur-md px-3 py-1 rounded-lg border border-white/15">
+                Duplex Villa Front Elevation • Bhubaneswar
+              </div>
             </div>
 
-            {/* Floating Experience Badge */}
-            <div className="absolute -bottom-6 -right-4 sm:bottom-8 sm:-right-8 bg-white p-5 sm:p-6 rounded-2xl shadow-2xl border border-slate-100 max-w-xs animate-in fade-in duration-500">
-              <div className="flex items-center space-x-3">
-                <div className="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold text-xl">
-                  SW
+            {/* Secondary Inset Image: Living Interior Aesthetic */}
+            <div className="absolute -bottom-8 -right-4 sm:-bottom-10 sm:-right-8 w-48 sm:w-60 h-44 sm:h-52 rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-slate-900 hidden sm:block">
+              <Image
+                src="/images/gallery/gallery-thumb-1.png"
+                alt="Sky Work Modern Interior Living Room"
+                fill
+                className="object-cover object-center hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+              <div className="absolute bottom-2 left-3 right-3 text-white text-[11px] font-bold">
+                Spacious Living Interiors
+              </div>
+            </div>
+
+            {/* Experience Floating Badge */}
+            <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-lg border border-slate-100 flex items-center space-x-2.5">
+              <div className="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center font-bold text-xs">
+                SW
+              </div>
+              <div>
+                <div className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">
+                  Bhubaneswar, Odisha
                 </div>
-                <div>
-                  <div className="text-xs uppercase tracking-wider text-slate-400 font-bold">
-                    Odisha Real Estate
-                  </div>
-                  <div className="text-sm font-extrabold text-slate-900">
-                    Bhubaneswar, India
-                  </div>
+                <div className="text-xs font-extrabold text-slate-900">
+                  Trusted Real Estate Partner
                 </div>
               </div>
-              <p className="text-xs text-slate-500 mt-2.5 pt-2 border-t border-slate-100">
-                Ethical construction & transparent property development.
-              </p>
             </div>
           </div>
 
@@ -70,8 +83,8 @@ export default function AboutSection() {
               ))}
             </div>
 
-            {/* Learn More Action Button */}
-            <div className="pt-4">
+            {/* Action Buttons */}
+            <div className="pt-4 flex items-center space-x-4">
               <Link
                 href="/about"
                 className="inline-flex items-center space-x-2.5 bg-slate-900 hover:bg-brand-600 text-white font-bold px-7 py-3.5 rounded-xl text-sm transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5"

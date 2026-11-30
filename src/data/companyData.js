@@ -123,10 +123,12 @@ export const PROJECTS = [
     coordinates: "20.2185° N, 85.7482° E",
     builtUpArea: "2,850 sq. ft. Total (Ground: 1,325 sq. ft. + First: 1,325 sq. ft. + Rooftop: 200 sq. ft.)",
     configuration: "4 BHK Duplex + Private Lawn + Double Car Porch + Terrace Gazebo",
-    featuredImage: "/images/projects/cloud-elite-render.png",
+    featuredImage: "/images/showcase/skywork-showcase-4.jpg",
     gallery: [
+      "/images/showcase/skywork-showcase-4.jpg",
+      "/images/showcase/skywork-showcase-1.jpg",
+      "/images/showcase/skywork-showcase-2.jpg",
       "/images/projects/cloud-elite-render.png",
-      "/images/projects/construction-quality-hero.png",
       "/images/gallery/gallery-thumb-1.png",
       "/images/gallery/gallery-thumb-2.png"
     ],
@@ -204,8 +206,11 @@ export const PROJECTS = [
     coordinates: "20.2198° N, 85.7390° E",
     builtUpArea: "1,350 sq. ft. Built-up per Villa",
     configuration: "2+2 BHK Duplex Villas across Block A & Block B",
-    featuredImage: "/images/projects/skywork-gravity-villa.png",
+    featuredImage: "/images/showcase/skywork-showcase-2.jpg",
     gallery: [
+      "/images/showcase/skywork-showcase-2.jpg",
+      "/images/showcase/skywork-showcase-3.jpg",
+      "/images/showcase/skywork-showcase-5.jpg",
       "/images/projects/skywork-gravity-villa.png",
       "/images/projects/skywork-gravity-exterior.png",
       "/images/projects/skywork-gravity-community.png",
@@ -283,8 +288,9 @@ export const PROJECTS = [
     coordinates: "20.3520° N, 85.8012° E",
     builtUpArea: "1,150 – 1,620 sq. ft.",
     configuration: "2 & 3 BHK Luxury Apartments with Private Sun Decks",
-    featuredImage: "/images/projects/construction-quality-hero.png",
+    featuredImage: "/images/showcase/skywork-showcase-3.jpg",
     gallery: [
+      "/images/showcase/skywork-showcase-3.jpg",
       "/images/projects/construction-quality-hero.png",
       "/images/gallery/gallery-thumb-1.png",
       "/images/projects/cloud-elite-render.png"
@@ -343,8 +349,10 @@ export const PROJECTS = [
     coordinates: "20.3610° N, 85.8230° E",
     builtUpArea: "2,200 – 3,100 sq. ft.",
     configuration: "3 & 4 BHK Duplex / Triplex Custom Villas",
-    featuredImage: "/images/projects/skywork-gravity-exterior.png",
+    featuredImage: "/images/showcase/skywork-showcase-1.jpg",
     gallery: [
+      "/images/showcase/skywork-showcase-1.jpg",
+      "/images/showcase/skywork-showcase-5.jpg",
       "/images/projects/skywork-gravity-exterior.png",
       "/images/projects/skywork-gravity-villa.png",
       "/images/gallery/gallery-thumb-2.png"
@@ -402,8 +410,9 @@ export const PROJECTS = [
     coordinates: "20.2642° N, 85.7725° E",
     builtUpArea: "750 – 1,350 sq. ft.",
     configuration: "1, 2 & 3 BHK Homes with Premium Essentials",
-    featuredImage: "/images/projects/skywork-gravity-community.png",
+    featuredImage: "/images/showcase/skywork-showcase-6.jpg",
     gallery: [
+      "/images/showcase/skywork-showcase-6.jpg",
       "/images/projects/skywork-gravity-community.png",
       "/images/gallery/gallery-thumb-1.png",
       "/images/projects/construction-quality-hero.png"
@@ -478,6 +487,56 @@ export const TESTIMONIALS = [
 ];
 
 export const GALLERY_ITEMS = [
+  // 6 New WhatsApp Images from the images/ folder
+  {
+    id: 101,
+    title: "Luxury Duplex Facade at Dusk",
+    category: "Exterior",
+    image: "/images/showcase/skywork-showcase-1.jpg",
+    project: "Sky Villas",
+    desc: "Architectural evening exterior illumination showcasing warm accent lights, modern geometric pergolas, and double car porch."
+  },
+  {
+    id: 102,
+    title: "Modern Contemporary Duplex Elevation",
+    category: "Exterior",
+    image: "/images/showcase/skywork-showcase-2.jpg",
+    project: "Skywork Gravity",
+    desc: "G+1 luxury duplex villa with natural wood finish paneling, glass railings, and expansive floor-to-ceiling windows."
+  },
+  {
+    id: 103,
+    title: "Gated Villa Avenue & Landscaped Entrance",
+    category: "Project Highlights",
+    image: "/images/showcase/skywork-showcase-3.jpg",
+    project: "Sky Greens",
+    desc: "Lush green landscaped front lawn and stone-paved driveway leading to private residential duplex retreat."
+  },
+  {
+    id: 104,
+    title: "Cloud Elite Daylight Architectural Elevation",
+    category: "Exterior",
+    image: "/images/showcase/skywork-showcase-4.jpg",
+    project: "Cloud Elite",
+    desc: "Vibrant daylight perspective of 4 BHK luxury duplex with rooftop garden living, just 50m from NH-16."
+  },
+  {
+    id: 105,
+    title: "Contemporary Villa Side Elevation & Balconies",
+    category: "Exterior",
+    image: "/images/showcase/skywork-showcase-5.jpg",
+    project: "Sky Villas",
+    desc: "Sleek architectural lines with stone textures, designer louvers, and private master bedroom sit-out balcony."
+  },
+  {
+    id: 106,
+    title: "Sky Habitat Modern Residential Horizon",
+    category: "Project Highlights",
+    image: "/images/showcase/skywork-showcase-6.jpg",
+    project: "Sky Habitat",
+    desc: "Harmonious blend of sustainable architectural engineering, manicured shrubs, and Vastu-compliant layout."
+  },
+  // Existing verified renders & plans
   {
     id: 1,
     title: "Skywork Gravity Duplex Villa Elevation",

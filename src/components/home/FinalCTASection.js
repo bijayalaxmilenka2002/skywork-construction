@@ -9,10 +9,10 @@ export default function FinalCTASection({ onOpenEnquiry }) {
       {/* Background Architectural Photo with Luxury Vignette */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/projects/skywork-gravity-exterior.png"
-          alt="Sky Work Construction Bhubaneswar"
+          src="/images/showcase/skywork-showcase-1.jpg"
+          alt="Sky Work Construction Bhubaneswar Luxury Residence"
           fill
-          className="object-cover object-center opacity-25"
+          className="object-cover object-center opacity-30"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/80 to-navy-900/90" />
       </div>
