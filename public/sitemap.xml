@@ -1,52 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://skyworkconstruction.com/</loc>
+    <loc>https://skywork-construction.vercel.app/</loc>
+    <lastmod>2026-12-02</lastmod>
     <priority>1.0</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://skyworkconstruction.com/about</loc>
+    <loc>https://skywork-construction.vercel.app/about</loc>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://skyworkconstruction.com/projects</loc>
+    <loc>https://skywork-construction.vercel.app/projects</loc>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.9</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://skyworkconstruction.com/projects/cloud-elite</loc>
+    <loc>https://skywork-construction.vercel.app/projects/cloud-elite</loc>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.9</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://skyworkconstruction.com/projects/skywork-gravity</loc>
+    <loc>https://skywork-construction.vercel.app/projects/skywork-gravity</loc>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.9</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://skyworkconstruction.com/projects/sky-greens</loc>
+    <loc>https://skywork-construction.vercel.app/projects/sky-greens</loc>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://skyworkconstruction.com/projects/sky-villas</loc>
+    <loc>https://skywork-construction.vercel.app/projects/sky-villas</loc>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://skyworkconstruction.com/projects/sky-habitat</loc>
+    <loc>https://skywork-construction.vercel.app/projects/sky-habitat</loc>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://skyworkconstruction.com/gallery</loc>
+    <loc>https://skywork-construction.vercel.app/gallery</loc>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://skyworkconstruction.com/contact</loc>
+    <loc>https://skywork-construction.vercel.app/contact</loc>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>

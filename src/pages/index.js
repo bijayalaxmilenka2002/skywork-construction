@@ -1,60 +1,52 @@
 import Layout from "@/components/layout/Layout";
 import HeroSection from "@/components/home/HeroSection";
-import StatsSection from "@/components/home/StatsSection";
-import AboutSection from "@/components/home/AboutSection";
-import ShowcaseSection from "@/components/home/ShowcaseSection";
-import FeaturedProjectsSection from "@/components/home/FeaturedProjectsSection";
-import WhyChooseSection from "@/components/home/WhyChooseSection";
-import BlueprintsSection from "@/components/home/BlueprintsSection";
-import ProcessSection from "@/components/home/ProcessSection";
-import QualitySection from "@/components/home/QualitySection";
+import TrustStripSection from "@/components/home/TrustStripSection";
+import CloudElitePinnedSection from "@/components/home/CloudElitePinnedSection";
+import AllProjectsSection from "@/components/home/AllProjectsSection";
+import WhySkyWorkSection from "@/components/home/WhySkyWorkSection";
+import BuyingTimelineSection from "@/components/home/BuyingTimelineSection";
+import ConstructionProgressSection from "@/components/home/ConstructionProgressSection";
 import GallerySection from "@/components/home/GallerySection";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
-import FinalCTASection from "@/components/home/FinalCTASection";
 import EnquirySection from "@/components/home/EnquirySection";
 
 export default function Home() {
   return (
-    <Layout>
+    <Layout
+      transparentHeader
+      withPreloader
+      description="Sky Work Construction — Bhubaneswar's Trusted Housing Partner. Explore Cloud Elite 4 BHK duplexes in Janla, Skywork Gravity duplex villas in Gohira Chak, Sky Greens, Sky Villas, and Sky Habitat."
+    >
       {({ onOpenEnquiry }) => (
         <>
-          {/* SECTION 02: HERO SECTION */}
+          {/* 2. Hero */}
           <HeroSection onOpenEnquiry={onOpenEnquiry} />
 
-          {/* SECTION 03: COMPANY STATISTICS */}
-          <StatsSection />
+          {/* 3. Trust Strip */}
+          <TrustStripSection />
 
-          {/* SECTION 04: ABOUT SKY WORK CONSTRUCTION */}
-          <AboutSection />
+          {/* 4. Featured Project: Cloud Elite (Pinned Scroll Sequence, Shown Once) */}
+          <CloudElitePinnedSection onOpenEnquiry={onOpenEnquiry} />
 
-          {/* CURATED RESIDENTIAL ARCHITECTURAL SHOWCASE (NEW IMAGES) */}
-          <ShowcaseSection />
+          {/* 5. All Projects */}
+          <AllProjectsSection />
 
-          {/* SECTION 05: FEATURED PROJECTS */}
-          <FeaturedProjectsSection onOpenEnquiry={onOpenEnquiry} />
+          {/* 6. Why Sky Work */}
+          <WhySkyWorkSection />
 
-          {/* ARCHITECTURAL DRAWINGS & MASTER BLUEPRINTS */}
-          <BlueprintsSection />
+          {/* 7. How Buying Works (5-Step Horizontal Timeline) */}
+          <BuyingTimelineSection />
 
-          {/* SECTION 06: WHY CHOOSE SKY WORK */}
-          <WhyChooseSection />
+          {/* 8. Construction Progress */}
+          <ConstructionProgressSection />
 
-          {/* SECTION 07: OUR 6-D CONSTRUCTION PROCESS */}
-          <ProcessSection />
-
-          {/* SECTION 08: CONSTRUCTION QUALITY */}
-          <QualitySection />
-
-          {/* SECTION 09: COMPLETE ARCHITECTURAL GALLERY */}
+          {/* Floating Masonry Gallery */}
           <GallerySection />
 
-          {/* SECTION 10: CUSTOMER TESTIMONIALS */}
+          {/* 9. Testimonials */}
           <TestimonialsSection />
 
-          {/* SECTION 11: FINAL CALL TO ACTION */}
-          <FinalCTASection onOpenEnquiry={onOpenEnquiry} />
-
-          {/* SECTION 12: CONTACT / ENQUIRY FORM */}
+          {/* 10. Enquiry Section */}
           <EnquirySection />
         </>
       )}

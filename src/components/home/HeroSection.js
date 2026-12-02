@@ -1,158 +1,179 @@
-import Image from "next/image";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, Calendar, ShieldCheck, MapPin, Award, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Calendar, ArrowDown, ShieldCheck } from "lucide-react";
 import { COMPANY_INFO } from "@/data/companyData";
+import { initHeroAntiGravity } from "@/utils/animations";
 
 export default function HeroSection({ onOpenEnquiry }) {
-  const previewCards = [
-    {
-      title: "Cloud Elite",
-      subtitle: "4 BHK Duplex with Rooftop Garden",
-      location: "50m from NH-16, Janla",
-      image: "/images/projects/cloud-elite-render.png",
-      href: "/projects/cloud-elite"
-    },
-    {
-      title: "Skywork Gravity",
-      subtitle: "16 Exclusive Duplex Villas",
-      location: "Gohira Chak, Janla",
-      image: "/images/projects/skywork-gravity-villa.png",
-      href: "/projects/skywork-gravity"
-    },
-    {
-      title: "Gated Community",
-      subtitle: "30-Ft Internal Avenue & Clubhouse",
-      location: "Janla Corridor",
-      image: "/images/projects/skywork-gravity-community.png",
-      href: "/projects/skywork-gravity"
-    }
-  ];
+  const heroRef = useRef(null);
+
+  useEffect(() => {
+    const cleanup = initHeroAntiGravity(heroRef.current);
+    return () => {
+      if (cleanup) cleanup();
+    };
+  }, []);
+
+  const headlineWords = COMPANY_INFO.heroHeadline.split(" ");
 
   return (
-    <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-navy-900 text-white">
-      {/* Background Architectural Image with Luxury Vignette */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/images/projects/cloud-elite-render.png"
-          alt="Sky Work Construction Modern Architectural Villa"
-          fill
-          priority
-          className="object-cover object-center scale-105"
+    <section
+      ref={heroRef}
+      className="relative min-h-[100svh] flex items-center overflow-hidden bg-navy text-white pt-24 pb-20 lg:pt-28 lg:pb-24"
+    >
+      {/* Background Architectural Image with Slow Scroll Parallax */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <img
+          data-hero-bg
+          src="/images/optimized/cloud-elite-hero.webp"
+          alt="Cloud Elite 4 BHK Duplex Architecture by Sky Work Construction in Bhubaneswar"
+          width={1600}
+          height={893}
+          fetchPriority="high"
+          className="w-full h-[115%] -top-[5%] relative object-cover object-center"
         />
-        {/* Layered dark gradients for contrast and luxury mood */}
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-900/95 via-navy-900/85 to-navy-900/50" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-transparent to-black/40" />
+        {/* Soft Navy Gradient Overlay for WCAG AA Text Contrast */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/80 to-navy/45"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-navy/60"
+        />
       </div>
 
-      {/* Decorative Grid Lines */}
-      <div className="absolute inset-0 bg-grid-pattern-dark pointer-events-none opacity-20" />
+      {/* 4 Translucent Anti-Gravity Cloud / Shape Layers */}
+      <div
+        aria-hidden="true"
+        data-cloud-layer
+        data-mouse-depth="10"
+        className="pointer-events-none absolute -top-24 -left-16 w-[440px] h-[220px] rounded-full bg-white/10 blur-3xl z-0"
+      />
+      <div
+        aria-hidden="true"
+        data-cloud-layer
+        data-mouse-depth="-14"
+        className="pointer-events-none absolute top-1/4 right-[-80px] w-[520px] h-[260px] rounded-full bg-gold/15 blur-3xl z-0"
+      />
+      <div
+        aria-hidden="true"
+        data-cloud-layer
+        data-mouse-depth="12"
+        className="pointer-events-none absolute bottom-12 left-1/4 w-[380px] h-[180px] rounded-full bg-navy-700/40 blur-3xl z-0"
+      />
+      <div
+        aria-hidden="true"
+        data-cloud-layer
+        data-mouse-depth="-8"
+        className="pointer-events-none hidden lg:block absolute top-1/3 left-1/2 w-[300px] h-[140px] rounded-full bg-white/5 blur-2xl z-0"
+      />
 
-      {/* Hero Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24 w-full">
+      {/* Hero Foreground Content */}
+      <div className="container-arch relative z-10 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left 7 Columns: Hero Text & CTAs */}
-          <div className="lg:col-span-7 space-y-7">
-            {/* Label Badge */}
-            <div className="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-brand-300 text-xs font-bold uppercase tracking-widest">
-              <span className="w-2 h-2 rounded-full bg-brand-400 animate-pulse" />
-              <span>SKY WORK CONSTRUCTION</span>
-              <span className="text-white/40">•</span>
-              <span className="text-slate-200">BHUBANESWAR</span>
+          {/* Left 8 Columns: Single H1 & CTAs */}
+          <div className="lg:col-span-8 space-y-6">
+            <div data-hero-fade className="eyebrow text-gold flex items-center gap-3">
+              <span className="w-8 h-[1.5px] bg-gold inline-block" />
+              <span>{COMPANY_INFO.eyebrow}</span>
             </div>
 
-            {/* Main Master Heading */}
-            <div className="space-y-2">
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08]">
-                Building Homes. <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 via-brand-400 to-white">
-                  Creating Legacies.
+            {/* Mask-Reveal Headline Words Rising from y:+60 */}
+            <h1 className="font-display font-semibold tracking-tight text-white">
+              {headlineWords.map((word, idx) => (
+                <span key={idx} className="inline-block overflow-hidden mr-[0.26em] align-bottom">
+                  <span data-hero-word className="inline-block">
+                    {word}
+                  </span>
                 </span>
-              </h1>
-              <p className="text-xs sm:text-sm font-semibold tracking-wider text-brand-200 uppercase pt-1">
-                Bhubaneswar’s Trusted Housing Partner
-              </p>
-            </div>
+              ))}
+            </h1>
 
-            {/* Supporting Description */}
-            <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-xl">
-              We create thoughtfully designed residential spaces that bring together quality construction, modern architecture and comfortable living.
+            <p
+              data-hero-fade
+              className="text-base sm:text-lg text-white/85 max-w-xl leading-relaxed"
+            >
+              {COMPANY_INFO.heroSupport}
             </p>
 
-            {/* Action CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-              <Link
-                href="/projects"
-                className="inline-flex items-center justify-center space-x-3 bg-brand-600 hover:bg-brand-500 text-white font-bold px-8 py-4 rounded-xl text-base shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 transition-all duration-300 hover:-translate-y-0.5 group"
+            {/* Primary & Secondary CTAs */}
+            <div
+              data-hero-fade
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2"
+            >
+              <a
+                href="#all-projects"
+                data-magnetic
+                className="btn-gold-shine inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-pill text-sm font-bold shadow-soft transition-all duration-300"
               >
-                <span>Explore Our Projects</span>
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Link>
+                <span>View Projects</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
 
               <button
+                type="button"
+                data-magnetic
                 onClick={() => onOpenEnquiry()}
-                className="inline-flex items-center justify-center space-x-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/25 backdrop-blur-md font-semibold px-7 py-4 rounded-xl text-base transition-all duration-300 hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-pill text-sm font-semibold text-white border border-white/30 bg-white/10 hover:bg-white/20 backdrop-blur-md transition-all duration-300"
               >
-                <Calendar className="w-5 h-5 text-brand-300" />
-                <span>Book a Site Visit</span>
+                <Calendar className="w-4 h-4 text-gold" />
+                <span>Book Site Visit</span>
               </button>
-            </div>
-
-            {/* Micro trust cues */}
-            <div className="pt-6 border-t border-white/15 grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs text-slate-300">
-              <div className="flex items-center space-x-2">
-                <ShieldCheck className="w-4 h-4 text-brand-400 shrink-0" />
-                <span>100% Clear Titles</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <MapPin className="w-4 h-4 text-brand-400 shrink-0" />
-                <span>NH-16 Prime Hubs</span>
-              </div>
-              <div className="hidden sm:flex items-center space-x-2">
-                <Award className="w-4 h-4 text-brand-400 shrink-0" />
-                <span>Vastu Compliant</span>
-              </div>
             </div>
           </div>
 
-          {/* Right 5 Columns: Interactive Featured Preview Cards */}
-          <div className="lg:col-span-5 hidden md:flex flex-col space-y-4">
-            <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1 flex items-center justify-between">
-              <span>FEATURED DEVELOPMENTS</span>
-              <span className="text-brand-400">BHUBANESWAR</span>
-            </div>
+          {/* Right 4 Columns: Floating Anti-Gravity CTA / Info Card */}
+          <div className="lg:col-span-4" data-hero-fade>
+            <div
+              data-float
+              data-mouse-depth="12"
+              className="bg-sand text-ink rounded-card p-6 shadow-lift border border-line space-y-4 max-w-sm lg:ml-auto"
+            >
+              <div className="flex items-center justify-between border-b border-line pb-3">
+                <span className="eyebrow text-navy-700 text-[11px]">Featured Release</span>
+                <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-pill bg-navy text-white">
+                  Ongoing
+                </span>
+              </div>
 
-            {previewCards.map((card, idx) => (
-              <Link
-                key={idx}
-                href={card.href}
-                className="group flex items-center p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 backdrop-blur-md transition-all duration-300 hover:-translate-x-1 hover:border-brand-400"
+              <div>
+                <h2 className="font-display text-2xl font-semibold text-navy">
+                  Cloud Elite
+                </h2>
+                <p className="text-xs text-muted mt-1 leading-relaxed">
+                  4 BHK Duplexes • 50m from NH-16 • Rooftop Garden Living, Janla
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2 text-xs text-success font-semibold pt-1">
+                <ShieldCheck className="w-4 h-4 shrink-0" />
+                <span>Vastu Compliant • Clear Titles</span>
+              </div>
+
+              <a
+                href="#cloud-elite"
+                className="inline-flex items-center justify-between w-full pt-3 border-t border-line text-xs font-bold text-navy hover:text-navy-700 transition-colors group"
               >
-                <div className="relative h-20 w-24 rounded-xl overflow-hidden shrink-0 border border-white/20">
-                  <Image
-                    src={card.image}
-                    alt={card.title}
-                    fill
-                    className="object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                </div>
-                <div className="ml-4 flex-1">
-                  <h4 className="text-sm font-bold text-white group-hover:text-brand-300 transition-colors">
-                    {card.title}
-                  </h4>
-                  <p className="text-xs text-slate-300 line-clamp-1">
-                    {card.subtitle}
-                  </p>
-                  <p className="text-[11px] text-brand-400 mt-1 flex items-center space-x-1">
-                    <MapPin className="w-3 h-3" />
-                    <span>{card.location}</span>
-                  </p>
-                </div>
-                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-white group-hover:translate-x-1 transition-all mr-2" />
-              </Link>
-            ))}
+                <span>Explore Cloud Elite</span>
+                <ArrowRight className="w-4 h-4 text-gold group-hover:translate-x-1 transition-transform" />
+              </a>
+            </div>
           </div>
         </div>
       </div>
+
+      {/* Slow Scroll-Down Indicator */}
+      <a
+        href="#trust-strip"
+        aria-label="Scroll down to company credentials"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden sm:flex flex-col items-center gap-1.5 text-white/70 hover:text-gold transition-colors"
+      >
+        <span className="text-[10px] uppercase tracking-[0.2em] font-semibold">
+          Scroll
+        </span>
+        <ArrowDown className="w-4 h-4 animate-bounce" />
+      </a>
     </section>
   );
 }

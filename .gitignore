@@ -37,3 +37,5 @@ next-env.d.ts
 # Temporary scraper and raw download assets
 /downloaded_assets/
 *.log
+
+.vercel

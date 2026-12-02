@@ -1,61 +1,85 @@
-# Sky Work Construction — Website UI/UX Redesign
+# Sky Work Construction — Anti-Gravity Website
 
-A complete, modern residential construction and property development web application for **Sky Work Construction** (Bhubaneswar, Odisha).
-
-> **Tagline:** Building Homes. Creating Legacies.  
-> **Source Website:** [skyworkconstruction.com](https://skyworkconstruction.com/)  
-> **Headquarters:** Plot No-1220, Satya Vihar, Rasulgarh, Bhubaneswar - 751010, Odisha
+**Concept:** *ANTI-GRAVITY — Homes that rise above the ordinary.*  
+**Tagline:** `Your Legacy Begins`  
+**Stack:** Next.js 14 (SSG) · React 18 · Tailwind CSS · GSAP + ScrollTrigger (`3.12.5`) · Lenis (`1.1.18`) · Lucide SVG Icons
 
 ---
 
-## 🌟 Key Features
+## 1. Folder Structure
 
-- **Modern Architectural Luxury Design System:** Direct logo-extracted palette (`#3A82F6` sky blue, `#070B14` midnight navy, `#0F172A` charcoal, neutral slate, off-white).
-- **Typography:** Manrope (Display & Headings) + Inter (Body & UI).
-- **100% Preserved Verified Content:** Genuine company data, 6-D process, project specifications, phone numbers, and addresses.
-- **Projects Portfolio & Detail Pages:**
-  - **Cloud Elite (Janla, Bhubaneswar):** Ultra-spacious 4 BHK duplexes with rooftop garden living, interactive floor plan level switcher (Ground, First, Rooftop), and full specifications.
-  - **Skywork Gravity (Gohira Chak, Bhubaneswar):** 16 exclusive duplex villas across Block A & Block B with community master layout.
-  - **Sky Greens, Sky Villas, Sky Habitat:** Completed and upcoming residential communities.
-- **Architectural Gallery:** Categorized media showcase with an interactive lightbox modal.
-- **Contact & Enquiry Flow:** Interactive booking forms with 10-digit Indian mobile validation, project selectors, and direct WhatsApp routing (`+91 99388 05566`).
-- **Responsive & Accessible:** Flawless layout across Desktop, Laptop, Tablet, and Mobile devices.
-- **SEO Ready:** Complete metadata, Open Graph tags, `sitemap.xml`, and `robots.txt`.
+```text
+public/
+├── documents/Cloud-Elite-Brochure.pdf      # Gated brochure PDF
+├── images/
+│   ├── og-cover.jpg                        # 1200x630 full-colour Open Graph image
+│   └── optimized/*.webp                    # WebP architectural & site images
+├── robots.txt
+└── sitemap.xml
+src/
+├── components/
+│   ├── home/
+│   │   ├── HeroSection.js                  # Mask-reveal H1, cloud drift, mouse parallax
+│   │   ├── TrustStripSection.js            # ORERA block & animated counters
+│   │   ├── CloudElitePinnedSection.js      # GSAP pinned scroll showcase + brochure gate
+│   │   ├── AllProjectsSection.js           # Filterable project cards (Ongoing/Upcoming/Completed)
+│   │   ├── WhySkyWorkSection.js            # 4 proof tiles
+│   │   ├── BuyingTimelineSection.js        # 5-step SVG stroke-dashoffset timeline
+│   │   ├── ConstructionProgressSection.js  # Dated site progress cards
+│   │   ├── GallerySection.js               # 3-column floating parallax masonry + Lightbox
+│   │   ├── TestimonialsSection.js          # Verified resident reviews + Google link
+│   │   └── EnquirySection.js               # +91 validation, honeypot, WhatsApp & map
+│   ├── layout/
+│   │   ├── Header.js                       # Transparent-to-navy, hide-on-scroll-down
+│   │   ├── Footer.js                       # Single footer with RERA, links, social
+│   │   └── Layout.js
+│   ├── seo/SeoHead.js                      # Canonical, 1200x630 OG, Organization & Residence JSON-LD
+│   └── ui/
+│       ├── BrochureGateModal.js            # Name + +91 phone gate for brochure download
+│       ├── EnquiryModal.js                 # Site visit modal with +91 validation & honeypot
+│       ├── LightboxModal.js                # Keyboard-accessible full-screen image viewer
+│       ├── MobileActionBar.js              # Mobile sticky bar: Call | WhatsApp | Enquire
+│       ├── Preloader.js                    # Skippable <=1s logo rising preloader
+│       └── ProjectCard.js                  # -12px hover lift + extending gold underline arrow
+├── data/companyData.js                     # Centralized content & [PLACEHOLDER] tokens
+├── pages/
+│   ├── _app.js, _document.js, index.js, about.js, gallery.js, contact.js, 404.js
+│   └── projects/[slug].js, projects/index.js
+├── styles/
+│   ├── tokens.css                          # Design system CSS variables
+│   └── globals.css                         # Base styles, clamp() typography & shine utilities
+└── utils/
+    ├── animations.js                       # Commented GSAP + ScrollTrigger + Lenis controller
+    └── analytics.js                        # Event dispatcher (call, WhatsApp, brochure, form)
+```
 
 ---
 
-## 🛠️ Tech Stack
+## 2. How to Swap `[PLACEHOLDER]` Values
 
-- **Framework:** [Next.js 14](https://nextjs.org/) (Pages Router with Static Site Generation)
-- **Styling:** [Tailwind CSS 3](https://tailwindcss.com/)
-- **Icons:** [Lucide React](https://lucide.dev/)
-- **Components & UI:** Responsive glassmorphism navigation, dynamic modals, and interactive sliders.
+All placeholders live in **`src/data/companyData.js`**:
+
+1. **ORERA Registration Numbers:**
+   - Replace `COMPANY_INFO.reraNumber` (`[ORERA-REG-PLACEHOLDER]`).
+   - Replace `CLOUD_ELITE_FEATURED.reraNumber` and each project's `reraNumber` (`[RERA NO. PLACEHOLDER]`).
+2. **Verified Statistics:**
+   - Update `TRUST_STRIP_STATS` (`numericTarget` and `label`) with exact company numbers.
+3. **Starting Prices:**
+   - Replace `CLOUD_ELITE_FEATURED.startingPrice` and each project's `startingPrice` (`[PRICE PLACEHOLDER]`).
+4. **Phone Number & WhatsApp:**
+   - Update `COMPANY_INFO.phone` and `COMPANY_INFO.whatsapp` (used everywhere consistently).
+5. **Images & Google Maps:**
+   - Drop updated `.webp` renders into `public/images/optimized/` and update paths in `companyData.js`.
+   - Update `CLOUD_ELITE_FEATURED.mapEmbedUrl` or the Rasulgarh iframe URL in `EnquirySection.js` with exact Google Maps embed coordinates.
 
 ---
 
-## 🚀 Getting Started
+## 3. Running & Deploying
 
-### 1. Install dependencies
 ```bash
 npm install
+npm run dev      # Local preview at http://localhost:3000
+npm run build    # Production static + SSG verification
 ```
 
-### 2. Run the development server
-```bash
-npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### 3. Build for production
-```bash
-npm run build
-npm start
-```
-
----
-
-## 📞 Contact Information
-
-- **Phone:** +91 99388 05566 / +91 99381 90456
-- **Email:** support@skyworkconstruction.com / contact@skyworkconstruction.com
-- **Address:** Plot No-1220, Satya Vihar, Rasulgarh, Bhubaneswar - 751010, Odisha
+Push to `main` on GitHub (`bijayalaxmilenka2002/skywork-construction`) — Vercel automatically builds and deploys updates to `https://skywork-construction.vercel.app/`.

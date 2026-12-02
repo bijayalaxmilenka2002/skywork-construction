@@ -1,209 +1,278 @@
 import { useState } from "react";
-import { Send, Phone, Mail, MapPin, CheckCircle, MessageSquare } from "lucide-react";
+import { Send, Phone, Mail, MapPin, CheckCircle, MessageSquare, AlertCircle } from "lucide-react";
 import { COMPANY_INFO, PROJECTS } from "@/data/companyData";
+import { trackEvent } from "@/utils/analytics";
 
 export default function EnquirySection() {
   const [formData, setFormData] = useState({
     fullName: "",
     phone: "",
-    email: "",
     project: "Cloud Elite",
-    message: ""
+    consent: true,
+    website: "", // Honeypot anti-spam field
   });
 
+  const [errorMsg, setErrorMsg] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
 
+  const validateIndianPhone = (raw) => {
+    const cleaned = raw.replace(/[\s\-()]/g, "");
+    return /^(\+91|91)?[6-9]\d{9}$/.test(cleaned);
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
+    setErrorMsg("");
+
+    if (formData.website) return;
+
+    if (!formData.fullName.trim()) {
+      setErrorMsg("Please enter your full name.");
+      return;
+    }
+    if (!validateIndianPhone(formData.phone)) {
+      setErrorMsg("Please enter a valid 10-digit Indian mobile number (+91).");
+      return;
+    }
+    if (!formData.consent) {
+      setErrorMsg("Please accept the contact consent checkbox.");
+      return;
+    }
+
     setLoading(true);
+    trackEvent("form_submit", {
+      form_name: "homepage_enquiry",
+      project: formData.project,
+    });
+
     setTimeout(() => {
       setLoading(false);
       setSubmitted(true);
-    }, 600);
+    }, 450);
   };
 
   const handleWhatsApp = () => {
+    trackEvent("whatsapp_click", {
+      location: "enquiry_section",
+      project: formData.project,
+    });
     const text = encodeURIComponent(
-      `Hello Sky Work Construction team!\nName: ${formData.fullName || "Prospective Buyer"}\nProject: ${formData.project}\nPhone: ${formData.phone || "Not specified"}\nMessage: ${formData.message || "I would like a detailed consultation."}`
+      `Hello Sky Work Construction!\nName: ${formData.fullName || "Prospective Buyer"}\nProject: ${
+        formData.project
+      }\nPhone: ${formData.phone || "Not specified"}`
     );
     window.open(`https://wa.me/${COMPANY_INFO.whatsapp}?text=${text}`, "_blank");
   };
 
   return (
-    <section className="py-24 bg-white" id="contact">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Office info */}
-          <div className="lg:col-span-5 space-y-8">
+    <section id="contact" className="section-pad bg-sand-alt border-t border-line">
+      <div className="container-arch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left 5 Columns: Single Verified Contact Info + Map */}
+          <div data-lift-up className="lg:col-span-5 space-y-6">
             <div className="space-y-3">
-              <div className="inline-flex items-center space-x-2 text-xs font-bold text-brand-600 uppercase tracking-widest px-3 py-1 rounded-md bg-brand-50 border border-brand-100">
-                <span>CONNECT WITH US</span>
+              <div className="eyebrow text-navy-700 flex items-center gap-3">
+                <span className="w-7 h-[1.5px] bg-gold" />
+                <span>Get In Touch</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-                Request a Free <br />
-                <span className="text-brand-600">Site Consultation.</span>
+              <h2 className="font-display font-semibold text-navy">
+                Plan Your Site Visit
               </h2>
-              <p className="text-base text-slate-600 leading-relaxed">
-                Looking for your dream home in Bhubaneswar? Submit your details or visit our Rasulgarh office. Our dedicated housing advisory team will guide you with complete transparency.
+              <p className="text-sm sm:text-base text-muted leading-relaxed">
+                Speak directly with our Bhubaneswar advisory desk for floor plans, site visits, and verified availability.
               </p>
             </div>
 
-            <div className="space-y-5 pt-2">
-              <div className="flex items-start space-x-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
-                <MapPin className="w-5 h-5 text-brand-600 shrink-0 mt-1" />
+            <div className="bg-white rounded-card p-6 border border-line shadow-soft space-y-4 text-sm">
+              <div className="flex items-start gap-3">
+                <Phone className="w-4 h-4 text-gold shrink-0 mt-1" />
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900">Registered Office</h4>
-                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                  <span className="block text-[11px] uppercase tracking-wider text-muted font-semibold">
+                    Phone {COMPANY_INFO.phonePlaceholderNote}
+                  </span>
+                  <a
+                    href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`}
+                    onClick={() => trackEvent("call_click", { location: "enquiry_section" })}
+                    className="font-semibold text-navy hover:text-navy-700"
+                  >
+                    {COMPANY_INFO.phone}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 pt-3 border-t border-line">
+                <Mail className="w-4 h-4 text-gold shrink-0 mt-1" />
+                <div>
+                  <span className="block text-[11px] uppercase tracking-wider text-muted font-semibold">
+                    Email
+                  </span>
+                  <a
+                    href={`mailto:${COMPANY_INFO.email}`}
+                    className="font-semibold text-navy hover:text-navy-700 break-all"
+                  >
+                    {COMPANY_INFO.email}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 pt-3 border-t border-line">
+                <MapPin className="w-4 h-4 text-gold shrink-0 mt-1" />
+                <div>
+                  <span className="block text-[11px] uppercase tracking-wider text-muted font-semibold">
+                    Registered Office
+                  </span>
+                  <span className="text-ink leading-relaxed block">
                     {COMPANY_INFO.address}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
-                <Phone className="w-5 h-5 text-brand-600 shrink-0 mt-1" />
-                <div>
-                  <h4 className="text-sm font-bold text-slate-900">Direct Phone Numbers</h4>
-                  <div className="text-xs text-slate-600 mt-1 space-y-0.5">
-                    <div>
-                      <a href={`tel:${COMPANY_INFO.phones[0].replace(/\s+/g, "")}`} className="hover:text-brand-600 font-semibold">
-                        {COMPANY_INFO.phones[0]}
-                      </a>
-                    </div>
-                    <div>
-                      <a href={`tel:${COMPANY_INFO.phones[1].replace(/\s+/g, "")}`} className="hover:text-brand-600">
-                        {COMPANY_INFO.phones[1]}
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
-                <Mail className="w-5 h-5 text-brand-600 shrink-0 mt-1" />
-                <div>
-                  <h4 className="text-sm font-bold text-slate-900">Official Email</h4>
-                  <div className="text-xs text-slate-600 mt-1">
-                    <a href={`mailto:${COMPANY_INFO.primaryEmail}`} className="hover:text-brand-600">
-                      {COMPANY_INFO.primaryEmail}
-                    </a>
-                  </div>
+                  </span>
                 </div>
               </div>
             </div>
+
+            <div className="rounded-card overflow-hidden border border-line bg-white shadow-soft h-52">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14969.570182602717!2d85.86178!3d20.29486!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a19098bc29731ad%3A0xb3fc7a3d3c8c5192!2sRasulgarh%2C%20Bhubaneswar%2C%20Odisha!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Sky Work Construction Rasulgarh Office Map"
+              />
+            </div>
           </div>
 
-          {/* Right Column: Form */}
-          <div className="lg:col-span-7 bg-white p-8 sm:p-10 rounded-3xl shadow-xl shadow-slate-900/5 border border-slate-200">
+          {/* Right 7 Columns: Short Conversion Form */}
+          <div
+            data-lift-up
+            className="lg:col-span-7 bg-white p-6 sm:p-10 rounded-card border border-line shadow-soft"
+          >
             {submitted ? (
-              <div className="text-center py-12 space-y-4">
-                <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
-                  <CheckCircle className="w-10 h-10" />
+              <div className="text-center py-10 space-y-4">
+                <div className="w-12 h-12 rounded-full bg-success/15 text-success flex items-center justify-center mx-auto">
+                  <CheckCircle className="w-7 h-7" />
                 </div>
-                <h3 className="text-2xl font-bold text-slate-900">Enquiry Submitted!</h3>
-                <p className="text-sm text-slate-600 max-w-md mx-auto">
-                  Thank you, <span className="font-semibold text-brand-600">{formData.fullName}</span>. We have recorded your interest for <span className="font-semibold">{formData.project}</span>. An advisor will contact you shortly.
+                <h3 className="font-display text-2xl font-semibold text-navy">
+                  Thank You, {formData.fullName}
+                </h3>
+                <p className="text-sm text-muted max-w-md mx-auto">
+                  Your enquiry for <strong className="text-navy">{formData.project}</strong> is recorded. Our advisor will reach out on{" "}
+                  <strong className="text-ink">{formData.phone}</strong>.
                 </p>
-                <div className="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
+                <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
                   <button
+                    type="button"
                     onClick={handleWhatsApp}
-                    className="inline-flex items-center justify-center space-x-2 bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors"
+                    className="inline-flex items-center justify-center gap-2 bg-success text-white px-5 py-2.5 rounded-pill text-xs font-semibold"
                   >
                     <MessageSquare className="w-4 h-4" />
                     <span>Chat on WhatsApp</span>
                   </button>
                   <button
+                    type="button"
                     onClick={() => setSubmitted(false)}
-                    className="px-5 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors"
+                    className="px-5 py-2.5 rounded-pill text-xs font-semibold border border-line text-ink hover:bg-sand"
                   >
-                    Send Another Message
+                    Submit another request
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                      Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.fullName}
-                      onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                      placeholder="e.g. Debabrata Rout"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
-                    />
-                  </div>
+              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                <div className="border-b border-line pb-4">
+                  <h3 className="font-display text-2xl font-semibold text-navy">
+                    Request Call Back or Site Visit
+                  </h3>
+                  <p className="text-xs text-muted mt-1">
+                    Leave your details below and we will share verified floor plans and schedule a guided visit.
+                  </p>
+                </div>
 
+                {errorMsg && (
+                  <div className="flex items-center gap-2 text-xs font-semibold text-error bg-error/10 border border-error/25 px-3.5 py-2.5 rounded-card">
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    <span>{errorMsg}</span>
+                  </div>
+                )}
+
+                {/* Honeypot anti-spam field */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.website}
+                  onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                  className="hidden"
+                  aria-hidden="true"
+                />
+
+                <div>
+                  <label className="block text-xs font-semibold text-navy mb-1.5">
+                    Full Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={formData.fullName}
+                    onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                    placeholder="Enter your full name"
+                    className="w-full px-4 py-3 rounded-card border border-line bg-sand/50 text-sm text-ink focus:outline-none focus:border-navy"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                      Phone Number *
+                    <label className="block text-xs font-semibold text-navy mb-1.5">
+                      Phone Number (+91) *
                     </label>
                     <input
                       type="tel"
                       required
-                      pattern="[0-9]{10}"
+                      inputMode="numeric"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="10-digit mobile number"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                      Email Address
-                    </label>
-                    <input
-                      type="email"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="name@example.com"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
+                      placeholder="+91 98XXXXXXXX"
+                      className="w-full px-4 py-3 rounded-card border border-line bg-sand/50 text-sm text-ink focus:outline-none focus:border-navy"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                      Interested Project *
+                    <label className="block text-xs font-semibold text-navy mb-1.5">
+                      Select Project *
                     </label>
                     <select
                       value={formData.project}
                       onChange={(e) => setFormData({ ...formData, project: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
+                      className="w-full px-4 py-3 rounded-card border border-line bg-sand/50 text-sm text-ink focus:outline-none focus:border-navy"
                     >
                       {PROJECTS.map((p) => (
                         <option key={p.slug} value={p.name}>
                           {p.name} ({p.status})
                         </option>
                       ))}
-                      <option value="General Consultation">General Residential Consultation</option>
                     </select>
                   </div>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                    Your Message / Requirements
-                  </label>
-                  <textarea
-                    rows={4}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Tell us what you are looking for (budget, 2 BHK, 4 BHK duplex, move-in timeline)..."
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 resize-none"
+                <label className="flex items-start gap-2.5 text-xs text-muted cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={formData.consent}
+                    onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
+                    className="mt-0.5 accent-navy"
                   />
-                </div>
+                  <span>
+                    I consent to Sky Work Construction contacting me via phone or WhatsApp regarding residential property enquiries.
+                  </span>
+                </label>
 
-                <div className="pt-2 flex flex-col sm:flex-row gap-4">
+                <div className="pt-2 flex flex-col sm:flex-row gap-3">
                   <button
                     type="submit"
                     disabled={loading}
-                    className="flex-1 bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 px-6 rounded-xl text-sm flex items-center justify-center space-x-2 shadow-lg shadow-brand-500/20 transition-all disabled:opacity-50"
+                    data-magnetic
+                    className="btn-gold-shine flex-1 py-3.5 px-6 rounded-pill text-sm font-bold flex items-center justify-center gap-2 shadow-soft disabled:opacity-50"
                   >
                     <Send className="w-4 h-4" />
                     <span>{loading ? "Submitting..." : "Submit Enquiry"}</span>
@@ -212,16 +281,12 @@ export default function EnquirySection() {
                   <button
                     type="button"
                     onClick={handleWhatsApp}
-                    className="inline-flex items-center justify-center space-x-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl text-sm transition-colors shadow-sm"
+                    className="inline-flex items-center justify-center gap-2 bg-success text-white font-semibold py-3.5 px-6 rounded-pill text-sm hover:opacity-95 transition-opacity"
                   >
                     <MessageSquare className="w-4 h-4" />
-                    <span>Enquire on WhatsApp</span>
+                    <span>WhatsApp</span>
                   </button>
                 </div>
-
-                <p className="text-[11px] text-center text-slate-500 pt-2">
-                  🔒 We respect your privacy. Zero spam. We use your details only to answer your enquiry.
-                </p>
               </form>
             )}
           </div>

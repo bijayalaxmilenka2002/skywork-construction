@@ -1,198 +1,303 @@
 export const COMPANY_INFO = {
   name: "Sky Work Construction",
-  tagline: "Building Homes. Creating Legacies.",
-  heroSubtitle: "Bhubaneswar’s Trusted Housing Partner",
-  shortDesc: "We create thoughtfully designed residential spaces that bring together quality construction, modern architecture and comfortable living.",
-  whoAreWe: "Sky Work Construction is a Bhubaneswar-based real estate and housing development company dedicated to delivering thoughtfully designed residential projects that blend comfort, quality, and long-term value. Trust us to turn your vision into reality—because your dream home deserves nothing less than Sky Work Construction.",
-  vision: "We envision redefining urban living in Bhubaneswar by creating sustainable, future-ready communities that harmonize luxury with affordability. We’re building a legacy of trust, innovation and excellence that transforms the real estate landscape of Odisha.",
+  eyebrow: "Bhubaneswar's Trusted Housing Partner",
+  heroHeadline: "Your Legacy Begins",
+  heroSupport:
+    "Thoughtfully engineered duplex villas and modern residential enclaves crafted with architectural clarity, transparent pricing, and Vastu balance across Bhubaneswar.",
+  whoAreWe:
+    "Sky Work Construction is a Bhubaneswar-based residential real estate developer dedicated to delivering thoughtfully designed homes that balance modern architecture, structural longevity, and lasting family value.",
+  vision:
+    "To elevate urban residential living in Bhubaneswar with serene, future-ready communities that unite architectural craft with honest pricing.",
   mission: [
-    "Deliver high-quality, affordable housing in prime locations across Bhubaneswar.",
-    "Practice ethical construction and transparent, surprise-free business.",
-    "Build strong, generational relationships with every homebuyer from first visit to handover."
+    "Deliver well-planned residential homes in prime Bhubaneswar corridors.",
+    "Uphold transparent pricing, clear legal documentation, and ethical engineering.",
+    "Guide every homeowner personally from first site visit to final key handover.",
   ],
-  detailedApproach: "At Sky Work Construction, we don’t just build houses—we create dream homes where memories are made. Based in Bhubaneswar, Odisha, we bring years of expertise, unwavering integrity, and a passion for excellence to every project. Our commitment goes beyond bricks and mortar; we focus on quality craftsmanship, timely delivery, and customer satisfaction, ensuring your home is a sanctuary of comfort, style, and lasting value. Whether it’s luxury apartments or spacious villas, we blend innovative design, premium materials, and strategic locations to offer the best in modern living.",
   address: "Plot No-1220, Satya Vihar, Rasulgarh, Bhubaneswar - 751010, Odisha",
-  officeLocation: "Rasulgarh, Bhubaneswar, Odisha, India",
-  phones: [
-    "+91 99388 05566",
-    "+91 99381 90456"
-  ],
-  primaryPhone: "+91 99388 05566",
+  officeLocation: "Satya Vihar, Rasulgarh, Bhubaneswar",
+  // Single verified phone number used consistently across the entire website
+  phone: "+91 99388 05566",
+  phonePlaceholderNote: "[SINGLE VERIFIED NUMBER PLACEHOLDER]",
   whatsapp: "919938805566",
-  emails: [
-    "support@skyworkconstruction.com",
-    "contact@skyworkconstruction.com"
-  ],
-  primaryEmail: "support@skyworkconstruction.com",
+  email: "support@skyworkconstruction.com",
+  reraNumber: "[ORERA-REG-PLACEHOLDER]",
+  googleReviewsUrl: "https://www.google.com/search?q=Sky+Work+Construction+Bhubaneswar+Reviews",
   socials: {
     instagram: "https://www.instagram.com/skyworkconstruction/",
-    youtube: "https://www.youtube.com/@skyworkconstruction"
+    youtube: "https://www.youtube.com/@skyworkconstruction",
   },
-  brochureUrl: "/documents/Cloud-Elite-Brochure.pdf"
+  brochureUrl: "/documents/Cloud-Elite-Brochure.pdf",
 };
 
-export const VERIFIED_STATS = [
-  { value: "10+", label: "Years of Trust & Expertise", subtext: "Serving Odisha homebuyers" },
-  { value: "5+", label: "Landmark Projects", subtext: "Villas, Duplexes & Enclaves" },
-  { value: "100+", label: "Premium Residential Units", subtext: "Meticulously engineered" },
-  { value: "100%", label: "Verified & Transparent", subtext: "Clear titles & timely delivery" }
+export const TRUST_STRIP_STATS = [
+  {
+    id: "rera",
+    isText: true,
+    value: "[ORERA-REG-PLACEHOLDER]",
+    label: "ORERA Registration",
+    subtext: "Verified compliance block",
+  },
+  {
+    id: "years",
+    isText: false,
+    numericTarget: 10,
+    suffix: "+",
+    value: "10+",
+    label: "Years of Experience [PLACEHOLDER]",
+    subtext: "Bhubaneswar residential craft",
+  },
+  {
+    id: "projects",
+    isText: false,
+    numericTarget: 5,
+    suffix: "+",
+    value: "5+",
+    label: "Projects Portfolio [PLACEHOLDER]",
+    subtext: "Villas, duplexes & enclaves",
+  },
+  {
+    id: "families",
+    isText: false,
+    numericTarget: 100,
+    suffix: "+",
+    value: "100+",
+    label: "Families Housed [PLACEHOLDER]",
+    subtext: "Across greater Bhubaneswar",
+  },
 ];
 
-export const SIX_D_PROCESS = [
-  {
-    step: "01",
-    title: "Discover",
-    desc: "We begin by understanding your lifestyle, family needs, and budget—ensuring we match you with the right project or plot from day one."
-  },
-  {
-    step: "02",
-    title: "Define",
-    desc: "Clear expectations are set. We finalize your layout preferences, legal documentation, and site details to eliminate surprises later."
-  },
-  {
-    step: "03",
-    title: "Design",
-    desc: "Our architects create layouts that balance functionality, aesthetic elegance, and Vastu compliance tailored to modern living."
-  },
-  {
-    step: "04",
-    title: "Develop",
-    desc: "We turn blueprints into enduring structures with expert engineering teams, high-grade certified materials, and strict safety supervision."
-  },
-  {
-    step: "05",
-    title: "Deploy",
-    desc: "From plumbing and concealed copper wiring to premium fixtures and surface finishes—we rigorously inspect every detail before handover."
-  },
-  {
-    step: "06",
-    title: "Deliver",
-    desc: "The milestone you’ve awaited—timely possession with all clearance documents, keys, warranties, and an escorted walkthrough."
-  }
-];
+export const CLOUD_ELITE_FEATURED = {
+  slug: "cloud-elite",
+  name: "Cloud Elite",
+  summaryLine:
+    "Ultra-spacious 4 BHK duplexes • 50m from NH-16 • Rooftop garden living • Janla, Bhubaneswar",
+  startingPrice: "[PRICE PLACEHOLDER — On Request]",
+  reraNumber: "[RERA NO. PLACEHOLDER]",
+  builtUpArea: "2,850 sq. ft. (Ground 1,325 + First 1,325 + Rooftop 200 sq. ft.)",
+  brochureUrl: "/documents/Cloud-Elite-Brochure.pdf",
+  gallery: [
+    {
+      src: "/images/optimized/cloud-elite-hero.webp",
+      alt: "Cloud Elite 4 BHK Duplex daylight exterior in Janla, Bhubaneswar",
+      caption: "Daylight Front Elevation",
+      width: 1600,
+      height: 893,
+    },
+    {
+      src: "/images/optimized/cloud-elite-render.webp",
+      alt: "Cloud Elite architectural aerial perspective near NH-16 Janla",
+      caption: "Aerial Enclave Render",
+      width: 1024,
+      height: 724,
+    },
+    {
+      src: "/images/optimized/villa-side-elevation.webp",
+      alt: "Cloud Elite private terrace and upper balcony architectural detail",
+      caption: "Upper Balcony & Louvers",
+      width: 1600,
+      height: 901,
+    },
+  ],
+  landmarks: [
+    { name: "NH-16 Highway Access", distance: 0.05, unit: "km", display: "50 m", icon: "road" },
+    { name: "DN Regalia Mall", distance: 3, unit: "km", display: "3 km", icon: "shopping" },
+    { name: "Infocity-2 IT Hub", distance: 3, unit: "km", display: "3 km", icon: "building" },
+    { name: "Khordha Railway Station", distance: 5, unit: "km", display: "5 km", icon: "train" },
+    { name: "Schools, Hospitals & IT Hubs", distance: 5, unit: "min", display: "Within minutes", icon: "school" },
+  ],
+  mapEmbedUrl:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14976.197640212!2d85.7380!3d20.2185!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a19a66b2d2b7b1f%3A0x6c42d3e2b6b0a6e!2sJanla%2C%20Odisha!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin",
+};
 
-export const WHY_CHOOSE_US = [
+export const WHY_SKY_WORK = [
   {
-    id: "transparent",
-    title: "Transparent Deals, No Surprises",
-    description: "Every transaction is backed by clear legal titles, upfront pricing, zero hidden fees, and transparent construction timelines.",
-    icon: "ShieldCheck"
+    id: "pricing",
+    title: "Transparent pricing",
+    proof:
+      "Every homebuyer receives an itemized cost schedule upfront with zero hidden escalation charges.",
+    icon: "ShieldCheck",
   },
   {
     id: "locations",
-    title: "Prime Locations Across Bhubaneswar",
-    description: "Strategically located near NH-16, Info Valley, Rasulgarh, Janla, and top healthcare/educational hubs for sustained appreciation.",
-    icon: "MapPin"
-  },
-  {
-    id: "designs",
-    title: "Modern, Future-Ready Designs",
-    description: "Thoughtfully conceived floor plans with abundant natural light, superior cross-ventilation, and strict Vastu alignment.",
-    icon: "Compass"
+    title: "Prime locations",
+    proof:
+      "Communities positioned along NH-16, Janla, Patia Extension, and SUM Hospital corridors for daily convenience.",
+    icon: "MapPin",
   },
   {
     id: "delivery",
-    title: "Timely Delivery Promise",
-    description: "We respect your aspirations and commitments. Our disciplined project management ensures promised handover without delays.",
-    icon: "Clock"
-  },
-  {
-    id: "options",
-    title: "Tailored Home Options",
-    description: "From luxury 4 BHK duplexes with private rooftop terraces to intimate gated villa communities and prime apartments.",
-    icon: "Home"
+    title: "Timely delivery",
+    proof:
+      "Disciplined milestone scheduling and on-site engineering supervision keep handover dates predictable.",
+    icon: "Clock",
   },
   {
     id: "assistance",
-    title: "Personalized Assistance at Every Step",
-    description: "Dedicated relationship managers walk with you from first site inspection, loan assistance, to post-possession maintenance.",
-    icon: "Headphones"
-  }
+    title: "Personal assistance",
+    proof:
+      "A single dedicated advisor walks with you from your first site visit through loan coordination and key handover.",
+    icon: "UserCheck",
+  },
+];
+
+export const BUYING_TIMELINE = [
+  {
+    step: "01",
+    title: "Site visit",
+    desc: "Walk the neighbourhood, inspect orientation, and experience natural light in person.",
+    icon: "Compass",
+  },
+  {
+    step: "02",
+    title: "Selection",
+    desc: "Compare duplex layouts, Vastu facing, and plot positioning that fit your family.",
+    icon: "Layers",
+  },
+  {
+    step: "03",
+    title: "Booking",
+    desc: "Review clear title records, transparent pricing breakdown, and formalize allotment.",
+    icon: "FileCheck",
+  },
+  {
+    step: "04",
+    title: "Construction updates",
+    desc: "Receive dated photo milestones and structural inspection updates at every stage.",
+    icon: "HardHat",
+  },
+  {
+    step: "05",
+    title: "Handover",
+    desc: "Complete your final quality walkthrough and receive keys with full documentation.",
+    icon: "KeyRound",
+  },
+];
+
+export const CONSTRUCTION_PROGRESS = [
+  {
+    id: "prog-1",
+    project: "Cloud Elite — Janla",
+    stage: "Superstructure & Masonry",
+    date: "March 2026",
+    image: "/images/optimized/construction-site.webp",
+    width: 1024,
+    height: 683,
+    caption:
+      "Earthquake-resistant RCC frame completion and brick masonry inspection near NH-16, Janla.",
+  },
+  {
+    id: "prog-2",
+    project: "Skywork Gravity — Gohira Chak",
+    stage: "Exterior Elevation & Glazing",
+    date: "January 2026",
+    image: "/images/optimized/skywork-gravity-exterior.webp",
+    width: 1600,
+    height: 758,
+    caption:
+      "Block A and Block B facade plastering, balcony railings, and weather-shield priming underway.",
+  },
+  {
+    id: "prog-3",
+    project: "Skywork Gravity — Township Infra",
+    stage: "30-Ft Avenue & Clubhouse",
+    date: "November 2025",
+    image: "/images/optimized/skywork-gravity-community.webp",
+    width: 1600,
+    height: 1133,
+    caption:
+      "Internal 30-foot paved avenue grading, underground STP lines, and entrance security post.",
+  },
 ];
 
 export const PROJECTS = [
   {
     slug: "cloud-elite",
     name: "Cloud Elite",
-    tagline: "Live Above the Ordinary · Experience Aristocracy Living",
+    tagline: "Experience Aristocracy Living",
     category: "Luxury Duplex Residences",
-    propertyType: "4 BHK Duplex Villa with Rooftop Garden",
+    propertyType: "4 BHK Duplex with Rooftop Garden",
+    bhkRange: "4 BHK Duplex",
+    startingPrice: "[PRICE PLACEHOLDER]",
+    reraNumber: "[RERA NO. PLACEHOLDER]",
     status: "Ongoing",
-    statusBadge: "Ongoing Landmark",
-    location: "Janla, Bhubaneswar (Just 50m from NH-16)",
+    statusBadge: "Ongoing",
+    locality: "Janla, Bhubaneswar",
+    location: "Janla, Bhubaneswar (50m from NH-16)",
     coordinates: "20.2185° N, 85.7482° E",
-    builtUpArea: "2,850 sq. ft. Total (Ground: 1,325 sq. ft. + First: 1,325 sq. ft. + Rooftop: 200 sq. ft.)",
-    configuration: "4 BHK Duplex + Private Lawn + Double Car Porch + Terrace Gazebo",
-    featuredImage: "/images/showcase/skywork-showcase-4.jpg",
+    builtUpArea: "2,850 sq. ft.",
+    configuration: "4 BHK Duplex + Rooftop Garden + 2 Car Parking",
+    featuredImage: "/images/optimized/cloud-elite-hero.webp",
+    imageWidth: 1600,
+    imageHeight: 893,
     gallery: [
-      "/images/showcase/skywork-showcase-4.jpg",
-      "/images/showcase/skywork-showcase-1.jpg",
-      "/images/showcase/skywork-showcase-2.jpg",
-      "/images/projects/cloud-elite-render.png",
-      "/images/gallery/gallery-thumb-1.png",
-      "/images/gallery/gallery-thumb-2.png"
+      "/images/optimized/cloud-elite-hero.webp",
+      "/images/optimized/cloud-elite-render.webp",
+      "/images/optimized/villa-side-elevation.webp",
+      "/images/optimized/construction-site.webp",
     ],
-    overview: "Discover Cloud Elite, an exclusive duplex enclave at Janla, Bhubaneswar, designed for those who seek generous space, timeless elegance, and serene living. These expansive 4 BHK residences are 100% Vastu-compliant, luxuriously appointed, and positioned just 50 metres from NH-16 for peerless connectivity to Bhubaneswar and Khordha.",
+    overview:
+      "Discover Cloud Elite, an exclusive duplex enclave at Janla, Bhubaneswar, designed for families seeking generous volume, rooftop garden living, and direct NH-16 connectivity. Vastu-compliant 4 BHK residences with smart home readiness and dual covered parking.",
     brochureUrl: "/documents/Cloud-Elite-Brochure.pdf",
     highlights: [
-      "Ultra-Spacious 4 BHK Duplexes with independent land footprint",
+      "Ultra-spacious 4 BHK duplexes spanning 2,850 sq. ft.",
       "Just 50 metres from National Highway 16 (NH-16)",
-      "Exclusive 200 sq. ft. Rooftop Garden with Pergola / Gazebo & Yoga Deck",
-      "Dual Dedicated Covered Car Parking (15' x 16' porch)",
-      "Smart Home Automation (Android & iOS integrated)",
-      "Dedicated EV Charging Point for electric mobility"
+      "Private 200 sq. ft. Rooftop Garden with Gazebo & Yoga Deck",
+      "Double dedicated covered car parking (15' × 16' porch)",
+      "Smart Home Automation (Android & iOS) + EV charging point",
+      "Intercom with CCTV surveillance, solar & fire-fighting readiness",
     ],
     specs: {
-      structure: "RCC Framed earthquake-resistant structure with Fly Ash / Red Bricks / CC Block masonry.",
-      flooring: "Premium 600mm x 600mm vitrified tiles with skirting across drawing, living/dining, and all bedrooms. Anti-skid ceramic tiles in bathrooms and balcony.",
-      doors: "Main entrance in MDF with rich teak veneer finish & brass/SS hardware. Internal doors with factory-laminated flush shutters.",
-      windows: "Heavy-duty UPVC sliding and fixed glazed windows with mosquito mesh provision as per architectural design.",
-      kitchen: "Polished black granite countertop, stainless steel sink, and ceramic wall tile dado up to 2 feet above platform.",
-      toilets: "European water closets (WCs) and premium sanitary fixtures of reputed ISI standard brands. Wall dadoing up to 7 feet height.",
-      electrical: "Concealed copper wiring with modular switches. Dedicated AC points in living and all bedrooms. Provision for kitchen chimney and bathroom exhaust fans.",
-      powerBackup: "Standby power generator (DG) backup for lighting and fans in each room, plus common township utilities.",
-      waterSupply: "Dedicated borewell with underground sump connected to individual and overhead distribution tanks.",
-      environment: "Rainwater harvesting recharge pits and on-site Sewage Treatment Plant (STP)."
+      structure: "RCC framed earthquake-resistant structure with fly ash / red bricks / CC blocks masonry.",
+      flooring: "600mm × 600mm vitrified tile flooring with skirting in living/dining & bedrooms; ceramic tiles in toilets.",
+      doors: "Main door in MDF with teak veneer finish; laminated flush internal doors; chrome/SS ironmongery.",
+      windows: "UPVC sliding, fixed, and louvered glazed profiles as per architectural design.",
+      kitchen: "Granite countertop with stainless steel sink and ceramic tile dado up to 2 ft above counter.",
+      toilets: "European WCs and ISI-standard accessories with ceramic dadoing up to 7 ft height.",
+      electrical: "Concealed copper wiring, split AC provisions in living & bedrooms, chimney & exhaust fan points.",
+      powerBackup: "DG standby power for one light and one fan in each bedroom, living room, and kitchen.",
+      waterSupply: "Borewell to underground sump and overhead distribution tanks.",
+      environment: "On-site Sewage Treatment Plant (STP) and rainwater harvesting pits.",
     },
     floorPlans: [
       {
-        title: "Ground Floor Plan (Built Area: 1,325 sq. ft.)",
-        description: "Master Bedroom (15'x12') with attached toilet (5'x6'), Second Bedroom (14'x12'), Common Bath (5'x6'), Grand Living Room (22'x10'), Open Kitchen (12'x10'), Double Car Parking Porch (15'x16'), and Front Green Lawn.",
-        specs: ["Living Room: 22' x 10'", "Master Bedroom: 15' x 12'", "Bedroom 2: 14' x 12'", "Kitchen: 12' x 10'", "Car Parking: 15' x 16'"]
+        title: "Ground Floor Plan (1,325 sq. ft.)",
+        description:
+          "Master Bedroom (15'×12') with attached toilet (5'×6'), Second Bedroom (14'×12'), Common Toilet (5'×6'), Living Room (22'×10'), Open Kitchen (12'×10'), Double Car Parking (15'×16'), and Private Lawn.",
+        specs: ["Living: 22' × 10'", "Master Suite: 15' × 12'", "Bedroom 2: 14' × 12'", "Parking: 15' × 16'"],
       },
       {
-        title: "First Floor Plan (Built Area: 1,325 sq. ft.)",
-        description: "Upper Master Bedroom (15'x12') with attached bath (5'x6'), Fourth Bedroom (14'x12'), Upper Lounge / Living Area (22'x10'), Common Bath (5'x6'), and Expansive Private Open Balcony (15'x16').",
-        specs: ["Upper Lounge: 22' x 10'", "Master Bedroom: 15' x 12'", "Bedroom 4: 14' x 12'", "Balcony: 15' x 16'"]
+        title: "First Floor Plan (1,325 sq. ft.)",
+        description:
+          "Upper Master Bedroom (15'×12') with attached toilet (5'×6'), Fourth Bedroom (14'×12'), Upper Living Lounge (22'×10'), Open Kitchen/Pantry (12'×10'), Common Toilet (5'×6'), and Balcony (15'×16').",
+        specs: ["Upper Living: 22' × 10'", "Master Suite: 15' × 12'", "Bedroom 4: 14' × 12'", "Balcony: 15' × 16'"],
       },
       {
-        title: "Rooftop Garden Level (200 sq. ft.)",
-        description: "Private rooftop terrace garden with scenic skyline vistas, covered relaxation gazebo, and dedicated open-air yoga deck.",
-        specs: ["Rooftop Garden: 200 sq. ft.", "Terrace Gazebo", "Morning Yoga Deck"]
-      }
+        title: "Rooftop Garden & Yoga Deck (200 sq. ft.)",
+        description:
+          "Private skyline terrace garden featuring a sheltered terrace gazebo and morning yoga deck.",
+        specs: ["Rooftop Garden: 200 sq. ft.", "Terrace Gazebo", "Yoga Deck"],
+      },
     ],
     amenities: [
-      { name: "Rooftop Garden", icon: "Trees" },
-      { name: "Terrace Gazebo", icon: "Umbrella" },
-      { name: "EV Vehicle Charging", icon: "Zap" },
-      { name: "CCTV & 24/7 Security", icon: "Shield" },
-      { name: "Fire Fighting Systems", icon: "Flame" },
-      { name: "Solar Power Systems", icon: "Sun" },
-      { name: "2 Car Parking Porch", icon: "Car" },
-      { name: "Private Landscaped Lawn", icon: "Flower2" },
-      { name: "Smart Home Tech", icon: "Smartphone" },
-      { name: "Yoga & Meditation Deck", icon: "Heart" }
+      { name: "Rooftop Garden" },
+      { name: "Terrace Gazebo" },
+      { name: "EV Vehicle Charging" },
+      { name: "Intercom & CCTV" },
+      { name: "Fire Fighting Systems" },
+      { name: "Solar System" },
+      { name: "2 Car Parking Porch" },
+      { name: "Private Lawn" },
+      { name: "Smart Home (Android/iOS)" },
+      { name: "Yoga Deck" },
     ],
     locationAdvantages: [
-      { place: "National Highway 16 (NH-16)", distance: "50 Metres", time: "1 min walk" },
-      { place: "DN Regalia Mall", distance: "3.0 KM", time: "5 mins drive" },
-      { place: "Infocity-2 / Info Valley IT Hub", distance: "3.0 KM", time: "5 mins drive" },
-      { place: "Jatani / Khordha Railway Station", distance: "5.0 KM", time: "8 mins drive" },
-      { place: "CV Raman Global University", distance: "3.5 KM", time: "6 mins drive" },
-      { place: "GITA & Gandhi Engineering College", distance: "4.0 KM", time: "7 mins drive" },
-      { place: "Bagchi - Karunashraya Palliative Centre", distance: "3.2 KM", time: "5 mins drive" },
-      { place: "Wonderla Amusement Park (Upcoming)", distance: "6.0 KM", time: "10 mins drive" }
-    ]
+      { place: "NH-16 Highway Access", distance: "50 m", time: "1 min walk" },
+      { place: "DN Regalia Mall", distance: "3 km", time: "5 mins drive" },
+      { place: "Infocity-2 IT Hub", distance: "3 km", time: "5 mins drive" },
+      { place: "Khordha / Jatani Railway Station", distance: "5 km", time: "8 mins drive" },
+      { place: "CV Raman Global University", distance: "3.5 km", time: "6 mins drive" },
+      { place: "GITA & Gandhi Engineering College", distance: "4 km", time: "7 mins drive" },
+    ],
   },
   {
     slug: "skywork-gravity",
@@ -200,429 +305,391 @@ export const PROJECTS = [
     tagline: "Where Refined Living Meets Everyday Comfort",
     category: "Gated Duplex Community",
     propertyType: "16 Exclusive G+1 Duplex Villas",
+    bhkRange: "2+2 BHK Duplex",
+    startingPrice: "[PRICE PLACEHOLDER]",
+    reraNumber: "[RERA NO. PLACEHOLDER]",
     status: "Ongoing",
-    statusBadge: "Prime Duplex Enclave",
+    statusBadge: "Ongoing",
+    locality: "Gohira Chak, Bhubaneswar",
     location: "Gohira Chak, Janla, Bhubaneswar (400m from NH-16)",
     coordinates: "20.2198° N, 85.7390° E",
-    builtUpArea: "1,350 sq. ft. Built-up per Villa",
-    configuration: "2+2 BHK Duplex Villas across Block A & Block B",
-    featuredImage: "/images/showcase/skywork-showcase-2.jpg",
+    builtUpArea: "1,350 sq. ft.",
+    configuration: "2+2 BHK Duplex Villas · Block A & Block B",
+    featuredImage: "/images/optimized/skywork-gravity-villa.webp",
+    imageWidth: 1600,
+    imageHeight: 758,
     gallery: [
-      "/images/showcase/skywork-showcase-2.jpg",
-      "/images/showcase/skywork-showcase-3.jpg",
-      "/images/showcase/skywork-showcase-5.jpg",
-      "/images/projects/skywork-gravity-villa.png",
-      "/images/projects/skywork-gravity-exterior.png",
-      "/images/projects/skywork-gravity-community.png",
-      "/images/projects/skywork-gravity-master-plan.png",
-      "/images/projects/skywork-gravity-block-a-plan.png",
-      "/images/projects/skywork-gravity-block-b-plan.png",
-      "/images/projects/skywork-gravity-location-map.png"
+      "/images/optimized/skywork-gravity-villa.webp",
+      "/images/optimized/contemporary-duplex.webp",
+      "/images/optimized/skywork-gravity-exterior.webp",
+      "/images/optimized/skywork-gravity-community.webp",
+      "/images/optimized/skywork-gravity-master-plan.webp",
+      "/images/optimized/skywork-gravity-block-a-plan.webp",
+      "/images/optimized/skywork-gravity-block-b-plan.webp",
+      "/images/optimized/skywork-gravity-location-map.webp",
     ],
-    overview: "Skywork Gravity is a meticulously planned gated community of 16 premium duplex villas nestled in Gohira Chak, Bhubaneswar — perfectly positioned just 400 metres from NH 16. Crafted by Sky Work Construction, each villa is a statement of thoughtful architecture, delivering a lifestyle that balances modern aesthetics with functional luxury. With two distinct blocks—Block A (Units 100–107) and Block B (Units 200–207)—flanking a wide 30-foot central avenue.",
+    overview:
+      "Skywork Gravity is a gated community of 16 exclusive G+1 duplex villas at Gohira Chak, Bhubaneswar — 400 metres from NH-16. Two synchronized rows (Block A Units 100–107 and Block B Units 200–207) flank a 30-foot internal road with a clubhouse, gym, and entrance security.",
     highlights: [
-      "Only 16 exclusive residences in a private gated community",
-      "Two synchronized blocks: Block A (South-facing) & Block B (North-facing)",
-      "30-foot wide central paved internal driveway",
-      "Dedicated Club House with fully equipped Gymnasium at entrance",
-      "24×7 Manned security cabin with digital CCTV perimeter access",
-      "Underground drainage, STP, and rainwater recharge system"
+      "Only 16 private duplex villas across Block A & Block B",
+      "400 metres from National Highway 16 (NH-16)",
+      "30-foot wide central paved internal roadway",
+      "Dedicated Clubhouse with Gymnasium & entrance security cabin",
+      "Double car parking porch and 12×16 ft private balcony",
+      "Integrated Sewage Treatment Plant (STP) & rainwater harvesting",
     ],
     specs: {
-      structure: "RCC framed structure built on deep pile/isolated footings with high-grade steel and cement.",
-      flooring: "Vitrified tile flooring in drawing, living, dining, and bedrooms. Anti-skid vitrified ceramic tiles in bathrooms and balcony.",
-      doors: "Designer entrance door with premium veneer polish and mortise locks. Laminated internal flush doors.",
-      windows: "Powder-coated sliding aluminium / UPVC windows with safety iron grills.",
-      kitchen: "Mirror-polished granite counter with deep stainless steel bowl and wall tiling up to 2 ft.",
-      toilets: "Branded sanitary ware and chrome-plated plumbing fixtures with hot & cold water mixer provision.",
-      electrical: "Fire-retardant concealed copper wiring with modular plates and circuit breakers.",
-      waterSupply: "Uninterrupted deep borewell supply with underground sump and overhead distribution.",
-      environment: "Integrated sewage management, rainwater harvesting, and landscaped green zones."
+      structure: "RCC framed structure designed to seismic safety standards.",
+      flooring: "Vitrified tile flooring across living, dining, and bedrooms; anti-skid tiles in wet zones.",
+      doors: "Veneered main entrance door; laminated internal flush shutters.",
+      windows: "Powder-coated sliding aluminium / UPVC glazed windows with safety grills.",
+      kitchen: "Polished granite counter with stainless steel sink and glazed dado.",
+      toilets: "Branded sanitary ware and chrome-plated fixtures.",
+      electrical: "Concealed fire-retardant copper wiring with modular switches.",
+      environment: "Sewage Treatment Plant (STP) and rainwater harvesting system.",
     },
     floorPlans: [
       {
-        title: "Block A Villas (Units 100–107) - South Facing",
-        image: "/images/projects/skywork-gravity-block-a-plan.png",
-        description: "South-facing orientation for abundant natural illumination and cross breezes. Ground floor hosts double car parking, living-dining hall, open kitchen, master bedroom with attached bath, second bedroom and common bath. First floor mirrors the space with a sprawling 12×16 ft private balcony.",
-        specs: ["Built-up Area: 1,350 sq. ft.", "Orientation: South-Facing", "Balcony: 12' x 16'", "Car Porch: Double Vehicle"]
+        title: "Block A Villas (Units 100–107) · South Facing",
+        image: "/images/optimized/skywork-gravity-block-a-plan.webp",
+        description:
+          "South-facing duplex layout featuring master bedroom, second bedroom, living-dining, open kitchen, two toilets, double car parking, and a 12×16 ft upper private balcony.",
+        specs: ["Area: 1,350 sq. ft.", "Orientation: South-Facing", "Balcony: 12' × 16'", "Double Car Porch"],
       },
       {
-        title: "Block B Villas (Units 200–207) - North Facing",
-        image: "/images/projects/skywork-gravity-block-b-plan.png",
-        description: "North-facing mirrored architecture maintaining identical spatial luxury and functional ease. Central staircase connects the ground reception zone to first-floor personal retreats.",
-        specs: ["Built-up Area: 1,350 sq. ft.", "Orientation: North-Facing", "Balcony: 12' x 16'", "Car Porch: Double Vehicle"]
+        title: "Block B Villas (Units 200–207) · North Facing",
+        image: "/images/optimized/skywork-gravity-block-b-plan.webp",
+        description:
+          "North-facing mirrored G+1 duplex architecture with central staircase core linking ground reception to first-floor suites.",
+        specs: ["Area: 1,350 sq. ft.", "Orientation: North-Facing", "Balcony: 12' × 16'", "Double Car Porch"],
       },
       {
         title: "Master Community Layout",
-        image: "/images/projects/skywork-gravity-master-plan.png",
-        description: "Two parallel rows of 8 villas each, aligned around a 30-foot arterial roadway, flanked by entrance security gate and resident clubhouse.",
-        specs: ["Total Units: 16 Villas", "Internal Road: 30 ft Wide", "Gated Security: 24/7"]
-      }
+        image: "/images/optimized/skywork-gravity-master-plan.webp",
+        description:
+          "Two parallel rows of 8 villas flanking a 30-foot internal road with entrance security office, clubhouse, and gym.",
+        specs: ["16 Total Villas", "30 ft Internal Road", "Entrance Clubhouse & Gym"],
+      },
     ],
     amenities: [
-      { name: "Club House & Gym", icon: "Dumbbell" },
-      { name: "30-Ft Internal Road", icon: "Navigation" },
-      { name: "Gated Security Check", icon: "Shield" },
-      { name: "STP & Drainage", icon: "Droplets" },
-      { name: "Double Car Parking", icon: "Car" },
-      { name: "Rainwater Harvesting", icon: "CloudRain" }
+      { name: "Clubhouse & Gym" },
+      { name: "30-Ft Internal Road" },
+      { name: "24/7 Gated Security" },
+      { name: "Sewage Treatment Plant" },
+      { name: "Double Car Parking" },
+      { name: "Rainwater Harvesting" },
     ],
     locationAdvantages: [
-      { place: "NH-16 Highway Access", distance: "400 Metres", time: "2 mins walk" },
-      { place: "DN Regalia Mall", distance: "3.5 KM", time: "6 mins drive" },
-      { place: "Infocity-2 IT Hub", distance: "3.5 KM", time: "6 mins drive" },
-      { place: "Jatani Railway Junction", distance: "5.2 KM", time: "9 mins drive" },
-      { place: "Rasulgarh Square (Sky Work HQ)", distance: "14 KM", time: "20 mins via NH-16" },
-      { place: "Biju Patnaik Airport (BBI)", distance: "13 KM", time: "22 mins drive" }
-    ]
+      { place: "NH-16 Highway Access", distance: "400 m", time: "2 mins walk" },
+      { place: "DN Regalia Mall", distance: "3.5 km", time: "6 mins drive" },
+      { place: "Infocity-2 IT Hub", distance: "3.5 km", time: "6 mins drive" },
+      { place: "Khordha / Jatani Railway Station", distance: "5.2 km", time: "9 mins drive" },
+      { place: "Biju Patnaik Airport (BBI)", distance: "13 km", time: "22 mins drive" },
+    ],
   },
   {
     slug: "sky-greens",
     name: "Sky Greens",
-    tagline: "Contemporary Urban Living in Pristine Surroundings",
+    tagline: "Contemporary Living Along Chandaka Corridor",
     category: "Residential Apartments",
-    propertyType: "2 & 3 BHK Premium Apartments",
+    propertyType: "2 & 3 BHK Apartments",
+    bhkRange: "2 & 3 BHK",
+    startingPrice: "[PRICE PLACEHOLDER]",
+    reraNumber: "[RERA NO. PLACEHOLDER]",
     status: "Upcoming",
-    statusBadge: "Upcoming Launch",
+    statusBadge: "Upcoming",
+    locality: "Chandaka Road, Bhubaneswar",
     location: "Chandaka Road, Bhubaneswar",
     coordinates: "20.3520° N, 85.8012° E",
     builtUpArea: "1,150 – 1,620 sq. ft.",
-    configuration: "2 & 3 BHK Luxury Apartments with Private Sun Decks",
-    featuredImage: "/images/showcase/skywork-showcase-3.jpg",
+    configuration: "2 & 3 BHK Apartments · Clubhouse, Garden & Gym",
+    featuredImage: "/images/optimized/sky-greens.webp",
+    imageWidth: 1600,
+    imageHeight: 901,
     gallery: [
-      "/images/showcase/skywork-showcase-3.jpg",
-      "/images/projects/construction-quality-hero.png",
-      "/images/gallery/gallery-thumb-1.png",
-      "/images/projects/cloud-elite-render.png"
+      "/images/optimized/sky-greens.webp",
+      "/images/optimized/construction-site.webp",
     ],
-    overview: "Sky Greens is an upcoming residential community located along the green corridor of Chandaka Road, Bhubaneswar. Designed to harmoniously fuse modern urban architecture with nature, offering spacious 2 and 3 BHK homes equipped with lifestyle amenities and pre-launch introductory benefits.",
+    overview:
+      "Sky Greens on Chandaka Road, Bhubaneswar brings thoughtfully proportioned 2 and 3 BHK apartments together with landscaped gardens, a resident clubhouse, and a fitness gym — with pre-launch opportunities open for early enquiries.",
     highlights: [
-      "Prime address on scenic Chandaka Road",
-      "Thoughtfully planned 2 and 3 BHK layouts",
-      "Resident Clubhouse, Landscaped Garden & Gym",
-      "Pre-launch investor pricing and flexible payment milestones"
+      "Prime residential address on Chandaka Road, Bhubaneswar",
+      "2 & 3 BHK Vastu-aligned apartment layouts",
+      "Resident Clubhouse, Landscaped Garden & Gymnasium",
+      "Pre-launch early booking enquiries open",
     ],
     specs: {
-      structure: "RCC framed structure with seismic resistance compliance.",
-      flooring: "Vitrified tiles across living, dining, kitchen, and bedrooms.",
-      doors: "MDF laminated flush doors with stainless steel handles.",
-      windows: "Powder coated aluminum sliding glazed windows.",
-      kitchen: "Granite platform with SS sink and ceramic tile dado.",
-      toilets: "Anti-skid flooring, branded CP fittings, and ceramic wall tiles."
+      structure: "RCC framed structure adhering to seismic design codes.",
+      flooring: "Vitrified tile flooring across living, dining, and bedrooms.",
+      doors: "Laminated flush doors with stainless steel hardware.",
+      windows: "Powder-coated sliding glazed windows.",
+      kitchen: "Granite countertop with stainless steel sink and ceramic dado.",
     },
     floorPlans: [
       {
-        title: "2 BHK Luxury Suite",
-        description: "1,150 sq. ft. layout with spacious living-dining, modular kitchen, master suite with attached bath, guest bedroom and balcony.",
-        specs: ["Area: 1,150 sq. ft.", "Balconies: 2", "Bathrooms: 2"]
+        title: "2 BHK Apartment Layout",
+        description: "Functional 2 BHK home with spacious living-dining, modular kitchen nook, and private balconies.",
+        specs: ["2 Bedrooms", "2 Bathrooms", "2 Balconies"],
       },
       {
-        title: "3 BHK Grand Residence",
-        description: "1,620 sq. ft. spacious residence designed for joint and growing families with dual balconies and walk-in dresser nook.",
-        specs: ["Area: 1,620 sq. ft.", "Balconies: 3", "Bathrooms: 3"]
-      }
+        title: "3 BHK Family Residence",
+        description: "Expansive 3 BHK layout engineered for cross-ventilation and generous daylight.",
+        specs: ["3 Bedrooms", "3 Bathrooms", "Dual Balconies"],
+      },
     ],
     amenities: [
-      { name: "Resident Clubhouse", icon: "Building" },
-      { name: "Fitness Gymnasium", icon: "Dumbbell" },
-      { name: "Landscaped Garden", icon: "Trees" },
-      { name: "Children Play Area", icon: "Smile" },
-      { name: "24/7 Security & CCTV", icon: "Shield" },
-      { name: "Covered Car Parking", icon: "Car" }
+      { name: "Clubhouse" },
+      { name: "Landscaped Garden" },
+      { name: "Gymnasium" },
+      { name: "24/7 Security" },
+      { name: "Covered Parking" },
     ],
     locationAdvantages: [
-      { place: "Chandaka Forest Corridor", distance: "1.0 KM", time: "2 mins drive" },
-      { place: "Patia Infocity Hub", distance: "4.5 KM", time: "8 mins drive" },
-      { place: "KIIT University Campus", distance: "5.0 KM", time: "10 mins drive" },
-      { place: "Nandankanan Zoological Park", distance: "4.0 KM", time: "7 mins drive" }
-    ]
+      { place: "Chandaka Green Corridor", distance: "1 km", time: "2 mins drive" },
+      { place: "Patia IT Corridor", distance: "4.5 km", time: "8 mins drive" },
+      { place: "KIIT University Campus", distance: "5 km", time: "10 mins drive" },
+    ],
   },
   {
     slug: "sky-villas",
     name: "Sky Villas",
-    tagline: "Exclusive Private Sanctuary for Discerning Families",
+    tagline: "15 Exclusive Gated Duplex & Triplex Residences",
     category: "Luxury Villa Enclave",
     propertyType: "Duplex & Triplex Villas",
+    bhkRange: "3 & 4 BHK Villas",
+    startingPrice: "[PRICE PLACEHOLDER]",
+    reraNumber: "[RERA NO. PLACEHOLDER]",
     status: "Completed",
-    statusBadge: "Ready Possession",
+    statusBadge: "Completed",
+    locality: "Patia Extension, Bhubaneswar",
     location: "Patia Extension, Bhubaneswar",
     coordinates: "20.3610° N, 85.8230° E",
     builtUpArea: "2,200 – 3,100 sq. ft.",
-    configuration: "3 & 4 BHK Duplex / Triplex Custom Villas",
-    featuredImage: "/images/showcase/skywork-showcase-1.jpg",
+    configuration: "15 Exclusive Duplex & Triplex Villas",
+    featuredImage: "/images/optimized/sky-villas.webp",
+    imageWidth: 1600,
+    imageHeight: 900,
     gallery: [
-      "/images/showcase/skywork-showcase-1.jpg",
-      "/images/showcase/skywork-showcase-5.jpg",
-      "/images/projects/skywork-gravity-exterior.png",
-      "/images/projects/skywork-gravity-villa.png",
-      "/images/gallery/gallery-thumb-2.png"
+      "/images/optimized/sky-villas.webp",
+      "/images/optimized/villa-side-elevation.webp",
     ],
-    overview: "Sky Villas at Patia Extension is an exclusive low-density private sanctuary comprising only 15 bespoke duplex and triplex residences. Surrounded by Bhubaneswar’s premier educational and IT corridor, it offers the ultimate privacy of an independent villa within a gated, secure enclave.",
+    overview:
+      "Sky Villas at Patia Extension is an intimate, low-density gated enclave comprising just 15 exclusive duplex and triplex villas protected by 24×7 security in one of Bhubaneswar's strongest residential appreciation corridors.",
     highlights: [
-      "Only 15 exclusive custom-crafted villa units",
-      "High-appreciation residential pocket in Patia Extension",
-      "Full gated perimeter security with 24×7 guard patrol",
-      "Independent terrace and double private car porch per villa"
+      "Limited enclave of only 15 exclusive villa residences",
+      "Duplex and Triplex independent architectural formats",
+      "Gated community with 24×7 controlled security",
+      "Located in high-demand Patia Extension, Bhubaneswar",
     ],
     specs: {
-      structure: "Heavy-duty RCC frame with first-class brick masonry.",
-      flooring: "Imported vitrified marble-finish floor tiles.",
-      doors: "Solid seasoned teak wood main entrance door.",
-      windows: "German UPVC glazed sliding profiles.",
-      kitchen: "Granite cooking counter with piped gas provision.",
-      toilets: "Concealed diverters and designer sanitary fixtures."
+      structure: "RCC framed structure with precision brick masonry.",
+      flooring: "Large-format vitrified flooring throughout living & bedrooms.",
+      doors: "Hardwood main entrance door with veneer polish.",
+      windows: "UPVC glazed sliding profiles.",
+      kitchen: "Polished granite platform with stainless steel sink.",
     },
     floorPlans: [
       {
-        title: "Duplex Villa (2,200 sq. ft.)",
-        description: "G+1 configuration with sprawling hall, 3 ensuite bedrooms, private kitchen garden, and covered portico.",
-        specs: ["Built-up: 2,200 sq. ft.", "Bedrooms: 3 BHK", "Porch: 2 Cars"]
+        title: "Duplex Villa Configuration",
+        description: "G+1 private residence with living lounge, kitchen, 3 bedrooms, and covered car porch.",
+        specs: ["G+1 Duplex", "Double Car Porch", "Private Terrace"],
       },
       {
-        title: "Triplex Villa (3,100 sq. ft.)",
-        description: "G+2 configuration including private entertainment floor, home theatre space, rooftop terrace garden and 4 bedrooms.",
-        specs: ["Built-up: 3,100 sq. ft.", "Bedrooms: 4 BHK + Lounge", "Terrace: Private"]
-      }
+        title: "Triplex Villa Configuration",
+        description: "G+2 residence featuring an upper family lounge and expansive private rooftop sit-out.",
+        specs: ["G+2 Triplex", "Family Lounge", "Rooftop Sit-out"],
+      },
     ],
     amenities: [
-      { name: "24×7 Gated Security", icon: "ShieldCheck" },
-      { name: "Independent Terrace", icon: "Sun" },
-      { name: "Double Car Porch", icon: "Car" },
-      { name: "Underground Cabling", icon: "Zap" },
-      { name: "Solar Street Lighting", icon: "Sun" }
+      { name: "24×7 Gated Security" },
+      { name: "Independent Terrace" },
+      { name: "Double Car Porch" },
+      { name: "Paved Internal Driveway" },
     ],
     locationAdvantages: [
-      { place: "Patia Square", distance: "2.5 KM", time: "5 mins drive" },
-      { place: "Infocity IT Park", distance: "3.0 KM", time: "6 mins drive" },
-      { place: "KIMS Super Speciality Hospital", distance: "3.5 KM", time: "7 mins drive" },
-      { place: "Silicon Institute of Technology", distance: "2.0 KM", time: "4 mins drive" }
-    ]
+      { place: "Patia Square", distance: "2.5 km", time: "5 mins drive" },
+      { place: "Infocity IT Park", distance: "3 km", time: "6 mins drive" },
+      { place: "KIMS Super Speciality Hospital", distance: "3.5 km", time: "7 mins drive" },
+    ],
   },
   {
     slug: "sky-habitat",
     name: "Sky Habitat",
-    tagline: "Quality Living Crafted for First-Time Homebuyers",
+    tagline: "Smart Value Living Near SUM Hospital",
     category: "Affordable Housing",
-    propertyType: "1, 2 & 3 BHK Value Apartments",
+    propertyType: "Value Residential Homes",
+    bhkRange: "1, 2 & 3 BHK",
+    startingPrice: "[PRICE PLACEHOLDER]",
+    reraNumber: "[RERA NO. PLACEHOLDER]",
     status: "Completed",
-    statusBadge: "Delivered & Occupied",
+    statusBadge: "Completed",
+    locality: "Near SUM Hospital, Bhubaneswar",
     location: "Near SUM Hospital, Bhubaneswar",
     coordinates: "20.2642° N, 85.7725° E",
     builtUpArea: "750 – 1,350 sq. ft.",
-    configuration: "1, 2 & 3 BHK Homes with Premium Essentials",
-    featuredImage: "/images/showcase/skywork-showcase-6.jpg",
+    configuration: "Affordable Homes · First-Time Buyer Friendly",
+    featuredImage: "/images/optimized/sky-habitat.webp",
+    imageWidth: 1600,
+    imageHeight: 900,
     gallery: [
-      "/images/showcase/skywork-showcase-6.jpg",
-      "/images/projects/skywork-gravity-community.png",
-      "/images/gallery/gallery-thumb-1.png",
-      "/images/projects/construction-quality-hero.png"
+      "/images/optimized/sky-habitat.webp",
+      "/images/optimized/skywork-gravity-community.webp",
     ],
-    overview: "Sky Habitat is a celebrated completed residential development near SUM Hospital, Bhubaneswar. Engineered specifically for budget-conscious families and smart investors, it blends uncompromised structural quality, Vastu design, and reliable daily amenities at an accessible price point.",
+    overview:
+      "Sky Habitat near SUM Hospital, Bhubaneswar delivers thoughtfully designed affordable housing with practical daily amenities, crafted especially for first-time homebuyers seeking long-term value.",
     highlights: [
-      "Prime healthcare and education corridor near SUM Hospital",
-      "100% completed and handed over to happy homeowners",
-      "Vastu-compliant layouts optimizing every square foot",
-      "Proven capital appreciation and strong rental yield"
+      "Minutes from SUM Hospital & Medical College, Bhubaneswar",
+      "Tailored for first-time buyers and young families",
+      "Premium daily essentials and Vastu-aligned layouts",
+      "Reliable structural quality with clear legal documentation",
     ],
     specs: {
-      structure: "RCC framed structure as per National Building Code standards.",
-      flooring: "Vitrified tiles in all rooms with ceramic toilet flooring.",
-      doors: "Flush doors with hard wood frames and stainless steel locks.",
-      windows: "Powder coated aluminum frames with glass panes.",
-      kitchen: "Granite slab with stainless steel sink."
+      structure: "RCC framed structure complying with National Building Code.",
+      flooring: "Vitrified tiles in living and bedrooms; ceramic tiles in baths.",
+      doors: "Flush doors with hardwood frames and SS hardware.",
+      windows: "Aluminium sliding glazed frames.",
+      kitchen: "Granite slab with stainless steel sink.",
     },
     floorPlans: [
       {
-        title: "1 BHK Compact Smart Home",
-        description: "750 sq. ft. optimized layout for young professionals and investors.",
-        specs: ["Area: 750 sq. ft.", "Balcony: 1", "Bedrooms: 1"]
+        title: "Compact & Value Residences",
+        description: "Space-efficient layouts maximizing daylight, ventilation, and zero wasted corridor space.",
+        specs: ["Vastu Aligned", "Natural Ventilation", "Utility Balcony"],
       },
-      {
-        title: "2 BHK Family Suite",
-        description: "1,050 sq. ft. functional layout featuring two comfortable bedrooms and open living-dining hall.",
-        specs: ["Area: 1,050 sq. ft.", "Balconies: 2", "Bedrooms: 2"]
-      }
     ],
     amenities: [
-      { name: "Elevator / Lift Service", icon: "ArrowUpCircle" },
-      { name: "24/7 Security Personnel", icon: "Shield" },
-      { name: "DG Generator Backup", icon: "Zap" },
-      { name: "Borewell Water Supply", icon: "Droplets" },
-      { name: "Intercom Facility", icon: "PhoneCall" }
+      { name: "Lift Access" },
+      { name: "24/7 Security" },
+      { name: "Power Backup" },
+      { name: "Borewell Water Supply" },
     ],
     locationAdvantages: [
-      { place: "SUM Hospital & Medical College", distance: "800 Metres", time: "2 mins drive" },
-      { place: "Khandagiri Caves & Square", distance: "3.0 KM", time: "6 mins drive" },
-      { place: "ITER Engineering College", distance: "4.0 KM", time: "8 mins drive" },
-      { place: "NH-16 Bypass", distance: "2.5 KM", time: "5 mins drive" }
-    ]
-  }
+      { place: "SUM Hospital & Medical College", distance: "800 m", time: "2 mins drive" },
+      { place: "Khandagiri Square", distance: "3 km", time: "6 mins drive" },
+      { place: "NH-16 Bypass", distance: "2.5 km", time: "5 mins drive" },
+    ],
+  },
 ];
 
 export const TESTIMONIALS = [
   {
-    quote: "Sky Work Construction made our home-buying process smooth and stress-free. The team was transparent, patient, and professional from day one. I finally found a place that feels truly like mine in Bhubaneswar.",
+    quote:
+      "Sky Work Construction made our home-buying process smooth and stress-free. The team was transparent, patient, and professional from day one. I finally found a place that feels truly like mine.",
     author: "Debabrata Rout",
-    role: "Homeowner",
+    initials: "DR",
     project: "Skywork Gravity",
-    verified: true,
-    rating: 5
+    date: "January 2026",
+    rating: 5,
   },
   {
-    quote: "From site visit to legal paperwork and actual possession, the Sky Work team was completely honest. Zero unexpected charges, on-time possession, and the construction finishing is top-notch.",
+    quote:
+      "From site inspection to documentation, everything was communicated upfront with zero surprises. The duplex ventilation and rooftop space at Cloud Elite exceeded what we expected.",
     author: "Prasanta K. Mohanty",
-    role: "Resident",
+    initials: "PM",
     project: "Cloud Elite",
-    verified: true,
-    rating: 5
+    date: "November 2025",
+    rating: 5,
   },
   {
-    quote: "As a first-time homebuyer, I had a lot of doubts regarding Vastu, structural quality, and loan approvals. Their relationship managers guided us through every step like family. Highly recommended!",
-    author: "Subhasmita & Alok Pattnaik",
-    role: "Homeowner",
+    quote:
+      "As first-time buyers near SUM Hospital, we appreciated how patiently their advisor walked us through Vastu alignment, structure checks, and handover paperwork.",
+    author: "Subhasmita Pattnaik",
+    initials: "SP",
     project: "Sky Habitat",
-    verified: true,
-    rating: 5
-  }
+    date: "August 2025",
+    rating: 5,
+  },
 ];
 
 export const GALLERY_ITEMS = [
-  // 6 New WhatsApp Images from the images/ folder
-  {
-    id: 101,
-    title: "Luxury Duplex Facade at Dusk",
-    category: "Exterior",
-    image: "/images/showcase/skywork-showcase-1.jpg",
-    project: "Sky Villas",
-    desc: "Architectural evening exterior illumination showcasing warm accent lights, modern geometric pergolas, and double car porch."
-  },
-  {
-    id: 102,
-    title: "Modern Contemporary Duplex Elevation",
-    category: "Exterior",
-    image: "/images/showcase/skywork-showcase-2.jpg",
-    project: "Skywork Gravity",
-    desc: "G+1 luxury duplex villa with natural wood finish paneling, glass railings, and expansive floor-to-ceiling windows."
-  },
-  {
-    id: 103,
-    title: "Gated Villa Avenue & Landscaped Entrance",
-    category: "Project Highlights",
-    image: "/images/showcase/skywork-showcase-3.jpg",
-    project: "Sky Greens",
-    desc: "Lush green landscaped front lawn and stone-paved driveway leading to private residential duplex retreat."
-  },
-  {
-    id: 104,
-    title: "Cloud Elite Daylight Architectural Elevation",
-    category: "Exterior",
-    image: "/images/showcase/skywork-showcase-4.jpg",
-    project: "Cloud Elite",
-    desc: "Vibrant daylight perspective of 4 BHK luxury duplex with rooftop garden living, just 50m from NH-16."
-  },
-  {
-    id: 105,
-    title: "Contemporary Villa Side Elevation & Balconies",
-    category: "Exterior",
-    image: "/images/showcase/skywork-showcase-5.jpg",
-    project: "Sky Villas",
-    desc: "Sleek architectural lines with stone textures, designer louvers, and private master bedroom sit-out balcony."
-  },
-  {
-    id: 106,
-    title: "Sky Habitat Modern Residential Horizon",
-    category: "Project Highlights",
-    image: "/images/showcase/skywork-showcase-6.jpg",
-    project: "Sky Habitat",
-    desc: "Harmonious blend of sustainable architectural engineering, manicured shrubs, and Vastu-compliant layout."
-  },
-  // Existing verified renders & plans
   {
     id: 1,
-    title: "Skywork Gravity Duplex Villa Elevation",
+    title: "Cloud Elite Daylight Facade",
     category: "Exterior",
-    image: "/images/projects/skywork-gravity-villa.png",
-    project: "Skywork Gravity",
-    desc: "Modern G+1 architectural duplex front elevation featuring double parking and glass balcony."
+    image: "/images/optimized/cloud-elite-hero.webp",
+    width: 1600,
+    height: 893,
+    project: "Cloud Elite",
+    desc: "4 BHK duplex elevation at Janla, 50m from NH-16.",
   },
   {
     id: 2,
-    title: "Cloud Elite Aerial Architectural Render",
+    title: "Skywork Gravity Front Elevation",
     category: "Exterior",
-    image: "/images/projects/cloud-elite-render.png",
-    project: "Cloud Elite",
-    desc: "Luxury 4 BHK duplex enclave located 50m from NH-16 with private rooftop gardens."
+    image: "/images/optimized/skywork-gravity-villa.webp",
+    width: 1600,
+    height: 758,
+    project: "Skywork Gravity",
+    desc: "G+1 duplex facade with covered double car parking.",
   },
   {
     id: 3,
-    title: "Skywork Gravity Gated Avenue & Landscaping",
-    category: "Project Highlights",
-    image: "/images/projects/skywork-gravity-community.png",
-    project: "Skywork Gravity",
-    desc: "30-foot wide central internal driveway flanked by synchronized duplex rows."
+    title: "Sky Villas Dusk Illumination",
+    category: "Exterior",
+    image: "/images/optimized/sky-villas.webp",
+    width: 1600,
+    height: 900,
+    project: "Sky Villas",
+    desc: "Evening architectural lighting across Patia Extension residences.",
   },
   {
     id: 4,
-    title: "Structural Engineering & Quality Concrete Pours",
-    category: "Construction Progress",
-    image: "/images/projects/construction-quality-hero.png",
-    project: "Sky Work Sites",
-    desc: "RCC framed structure built on verified seismic engineering standards and high-grade rebar."
+    title: "Contemporary Duplex Glazing",
+    category: "Exterior",
+    image: "/images/optimized/contemporary-duplex.webp",
+    width: 1600,
+    height: 900,
+    project: "Skywork Gravity",
+    desc: "Wood-tone louvers, glass balconies, and daylight openings.",
   },
   {
     id: 5,
-    title: "Skywork Gravity Villa Exterior Facade",
-    category: "Exterior",
-    image: "/images/projects/skywork-gravity-exterior.png",
-    project: "Skywork Gravity",
-    desc: "Weather-resistant exterior acrylic emulsion finishes and modern geometric clean lines."
+    title: "Landscaped Villa Avenue",
+    category: "Community",
+    image: "/images/optimized/sky-greens.webp",
+    width: 1600,
+    height: 901,
+    project: "Sky Greens",
+    desc: "Manicured front green buffer and stone-paved arrival court.",
   },
   {
     id: 6,
-    title: "Master Community Layout & Circulation Plan",
-    category: "Project Highlights",
-    image: "/images/projects/skywork-gravity-master-plan.png",
+    title: "Gated Community Streetscape",
+    category: "Community",
+    image: "/images/optimized/skywork-gravity-community.webp",
+    width: 1600,
+    height: 1133,
     project: "Skywork Gravity",
-    desc: "16 exclusive villas in Block A & B with entrance security and clubhouse."
+    desc: "30-foot wide central driveway separating Block A and Block B.",
   },
   {
     id: 7,
-    title: "South-Facing Block A Architectural Floor Plan",
-    category: "Project Highlights",
-    image: "/images/projects/skywork-gravity-block-a-plan.png",
-    project: "Skywork Gravity",
-    desc: "Detailed spatial layout of Ground and First Floor for Units 100-107."
+    title: "Structural RCC Inspection",
+    category: "Progress",
+    image: "/images/optimized/construction-site.webp",
+    width: 1024,
+    height: 683,
+    project: "Ongoing Sites",
+    desc: "Seismic-compliant RCC frame engineering on active site.",
   },
   {
     id: 8,
-    title: "North-Facing Block B Architectural Floor Plan",
-    category: "Project Highlights",
-    image: "/images/projects/skywork-gravity-block-b-plan.png",
+    title: "Block A & B Master Plan",
+    category: "Blueprints",
+    image: "/images/optimized/skywork-gravity-master-plan.webp",
+    width: 1600,
+    height: 1133,
     project: "Skywork Gravity",
-    desc: "Detailed spatial layout of Ground and First Floor for Units 200-207."
+    desc: "16 exclusive duplexes with entrance clubhouse and security.",
   },
   {
     id: 9,
-    title: "Janla & NH-16 Corridor Regional Location Map",
-    category: "Project Highlights",
-    image: "/images/projects/skywork-gravity-location-map.png",
-    project: "Janla Hub",
-    desc: "Strategically located minutes from DN Regalia, Infocity-2, and Khordha Station."
+    title: "Villa Side Louver Elevation",
+    category: "Exterior",
+    image: "/images/optimized/villa-side-elevation.webp",
+    width: 1600,
+    height: 901,
+    project: "Sky Villas",
+    desc: "Crisp horizontal balcony bands and shaded outdoor sit-outs.",
   },
-  {
-    id: 10,
-    title: "Contemporary Living Room & Interior Volume",
-    category: "Interior",
-    image: "/images/gallery/gallery-thumb-1.png",
-    project: "Cloud Elite",
-    desc: "Generous 22x10 ft living room area with optimal natural light and vitrified floors."
-  },
-  {
-    id: 11,
-    title: "Master Suite & Bedroom Finishing",
-    category: "Interior",
-    image: "/images/gallery/gallery-thumb-2.png",
-    project: "Skywork Gravity",
-    desc: "15x12 ft master bedroom with attached bathroom and large UPVC windows."
-  }
 ];

@@ -1,23 +1,27 @@
 import { useState } from "react";
-import Head from "next/head";
 import Header from "./Header";
 import Footer from "./Footer";
 import EnquiryModal from "../ui/EnquiryModal";
-import WhatsAppButton from "../ui/WhatsAppButton";
+import MobileActionBar from "../ui/MobileActionBar";
+import Preloader from "../ui/Preloader";
+import SeoHead from "../seo/SeoHead";
 import { COMPANY_INFO } from "@/data/companyData";
 
 export default function Layout({
   children,
   title,
-  description = COMPANY_INFO.shortDesc,
-  ogImage = "/images/projects/cloud-elite-render.png"
+  description = COMPANY_INFO.heroSupport,
+  keywords,
+  ogImage = "/images/og-cover.jpg",
+  ogType = "website",
+  breadcrumbs = null,
+  structuredData = null,
+  noindex = false,
+  transparentHeader = false,
+  withPreloader = false,
 }) {
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState("");
-
-  const pageTitle = title
-    ? `${title} | ${COMPANY_INFO.name}`
-    : `${COMPANY_INFO.name} | ${COMPANY_INFO.tagline} - Bhubaneswar, Odisha`;
 
   const handleOpenEnquiry = (projectName = "") => {
     setSelectedProject(projectName);
@@ -25,32 +29,47 @@ export default function Layout({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900">
-      <Head>
-        <title>{pageTitle}</title>
-        <meta name="description" content={description} />
-        <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={description} />
-        <meta property="og:image" content={ogImage} />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-      </Head>
+    <div className="min-h-screen flex flex-col bg-sand text-ink">
+      <SeoHead
+        title={title}
+        description={description}
+        keywords={keywords}
+        ogImage={ogImage}
+        ogType={ogType}
+        breadcrumbs={breadcrumbs}
+        structuredData={structuredData}
+        noindex={noindex}
+      />
 
-      <Header onOpenEnquiry={() => handleOpenEnquiry()} />
+      {withPreloader && <Preloader />}
 
-      <main className="flex-grow">
-        {typeof children === "function" ? children({ onOpenEnquiry: handleOpenEnquiry }) : children}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-gold focus:text-navy focus:px-4 focus:py-2 focus:rounded-pill focus:text-xs focus:font-bold"
+      >
+        Skip to main content
+      </a>
+
+      <Header
+        onOpenEnquiry={() => handleOpenEnquiry()}
+        transparentOverHero={transparentHeader}
+      />
+
+      <main id="main-content" className="flex-grow">
+        {typeof children === "function"
+          ? children({ onOpenEnquiry: handleOpenEnquiry })
+          : children}
       </main>
 
-      <Footer onOpenEnquiry={() => handleOpenEnquiry()} />
+      <Footer />
+
+      <MobileActionBar onOpenEnquiry={handleOpenEnquiry} />
 
       <EnquiryModal
         isOpen={enquiryOpen}
         onClose={() => setEnquiryOpen(false)}
         defaultProject={selectedProject}
       />
-
-      <WhatsAppButton />
     </div>
   );
 }

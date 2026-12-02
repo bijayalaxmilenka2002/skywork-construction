@@ -1,10 +1,31 @@
-import { useState } from "react";
-import { X, ChevronLeft, ChevronRight, Tag } from "lucide-react";
-import Image from "next/image";
+import { useEffect } from "react";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
-export default function LightboxModal({ isOpen, images = [], currentIndex = 0, onClose, onIndexChange }) {
+export default function LightboxModal({
+  isOpen,
+  images = [],
+  currentIndex = 0,
+  onClose,
+  onIndexChange,
+}) {
+  useEffect(() => {
+    if (!isOpen || images.length === 0) return;
+    document.body.style.overflow = "hidden";
+    const handleKey = (e) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowLeft")
+        onIndexChange((currentIndex - 1 + images.length) % images.length);
+      if (e.key === "ArrowRight")
+        onIndexChange((currentIndex + 1) % images.length);
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKey);
+    };
+  }, [isOpen, currentIndex, images.length, onClose, onIndexChange]);
+
   if (!isOpen || images.length === 0) return null;
-
   const current = images[currentIndex] || images[0];
 
   const handlePrev = () => {
@@ -16,58 +37,69 @@ export default function LightboxModal({ isOpen, images = [], currentIndex = 0, o
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md p-4 animate-in fade-in duration-200">
-      {/* Close button */}
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Gallery Lightbox"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-navy-900/95 backdrop-blur-md p-4 transition-opacity duration-300"
+      onClick={onClose}
+    >
       <button
-        onClick={onClose}
-        className="absolute top-6 right-6 z-50 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
-        aria-label="Close"
+        onClick={(e) => {
+          e.stopPropagation();
+          onClose();
+        }}
+        className="absolute top-4 right-4 sm:top-6 sm:right-6 z-50 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+        aria-label="Close lightbox"
       >
-        <X className="w-6 h-6" />
+        <X className="w-5 h-5" />
       </button>
 
-      {/* Prev button */}
-      <button
-        onClick={handlePrev}
-        className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-50 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
-        aria-label="Previous image"
+      {images.length > 1 && (
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            handlePrev();
+          }}
+          className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-50 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+          aria-label="Previous image"
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+      )}
+
+      {images.length > 1 && (
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            handleNext();
+          }}
+          className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-50 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+          aria-label="Next image"
+        >
+          <ChevronRight className="w-5 h-5" />
+        </button>
+      )}
+
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="max-w-5xl w-full flex flex-col items-center px-8 sm:px-14 animate-in fade-in zoom-in-95 duration-300"
       >
-        <ChevronLeft className="w-6 h-6" />
-      </button>
+        <img
+          src={current.image || current.src}
+          alt={current.alt || current.title || "Sky Work Construction"}
+          className="max-h-[70vh] w-auto max-w-full object-contain rounded-card shadow-lift"
+        />
 
-      {/* Next button */}
-      <button
-        onClick={handleNext}
-        className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-50 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
-        aria-label="Next image"
-      >
-        <ChevronRight className="w-6 h-6" />
-      </button>
-
-      {/* Main image view */}
-      <div className="max-w-5xl w-full flex flex-col items-center">
-        <div className="relative w-full h-[65vh] sm:h-[75vh]">
-          <Image
-            src={current.image || current.src}
-            alt={current.title || "Sky Work Construction"}
-            fill
-            className="object-contain"
-            priority
-          />
-        </div>
-
-        {/* Caption */}
         <div className="text-center mt-4 text-white space-y-1 max-w-xl">
-          <div className="flex items-center justify-center space-x-2 text-xs text-brand-400 font-bold uppercase tracking-wider">
-            <Tag className="w-3.5 h-3.5" />
-            <span>{current.category || current.project || "Sky Work Showcase"}</span>
-            <span>•</span>
-            <span>
-              {currentIndex + 1} of {images.length}
-            </span>
+          <div className="text-[11px] text-gold font-semibold uppercase tracking-[0.14em]">
+            {current.category || current.project || "Gallery"} • {currentIndex + 1} /{" "}
+            {images.length}
           </div>
-          <h4 className="text-lg font-bold">{current.title}</h4>
-          {current.desc && <p className="text-xs text-slate-300">{current.desc}</p>}
+          <h4 className="font-display text-lg font-semibold">{current.title}</h4>
+          {current.desc && (
+            <p className="text-xs text-white/75 leading-relaxed">{current.desc}</p>
+          )}
         </div>
       </div>
     </div>

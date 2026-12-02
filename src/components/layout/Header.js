@@ -1,127 +1,114 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { useRouter } from "next/router";
-import { Phone, Mail, MapPin, Menu, X, ArrowRight, Calendar } from "lucide-react";
+import { Menu, X, Calendar, ArrowUpRight, Phone } from "lucide-react";
 import { COMPANY_INFO } from "@/data/companyData";
+import { trackEvent } from "@/utils/analytics";
 
-export default function Header({ onOpenEnquiry }) {
-  const [isScrolled, setIsScrolled] = useState(false);
+export default function Header({ onOpenEnquiry, transparentOverHero = false }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const lastY = useRef(0);
   const router = useRouter();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 40);
+
+      // Hide on scroll down (>140px), reveal on scroll up
+      if (y > 140 && y > lastY.current + 6) {
+        setHidden(true);
+      } else if (y < lastY.current - 6 || y <= 80) {
+        setHidden(false);
+      }
+      lastY.current = y;
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close mobile menu on route change
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [router.asPath]);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    document.body.style.overflow = "hidden";
+    const onKey = (e) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [mobileMenuOpen]);
+
   const navLinks = [
     { label: "Home", href: "/" },
-    { label: "About Us", href: "/about" },
+    { label: "About", href: "/about" },
     { label: "Projects", href: "/projects" },
     { label: "Gallery", href: "/gallery" },
-    { label: "Contact Us", href: "/contact" }
+    { label: "Contact", href: "/contact" },
   ];
+
+  const isTransparent = transparentOverHero && !scrolled;
 
   return (
     <>
-      {/* Top Notification / Contact Bar */}
-      <div className="bg-navy-900 text-slate-300 text-xs py-2 px-4 sm:px-8 border-b border-white/10 hidden md:block transition-all">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center space-x-6">
-            <a
-              href={`tel:${COMPANY_INFO.primaryPhone.replace(/\s+/g, "")}`}
-              className="flex items-center space-x-2 hover:text-brand-400 transition-colors"
-            >
-              <Phone className="w-3.5 h-3.5 text-brand-400" />
-              <span>{COMPANY_INFO.primaryPhone}</span>
-            </a>
-            <a
-              href={`mailto:${COMPANY_INFO.primaryEmail}`}
-              className="flex items-center space-x-2 hover:text-brand-400 transition-colors"
-            >
-              <Mail className="w-3.5 h-3.5 text-brand-400" />
-              <span>{COMPANY_INFO.primaryEmail}</span>
-            </a>
-            <span className="flex items-center space-x-2 text-slate-400">
-              <MapPin className="w-3.5 h-3.5 text-brand-400" />
-              <span>Rasulgarh, Bhubaneswar, Odisha</span>
-            </span>
-          </div>
-
-          <div className="flex items-center space-x-4">
-            <span className="inline-flex items-center text-emerald-400 font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse mr-1.5"></span>
-              {COMPANY_INFO.heroSubtitle}
-            </span>
-            <span className="text-slate-500">|</span>
-            <a
-              href={COMPANY_INFO.brochureUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-brand-300 hover:text-white font-medium underline underline-offset-4 transition-colors"
-            >
-              Download Brochure (PDF)
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Sticky Header */}
       <header
-        className={`sticky top-0 z-40 transition-all duration-300 ${
-          isScrolled
-            ? "glass-nav py-3 shadow-lg shadow-black/5"
-            : "bg-white/95 backdrop-blur-md py-4 border-b border-slate-100"
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+          hidden && !mobileMenuOpen ? "-translate-y-full" : "translate-y-0"
+        } ${
+          isTransparent
+            ? "bg-transparent py-4"
+            : "bg-navy/95 backdrop-blur-md border-b border-white/10 py-3 shadow-soft"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="container-arch flex items-center justify-between gap-4">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-3 group">
-            <div className="relative h-12 w-12 sm:h-14 sm:w-14 transition-transform duration-300 group-hover:scale-105">
-              <Image
-                src="/images/logo/logo-main.png"
+          <Link href="/" className="flex items-center gap-3 shrink-0 group">
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-card bg-white p-1 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+              <img
+                src="/images/optimized/logo-main.webp"
                 alt="Sky Work Construction Logo"
-                fill
-                className="object-contain"
-                priority
+                width={40}
+                height={37}
+                className="w-full h-full object-contain"
               />
             </div>
-            <div>
-              <div className="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 group-hover:text-brand-600 transition-colors">
-                SKY WORK
-              </div>
-              <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-slate-700">
-                CONSTRUCTION
-              </div>
+            <div className="leading-tight">
+              <span className="font-display font-semibold text-base sm:text-lg tracking-tight text-white block">
+                Sky Work
+              </span>
+              <span className="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold block">
+                Construction
+              </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-8">
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => {
-              const isActive = router.pathname === link.href;
+              const isActive =
+                link.href === "/"
+                  ? router.pathname === "/"
+                  : router.pathname.startsWith(link.href);
               return (
                 <Link
-                  key={link.label}
+                  key={link.href}
                   href={link.href}
-                  className={`text-sm font-semibold tracking-wide transition-all relative py-1 ${
-                    isActive
-                      ? "text-brand-600 font-bold"
-                      : "text-slate-700 hover:text-brand-600"
+                  className={`relative py-1.5 text-sm font-medium tracking-wide transition-colors ${
+                    isActive ? "text-gold" : "text-white/90 hover:text-gold"
                   }`}
                 >
                   {link.label}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 w-full h-0.5 bg-brand-600 rounded-full" />
+                    <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gold" />
                   )}
                 </Link>
               );
@@ -129,83 +116,142 @@ export default function Header({ onOpenEnquiry }) {
           </nav>
 
           {/* Desktop Right CTA */}
-          <div className="hidden lg:flex items-center space-x-4">
-            <button
-              onClick={onOpenEnquiry}
-              className="inline-flex items-center space-x-2 bg-brand-600 hover:bg-brand-700 text-white px-5 py-2.5 rounded-lg text-sm font-semibold shadow-md shadow-brand-500/20 hover:shadow-lg hover:shadow-brand-500/30 transition-all duration-300 hover:-translate-y-0.5"
+          <div className="hidden lg:flex items-center gap-4 shrink-0">
+            <a
+              href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`}
+              onClick={() => trackEvent("call_click", { location: "header" })}
+              className="text-xs font-medium text-white/85 hover:text-gold transition-colors inline-flex items-center gap-1.5"
             >
-              <Calendar className="w-4 h-4" />
-              <span>Book a Site Visit</span>
+              <Phone className="w-3.5 h-3.5 text-gold" />
+              <span>{COMPANY_INFO.phone}</span>
+            </a>
+            <button
+              data-magnetic
+              onClick={() => onOpenEnquiry()}
+              className="btn-gold-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-pill text-xs font-bold tracking-wide shadow-soft transition-all duration-300"
+            >
+              <Calendar className="w-3.5 h-3.5" />
+              <span>Book Site Visit</span>
             </button>
           </div>
 
-          {/* Mobile Hamburger Button */}
-          <div className="lg:hidden flex items-center space-x-2">
+          {/* Mobile Controls */}
+          <div className="lg:hidden flex items-center gap-2">
             <button
-              onClick={onOpenEnquiry}
-              className="text-xs bg-brand-50 text-brand-600 font-bold px-3 py-2 rounded-lg border border-brand-200"
+              onClick={() => onOpenEnquiry()}
+              className="btn-gold-shine text-[11px] font-bold px-3.5 py-2 rounded-pill shadow-sm"
             >
-              Site Visit
+              Book Visit
             </button>
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors"
-              aria-label="Toggle menu"
+              onClick={() => setMobileMenuOpen(true)}
+              className="p-2 rounded-card text-white hover:bg-white/10 transition-colors"
+              aria-label="Open menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              <Menu className="w-6 h-6" />
             </button>
           </div>
         </div>
+      </header>
 
-        {/* Mobile Slide-down Menu */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-slate-200 bg-white shadow-xl animate-in slide-in-from-top-4 duration-200">
-            <div className="px-6 py-6 space-y-4">
-              <nav className="flex flex-col space-y-3">
-                {navLinks.map((link) => {
-                  const isActive = router.pathname === link.href;
+      {/* Mobile Hamburger Drawer */}
+      {mobileMenuOpen && (
+        <div
+          id="mobile-nav-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+          className="fixed inset-0 z-50 lg:hidden flex justify-end"
+        >
+          <div
+            onClick={() => setMobileMenuOpen(false)}
+            className="fixed inset-0 bg-navy-900/80 backdrop-blur-sm"
+          />
+
+          <div className="relative z-10 w-full max-w-sm bg-sand text-ink h-full shadow-lift flex flex-col justify-between overflow-y-auto p-6">
+            <div className="space-y-6">
+              <div className="flex items-center justify-between pb-4 border-b border-line">
+                <div className="flex items-center gap-2.5">
+                  <img
+                    src="/images/optimized/logo-main.webp"
+                    alt="Sky Work Construction"
+                    width={36}
+                    height={33}
+                    className="w-9 h-9 object-contain"
+                  />
+                  <div>
+                    <div className="font-display font-semibold text-base text-navy">
+                      Sky Work
+                    </div>
+                    <div className="text-[10px] uppercase tracking-[0.18em] text-muted font-semibold">
+                      Construction
+                    </div>
+                  </div>
+                </div>
+                <button
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="p-2 rounded-card text-navy hover:bg-sand-alt transition-colors"
+                  aria-label="Close menu"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <nav className="flex flex-col divide-y divide-line">
+                {navLinks.map((link, idx) => {
+                  const isActive =
+                    link.href === "/"
+                      ? router.pathname === "/"
+                      : router.pathname.startsWith(link.href);
                   return (
                     <Link
-                      key={link.label}
+                      key={link.href}
                       href={link.href}
-                      className={`text-base font-semibold py-2 px-3 rounded-md transition-colors ${
-                        isActive
-                          ? "bg-brand-50 text-brand-600 font-bold"
-                          : "text-slate-800 hover:bg-slate-50"
+                      className={`flex items-center justify-between py-4 text-base font-semibold transition-colors ${
+                        isActive ? "text-navy-700" : "text-ink hover:text-navy"
                       }`}
                     >
-                      {link.label}
+                      <span className="flex items-center gap-3">
+                        <span className="text-xs font-semibold text-gold tabular-nums">
+                          0{idx + 1}
+                        </span>
+                        <span>{link.label}</span>
+                      </span>
+                      <ArrowUpRight className="w-4 h-4 text-muted" />
                     </Link>
                   );
                 })}
               </nav>
 
-              <div className="pt-4 border-t border-slate-100 space-y-3">
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onOpenEnquiry();
-                  }}
-                  className="w-full flex items-center justify-center space-x-2 bg-brand-600 text-white font-semibold py-3 rounded-lg shadow-md hover:bg-brand-700 transition-colors"
-                >
-                  <Calendar className="w-4 h-4" />
-                  <span>Book a Site Visit</span>
-                </button>
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenEnquiry();
+                }}
+                className="btn-gold-shine w-full flex items-center justify-center gap-2 py-3.5 rounded-pill text-sm font-bold shadow-soft"
+              >
+                <Calendar className="w-4 h-4" />
+                <span>Book Site Visit</span>
+              </button>
+            </div>
 
-                <div className="pt-2 text-xs text-slate-500 space-y-1 text-center">
-                  <div>Plot No-1220, Satya Vihar, Rasulgarh, Bhubaneswar</div>
-                  <a
-                    href={`tel:${COMPANY_INFO.primaryPhone}`}
-                    className="block text-brand-600 font-semibold"
-                  >
-                    Call: {COMPANY_INFO.primaryPhone}
-                  </a>
-                </div>
-              </div>
+            <div className="pt-6 border-t border-line text-xs text-muted space-y-2">
+              <div className="font-semibold text-navy">Rasulgarh Office</div>
+              <p>{COMPANY_INFO.address}</p>
+              <a
+                href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`}
+                onClick={() => trackEvent("call_click", { location: "mobile_drawer" })}
+                className="inline-flex items-center gap-1.5 text-navy font-bold"
+              >
+                <Phone className="w-3.5 h-3.5 text-gold" />
+                <span>{COMPANY_INFO.phone}</span>
+              </a>
             </div>
           </div>
-        )}
-      </header>
+        </div>
+      )}
     </>
   );
 }

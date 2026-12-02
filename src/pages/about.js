@@ -1,95 +1,92 @@
-import Image from "next/image";
 import Link from "next/link";
 import Layout from "@/components/layout/Layout";
-import StatsSection from "@/components/home/StatsSection";
-import ProcessSection from "@/components/home/ProcessSection";
-import WhyChooseSection from "@/components/home/WhyChooseSection";
-import FinalCTASection from "@/components/home/FinalCTASection";
+import TrustStripSection from "@/components/home/TrustStripSection";
+import WhySkyWorkSection from "@/components/home/WhySkyWorkSection";
+import BuyingTimelineSection from "@/components/home/BuyingTimelineSection";
+import EnquirySection from "@/components/home/EnquirySection";
 import { COMPANY_INFO } from "@/data/companyData";
-import { ShieldCheck, Target, Eye, Award, CheckCircle2, MapPin, ArrowRight } from "lucide-react";
+import { Target, Eye, Check, ArrowRight, ChevronRight } from "lucide-react";
 
 export default function AboutPage() {
+  const breadcrumbs = [
+    { name: "Home", href: "/" },
+    { name: "About", href: "/about" },
+  ];
+
   return (
     <Layout
-      title="About Us"
-      description="Sky Work Construction is a trusted Bhubaneswar-based residential housing developer committed to ethical construction, modern architecture, and customer transparency."
+      title="About Sky Work Construction – Bhubaneswar Real Estate"
+      description="Learn about Sky Work Construction, a residential property developer in Bhubaneswar committed to ethical engineering, Vastu design, and transparent dealings."
+      breadcrumbs={breadcrumbs}
+      transparentHeader
     >
       {({ onOpenEnquiry }) => (
         <>
-          {/* Hero Header */}
-          <section className="relative py-24 bg-navy-900 text-white overflow-hidden">
-            <div className="absolute inset-0 bg-grid-pattern-dark opacity-15 pointer-events-none" />
-            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-              <div className="inline-flex items-center space-x-2 text-xs font-bold text-brand-300 uppercase tracking-widest px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20">
-                <span>ABOUT SKY WORK CONSTRUCTION</span>
+          <section className="relative pt-28 pb-20 sm:pt-36 sm:pb-24 bg-navy text-white overflow-hidden">
+            <div className="container-arch relative z-10 space-y-5">
+              <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-white/70">
+                <Link href="/" className="hover:text-gold transition-colors">
+                  Home
+                </Link>
+                <ChevronRight className="w-3.5 h-3.5" />
+                <span className="text-gold font-semibold">About</span>
+              </nav>
+
+              <div className="max-w-3xl space-y-4">
+                <div className="eyebrow text-gold flex items-center gap-3">
+                  <span className="w-7 h-[1.5px] bg-gold" />
+                  <span>About Us</span>
+                </div>
+                <h1 className="font-display font-semibold text-white">
+                  Crafting Enduring Homes Across Bhubaneswar
+                </h1>
+                <p className="text-base sm:text-lg text-white/80 max-w-2xl leading-relaxed">
+                  {COMPANY_INFO.whoAreWe}
+                </p>
               </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white">
-                Building Homes. <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 via-brand-400 to-white">
-                  Creating Legacies.
-                </span>
-              </h1>
-              <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto">
-                Bhubaneswar’s trusted housing partner delivering thoughtfully designed residential spaces that blend comfort, quality, and generational value.
-              </p>
             </div>
           </section>
 
-          {/* Stats Bar */}
-          <StatsSection />
+          <TrustStripSection />
 
-          {/* Who We Are & Heritage */}
-          <section className="py-24 bg-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-                <div className="lg:col-span-6 relative">
-                  <div className="relative h-[480px] w-full rounded-3xl overflow-hidden shadow-2xl border-4 border-slate-100 bg-slate-900">
-                    <Image
-                      src="/images/projects/cloud-elite-render.png"
-                      alt="Sky Work Construction development"
-                      fill
-                      className="object-cover object-center"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
-                    <div className="absolute bottom-6 left-6 right-6 text-white p-4 rounded-xl bg-black/40 backdrop-blur-md border border-white/20">
-                      <div className="text-xs uppercase tracking-widest text-brand-400 font-bold">
-                        Bhubaneswar, Odisha
-                      </div>
-                      <div className="text-sm font-bold">
-                        Transforming the residential landscape of Odisha
-                      </div>
-                    </div>
-                  </div>
+          <section className="section-pad bg-sand">
+            <div className="container-arch">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div data-clip-lift className="lg:col-span-6 relative aspect-[16/10] rounded-card overflow-hidden bg-navy shadow-soft border border-line">
+                  <img
+                    src="/images/optimized/skywork-gravity-villa.webp"
+                    alt="Skywork Gravity residential architecture in Bhubaneswar"
+                    width={1600}
+                    height={758}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-center"
+                  />
                 </div>
 
-                <div className="lg:col-span-6 space-y-6">
-                  <div className="inline-flex items-center space-x-2 text-xs font-bold text-brand-600 uppercase tracking-widest px-3 py-1 rounded-md bg-brand-50 border border-brand-100">
-                    <span>WHO WE ARE</span>
+                <div data-lift-up className="lg:col-span-6 space-y-6">
+                  <div className="eyebrow text-navy-700 flex items-center gap-3">
+                    <span className="w-7 h-[1.5px] bg-gold" />
+                    <span>Our Philosophy</span>
                   </div>
-
-                  <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
-                    Dedicated to Delivering <br />
-                    <span className="text-brand-600">Thoughtful Living Spaces.</span>
+                  <h2 className="font-display font-semibold text-navy">
+                    Thoughtful Living Without Surprises
                   </h2>
-
-                  <p className="text-base text-slate-700 leading-relaxed font-medium">
-                    {COMPANY_INFO.whoAreWe}
+                  <p className="text-sm sm:text-base text-muted leading-relaxed">
+                    Based at Satya Vihar, Rasulgarh in Bhubaneswar, we pair modern residential architecture with Vastu alignment, transparent pricing schedules, and dedicated handover support.
                   </p>
 
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {COMPANY_INFO.detailedApproach}
-                  </p>
-
-                  <div className="pt-2 flex items-center space-x-4">
+                  <div className="flex flex-col sm:flex-row gap-3 pt-2">
                     <button
+                      type="button"
+                      data-magnetic
                       onClick={() => onOpenEnquiry()}
-                      className="bg-brand-600 hover:bg-brand-700 text-white font-bold px-6 py-3 rounded-xl text-sm shadow-md transition-colors"
+                      className="btn-gold-shine px-7 py-3.5 rounded-pill text-sm font-bold shadow-soft"
                     >
-                      Book a Personal Consultation
+                      Book Site Visit
                     </button>
                     <Link
                       href="/projects"
-                      className="text-slate-800 hover:text-brand-600 text-sm font-bold flex items-center space-x-1 transition-colors"
+                      className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-pill border border-navy text-navy hover:bg-navy hover:text-white text-sm font-semibold transition-colors"
                     >
                       <span>View Projects</span>
                       <ArrowRight className="w-4 h-4" />
@@ -97,51 +94,39 @@ export default function AboutPage() {
                   </div>
                 </div>
               </div>
-            </div>
-          </section>
 
-          {/* Vision & Mission Cards */}
-          <section className="py-20 bg-slate-50 border-y border-slate-200/80">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {/* Vision */}
-                <div className="bg-white p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-md space-y-4">
-                  <div className="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center">
-                    <Eye className="w-7 h-7" />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-14">
+                <div data-lift-up className="bg-white p-8 rounded-card border border-line shadow-soft space-y-4">
+                  <div className="w-11 h-11 rounded-full bg-navy text-gold flex items-center justify-center">
+                    <Eye className="w-5 h-5" />
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-900">Our Vision</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed font-medium">
+                  <h3 className="font-display text-2xl font-semibold text-navy">Our Vision</h3>
+                  <p className="text-sm sm:text-base text-muted leading-relaxed">
                     {COMPANY_INFO.vision}
                   </p>
                 </div>
 
-                {/* Mission */}
-                <div className="bg-white p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-md space-y-4">
-                  <div className="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center">
-                    <Target className="w-7 h-7" />
+                <div data-lift-up className="bg-white p-8 rounded-card border border-line shadow-soft space-y-4">
+                  <div className="w-11 h-11 rounded-full bg-navy text-gold flex items-center justify-center">
+                    <Target className="w-5 h-5" />
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-900">Our Mission</h3>
-                  <div className="space-y-3 pt-1">
+                  <h3 className="font-display text-2xl font-semibold text-navy">Our Mission</h3>
+                  <ul className="divide-y divide-line border-t border-line">
                     {COMPANY_INFO.mission.map((item, idx) => (
-                      <div key={idx} className="flex items-start space-x-3">
-                        <CheckCircle2 className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" />
-                        <span className="text-sm font-semibold text-slate-700">{item}</span>
-                      </div>
+                      <li key={idx} className="py-3 flex items-start gap-3">
+                        <Check className="w-4 h-4 text-success shrink-0 mt-1" />
+                        <span className="text-sm text-ink font-medium">{item}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* 6-D Process */}
-          <ProcessSection />
-
-          {/* Why Choose Us */}
-          <WhyChooseSection />
-
-          {/* Final CTA */}
-          <FinalCTASection onOpenEnquiry={onOpenEnquiry} />
+          <WhySkyWorkSection />
+          <BuyingTimelineSection />
+          <EnquirySection />
         </>
       )}
     </Layout>

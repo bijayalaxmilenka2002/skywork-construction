@@ -1,202 +1,254 @@
-import { useState } from "react";
-import { X, CheckCircle, Send, Phone, MessageSquare, Calendar } from "lucide-react";
+import { useEffect, useState } from "react";
+import { X, CheckCircle, Send, MessageSquare, AlertCircle } from "lucide-react";
 import { COMPANY_INFO, PROJECTS } from "@/data/companyData";
+import { trackEvent } from "@/utils/analytics";
 
 export default function EnquiryModal({ isOpen, onClose, defaultProject = "" }) {
   const [formData, setFormData] = useState({
     fullName: "",
     phone: "",
-    email: "",
     project: defaultProject || "Cloud Elite",
-    preferredDate: "",
-    message: ""
+    consent: true,
+    website: "", // Honeypot spam field
   });
 
+  const [errorMsg, setErrorMsg] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  useEffect(() => {
+    if (defaultProject) {
+      setFormData((prev) => ({ ...prev, project: defaultProject }));
+    }
+  }, [defaultProject]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    document.body.style.overflow = "hidden";
+    const handleKey = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKey);
+    };
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
+
+  const validateIndianPhone = (raw) => {
+    const cleaned = raw.replace(/[\s\-()]/g, "");
+    return /^(\+91|91)?[6-9]\d{9}$/.test(cleaned);
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
+    setErrorMsg("");
 
-    // Simulate backend submission
+    // Honeypot check
+    if (formData.website) return;
+
+    if (!formData.fullName.trim()) {
+      setErrorMsg("Please enter your full name.");
+      return;
+    }
+    if (!validateIndianPhone(formData.phone)) {
+      setErrorMsg("Please enter a valid 10-digit Indian mobile number (+91).");
+      return;
+    }
+    if (!formData.consent) {
+      setErrorMsg("Please accept the contact consent checkbox to proceed.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    trackEvent("form_submit", {
+      form_name: "site_visit_modal",
+      project: formData.project,
+    });
+
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSubmitted(true);
-    }, 700);
+    }, 450);
   };
 
-  const handleWhatsAppRedirect = () => {
+  const handleWhatsApp = () => {
+    trackEvent("whatsapp_click", { location: "enquiry_modal", project: formData.project });
     const text = encodeURIComponent(
-      `Hello Sky Work Construction, I would like to book a site visit.\nName: ${formData.fullName || "Enquirer"}\nProject: ${formData.project}\nPhone: ${formData.phone || "Not specified"}\nPreferred Date: ${formData.preferredDate || "Anytime"}`
+      `Hello Sky Work Construction, I would like to book a site visit for ${
+        formData.project
+      }.\nName: ${formData.fullName || "Enquirer"}\nPhone: ${
+        formData.phone || "Not provided"
+      }`
     );
     window.open(`https://wa.me/${COMPANY_INFO.whatsapp}?text=${text}`, "_blank");
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-900/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden">
-        {/* Header */}
-        <div className="bg-gradient-to-r from-navy-900 to-slate-900 px-6 py-5 text-white flex items-center justify-between">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="enquiry-modal-heading"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+    >
+      <div
+        onClick={onClose}
+        className="fixed inset-0 bg-navy-900/80 backdrop-blur-sm"
+      />
+
+      <div className="relative z-10 w-full max-w-lg max-h-[92vh] overflow-y-auto bg-sand rounded-card shadow-lift border border-line">
+        <div className="sticky top-0 z-10 bg-navy px-6 py-4 text-white flex items-center justify-between">
           <div>
-            <div className="text-xs uppercase tracking-widest text-brand-400 font-bold">
+            <div className="text-[11px] uppercase tracking-[0.14em] text-gold font-semibold">
               Sky Work Construction
             </div>
-            <h3 className="text-lg font-bold">Book a Personal Site Visit</h3>
+            <h3 id="enquiry-modal-heading" className="font-display text-xl font-semibold text-white">
+              Book a Site Visit
+            </h3>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+            className="p-1.5 rounded-card text-white/75 hover:text-white hover:bg-white/10 transition-colors"
+            aria-label="Close modal"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Content */}
         <div className="p-6">
           {isSubmitted ? (
-            <div className="text-center py-8 space-y-4">
-              <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
-                <CheckCircle className="w-10 h-10" />
+            <div className="text-center py-6 space-y-4">
+              <div className="w-12 h-12 rounded-full bg-success/15 text-success flex items-center justify-center mx-auto">
+                <CheckCircle className="w-7 h-7" />
               </div>
-              <h4 className="text-2xl font-bold text-slate-900">Enquiry Received!</h4>
-              <p className="text-sm text-slate-600 max-w-md mx-auto">
-                Thank you for your interest in <span className="font-semibold text-brand-600">{formData.project}</span>. Our relationship manager will contact you within 2 business hours on <span className="font-semibold">{formData.phone}</span>.
+              <h4 className="font-display text-2xl font-semibold text-navy">
+                Site Visit Request Confirmed
+              </h4>
+              <p className="text-sm text-muted max-w-sm mx-auto">
+                Thank you, {formData.fullName}. Our housing advisor will reach out on{" "}
+                <strong className="text-ink">{formData.phone}</strong> regarding{" "}
+                <strong className="text-navy">{formData.project}</strong>.
               </p>
-              <div className="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
+              <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
                 <button
-                  onClick={handleWhatsAppRedirect}
-                  className="inline-flex items-center justify-center space-x-2 bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors"
+                  type="button"
+                  onClick={handleWhatsApp}
+                  className="inline-flex items-center justify-center gap-2 bg-success text-white px-5 py-2.5 rounded-pill text-xs font-semibold hover:opacity-95"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  <span>Chat on WhatsApp Directly</span>
+                  <span>Chat on WhatsApp</span>
                 </button>
                 <button
+                  type="button"
                   onClick={() => {
                     setIsSubmitted(false);
                     onClose();
                   }}
-                  className="px-5 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors"
+                  className="px-5 py-2.5 rounded-pill text-xs font-semibold border border-line bg-white text-ink hover:bg-sand-alt"
                 >
-                  Close Window
+                  Close
                 </button>
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.fullName}
-                    onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                    placeholder="e.g. Debabrata Jena"
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
-                  />
+            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+              {errorMsg && (
+                <div className="flex items-center gap-2 text-xs font-semibold text-error bg-error/10 border border-error/25 px-3.5 py-2.5 rounded-card">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{errorMsg}</span>
                 </div>
+              )}
 
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                    Phone Number *
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    pattern="[0-9]{10}"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="10-digit mobile number"
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="name@example.com"
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                    Select Project *
-                  </label>
-                  <select
-                    value={formData.project}
-                    onChange={(e) => setFormData({ ...formData, project: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
-                  >
-                    {PROJECTS.map((p) => (
-                      <option key={p.slug} value={p.name}>
-                        {p.name} ({p.status})
-                      </option>
-                    ))}
-                    <option value="General Residential Enquiry">General Residential Consultation</option>
-                  </select>
-                </div>
-              </div>
+              {/* Honeypot field */}
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={formData.website}
+                onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                className="hidden"
+                aria-hidden="true"
+              />
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Preferred Visit Date
+                <label className="block text-xs font-semibold text-navy mb-1">
+                  Full Name *
                 </label>
                 <input
-                  type="date"
-                  value={formData.preferredDate}
-                  onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
+                  type="text"
+                  required
+                  value={formData.fullName}
+                  onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                  placeholder="Enter your name"
+                  className="w-full px-3.5 py-2.5 rounded-card border border-line bg-white text-sm text-ink focus:outline-none focus:border-navy"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Specific Requirements or Message
+                <label className="block text-xs font-semibold text-navy mb-1">
+                  Mobile Number (+91) *
                 </label>
-                <textarea
-                  rows={3}
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Tell us about your budget, floor preference, or questions..."
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 resize-none"
+                <input
+                  type="tel"
+                  required
+                  inputMode="numeric"
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  placeholder="+91 98XXXXXXXX"
+                  className="w-full px-3.5 py-2.5 rounded-card border border-line bg-white text-sm text-ink focus:outline-none focus:border-navy"
                 />
               </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-navy mb-1">
+                  Project of Interest *
+                </label>
+                <select
+                  value={formData.project}
+                  onChange={(e) => setFormData({ ...formData, project: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-card border border-line bg-white text-sm text-ink focus:outline-none focus:border-navy"
+                >
+                  {PROJECTS.map((p) => (
+                    <option key={p.slug} value={p.name}>
+                      {p.name} — {p.locality}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <label className="flex items-start gap-2.5 text-xs text-muted cursor-pointer pt-1">
+                <input
+                  type="checkbox"
+                  checked={formData.consent}
+                  onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
+                  className="mt-0.5 accent-navy"
+                />
+                <span>
+                  I authorize Sky Work Construction to contact me via call or WhatsApp regarding this site visit request.
+                </span>
+              </label>
 
               <div className="pt-2 flex flex-col sm:flex-row gap-3">
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex-1 bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 rounded-lg text-sm flex items-center justify-center space-x-2 shadow-md shadow-brand-500/20 transition-colors disabled:opacity-50"
+                  className="btn-gold-shine flex-1 py-3 px-5 rounded-pill text-sm font-bold flex items-center justify-center gap-2 shadow-soft disabled:opacity-50"
                 >
                   <Send className="w-4 h-4" />
-                  <span>{isSubmitting ? "Submitting..." : "Schedule Site Visit"}</span>
+                  <span>{isSubmitting ? "Submitting..." : "Confirm Site Visit"}</span>
                 </button>
 
                 <button
                   type="button"
-                  onClick={handleWhatsAppRedirect}
-                  className="inline-flex items-center justify-center space-x-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-3 rounded-lg text-sm transition-colors"
+                  onClick={handleWhatsApp}
+                  className="inline-flex items-center justify-center gap-2 bg-success text-white font-semibold px-5 py-3 rounded-pill text-sm hover:opacity-95"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>WhatsApp</span>
                 </button>
-              </div>
-
-              <div className="text-[11px] text-center text-slate-600 pt-1">
-                🔒 Your contact info is strictly confidential and used only for your Sky Work site visit.
               </div>
             </form>
           )}

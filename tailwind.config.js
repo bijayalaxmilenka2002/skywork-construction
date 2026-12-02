@@ -3,44 +3,43 @@ module.exports = {
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
       colors: {
-        // Logo-based exact brand palette
-        brand: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3a82f6', // Exact dominant logo blue (R=58, G=130, B=246)
-          600: '#2563eb', // Royal blue shade
-          700: '#1d4ed8', // Deep brand blue
-          800: '#1e40af',
-          900: '#1e3a8a',
-        },
         navy: {
-          900: '#070b14', // Deepest architectural black/navy
-          800: '#0b1120',
-          700: '#0f172a',
-          600: '#1e293b',
+          DEFAULT: "#0F2A43",
+          900: "#091B2C",
+          800: "#0F2A43",
+          700: "#1D4A73",
         },
         gold: {
-          400: '#fbbf24',
-          500: '#f59e0b',
-        }
+          DEFAULT: "#C8963E",
+          hover: "#B58430",
+          light: "#E4C07A",
+        },
+        sand: {
+          DEFAULT: "#FAF7F2",
+          alt: "#F1EBE0",
+        },
+        ink: "#1A1A1A",
+        muted: "#5B6470",
+        line: "#E3DDD0",
+        success: "#2E7D4F",
+        error: "#C0392B",
       },
       fontFamily: {
-        sans: ['var(--font-manrope)', 'Inter', 'system-ui', 'sans-serif'],
-        display: ['var(--font-manrope)', 'Inter', 'sans-serif'],
+        display: ["var(--font-display)", "Playfair Display", "Georgia", "serif"],
+        sans: ["var(--font-body)", "Inter", "system-ui", "sans-serif"],
+      },
+      borderRadius: {
+        card: "8px",
+        pill: "999px",
       },
       boxShadow: {
-        'luxury': '0 20px 40px -15px rgba(0, 0, 0, 0.07)',
-        'luxury-hover': '0 30px 60px -12px rgba(58, 130, 246, 0.15)',
-        'glow': '0 0 25px rgba(58, 130, 246, 0.35)',
-      }
+        soft: "0 8px 24px rgba(15, 42, 67, 0.08)",
+        lift: "0 20px 44px rgba(15, 42, 67, 0.14)",
+      },
     },
   },
   plugins: [],
