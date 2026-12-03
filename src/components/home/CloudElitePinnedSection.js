@@ -14,20 +14,19 @@ import {
   Maximize2,
   ChevronLeft,
   ChevronRight,
-  ExternalLink,
   Car,
 } from "lucide-react";
 import { CLOUD_ELITE_FEATURED } from "@/data/companyData";
 import { initCloudElitePinned } from "@/utils/animations";
 import BrochureGateModal from "@/components/ui/BrochureGateModal";
 import LightboxModal from "@/components/ui/LightboxModal";
+import LocationCorridorBanner from "@/components/ui/LocationCorridorBanner";
 
 export default function CloudElitePinnedSection({ onOpenEnquiry }) {
   const sectionRef = useRef(null);
   const [activePhoto, setActivePhoto] = useState(0);
   const [brochureOpen, setBrochureOpen] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [showLiveMap, setShowLiveMap] = useState(false);
 
   useEffect(() => {
     const cleanup = initCloudElitePinned(sectionRef.current);
@@ -254,189 +253,22 @@ export default function CloudElitePinnedSection({ onOpenEnquiry }) {
         </div>
 
         {/* Bottom Full-Width Project Location Banner */}
-        <div
-          data-lift-up
-          className="bg-white rounded-[12px] overflow-hidden border border-line shadow-soft grid grid-cols-1 lg:grid-cols-12"
-        >
-          {/* Left Navy Panel */}
-          <div className="lg:col-span-4 bg-navy text-white p-6 sm:p-8 flex flex-col justify-center relative overflow-hidden">
-            {/* Subtle Gold Architectural Skyline Watermark */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 180 90"
-              fill="none"
-              className="absolute bottom-0 right-2 w-40 h-20 text-gold/25 pointer-events-none"
-            >
-              <path
-                d="M10 88V44H34V88M42 88V24H72V88M80 88V14H116V88M124 88V36H156V88M48 34H66M48 44H66M88 26H108M88 38H108M88 50H108"
-                stroke="currentColor"
-                strokeWidth="1.4"
-              />
-            </svg>
-
-            <div className="relative z-10 space-y-4">
-              <div className="eyebrow text-gold flex items-center gap-2 text-[11px]">
-                <MapPin className="w-3.5 h-3.5" />
-                <span>Location</span>
-              </div>
-
-              <h3 className="font-display text-2xl sm:text-3xl font-semibold text-white">
-                Project Location
-              </h3>
-
-              <div className="flex items-start gap-2 text-xs sm:text-sm text-white/85">
-                <MapPin className="w-4 h-4 text-gold shrink-0 mt-0.5" />
-                <span>
-                  Janla, NH-16 Corridor
-                  <br />
-                  Bhubaneswar, Odisha
-                </span>
-              </div>
-
-              <div className="pt-1 flex flex-wrap items-center gap-2.5">
-                <a
-                  href={googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-pill border border-gold text-white hover:bg-gold hover:text-navy text-xs font-semibold transition-colors"
-                >
-                  <span>Open in Maps</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => setShowLiveMap((v) => !v)}
-                  className="text-[11px] font-medium text-white/75 hover:text-gold underline underline-offset-4 transition-colors"
-                >
-                  {showLiveMap ? "Corridor Diagram" : "Interactive Map"}
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Corridor Map Visual / Toggleable Live Google Map */}
-          <div className="lg:col-span-8 relative min-h-[250px] sm:min-h-[260px] bg-[#F5F7F2] overflow-hidden">
-            {showLiveMap ? (
-              <iframe
-                src={CLOUD_ELITE_FEATURED.mapEmbedUrl}
-                width="100%"
-                height="100%"
-                style={{ border: 0, minHeight: "260px" }}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Cloud Elite Janla Live Map"
-              />
-            ) : (
-              <div className="relative w-full h-full min-h-[250px] sm:min-h-[260px] p-4 sm:p-6 flex items-center justify-center">
-                {/* Architectural Vector Map Canvas */}
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 800 260"
-                  preserveAspectRatio="none"
-                  className="absolute inset-0 w-full h-full"
-                >
-                  {/* Soft Land Zones */}
-                  <rect width="800" height="260" fill="#F4F6F0" />
-                  <path d="M0 0H260L190 260H0V0Z" fill="#E9EFE3" />
-                  <path d="M560 0H800V160L620 260H450L560 0Z" fill="#EAF0E4" />
-
-                  {/* Minor Connecting Roads */}
-                  <path
-                    d="M120 40L320 140M280 20L360 240M500 30L430 240M640 80L740 220"
-                    stroke="#FFFFFF"
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M40 180C180 150 280 120 390 155"
-                    stroke="#FFFFFF"
-                    strokeWidth="5"
-                    fill="none"
-                  />
-
-                  {/* Primary Golden NH-16 Highway Corridor */}
-                  <path
-                    d="M110 260C250 220 480 125 690 0"
-                    stroke="#F4D06F"
-                    strokeWidth="12"
-                    fill="none"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M110 260C250 220 480 125 690 0"
-                    stroke="#C8963E"
-                    strokeWidth="2"
-                    strokeDasharray="6 6"
-                    fill="none"
-                  />
-                </svg>
-
-                {/* Compass North Indicator */}
-                <div
-                  aria-hidden="true"
-                  className="absolute top-3.5 right-4 flex flex-col items-center text-[10px] font-bold text-navy"
-                >
-                  <span>N</span>
-                  <span className="w-0 h-0 border-l-[4px] border-r-[4px] border-b-[9px] border-l-transparent border-r-transparent border-b-gold mt-0.5" />
-                </div>
-
-                {/* NH-16 Highway Badge */}
-                <div className="hidden sm:inline-flex items-center px-2.5 py-1 rounded bg-[#F4D06F] border border-gold text-[11px] font-bold text-navy shadow-sm absolute top-[46%] left-[56%] -translate-y-1/2">
-                  NH-16
-                </div>
-
-                {/* Floating Landmark Pins (Responsive Grid on Small Mobile, Positioned on SM+) */}
-                <div className="relative z-10 w-full h-full grid grid-cols-1 sm:block gap-2.5">
-                  {/* Infocity-2 IT Hub */}
-                  <div className="sm:absolute sm:top-[36%] sm:left-[10%] bg-white rounded-card px-3 py-2 shadow-soft border border-line inline-flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-full bg-sand text-navy-700 flex items-center justify-center shrink-0">
-                      <Building2 className="w-3.5 h-3.5" />
-                    </span>
-                    <div className="text-xs leading-tight">
-                      <div className="font-bold text-navy">Infocity-2 IT Hub</div>
-                      <div className="text-[11px] text-muted">(3 km)</div>
-                    </div>
-                  </div>
-
-                  {/* Cloud Elite Center Pin */}
-                  <div className="sm:absolute sm:top-[28%] sm:left-[38%] inline-flex flex-col items-center">
-                    <div className="bg-navy text-white rounded-card px-3.5 py-2 shadow-soft inline-flex items-center gap-2 border border-gold/40">
-                      <Building2 className="w-4 h-4 text-gold shrink-0" />
-                      <div className="text-xs leading-tight">
-                        <div className="font-bold">Cloud Elite</div>
-                        <div className="text-[11px] text-gold">Janla</div>
-                      </div>
-                    </div>
-                    <span className="hidden sm:flex w-4 h-4 rounded-full bg-gold border-2 border-navy mt-1 shadow-sm" />
-                  </div>
-
-                  {/* DN Regalia Mall */}
-                  <div className="sm:absolute sm:top-[12%] sm:right-[18%] bg-white rounded-card px-3 py-2 shadow-soft border border-line inline-flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-full bg-sand text-navy-700 flex items-center justify-center shrink-0">
-                      <ShoppingBag className="w-3.5 h-3.5" />
-                    </span>
-                    <div className="text-xs leading-tight">
-                      <div className="font-bold text-navy">DN Regalia Mall</div>
-                      <div className="text-[11px] text-muted">(3 km)</div>
-                    </div>
-                  </div>
-
-                  {/* Khordha Railway Station */}
-                  <div className="sm:absolute sm:bottom-[14%] sm:right-[10%] bg-white rounded-card px-3 py-2 shadow-soft border border-line inline-flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-full bg-sand text-navy-700 flex items-center justify-center shrink-0">
-                      <Train className="w-3.5 h-3.5" />
-                    </span>
-                    <div className="text-xs leading-tight">
-                      <div className="font-bold text-navy">Khordha Railway Station</div>
-                      <div className="text-[11px] text-muted">(5 km)</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
+        <LocationCorridorBanner
+          eyebrow="Location"
+          title="Project Location"
+          addressLines={["Janla, NH-16 Corridor", "Bhubaneswar, Odisha"]}
+          googleMapsUrl={googleMapsUrl}
+          mapEmbedUrl={CLOUD_ELITE_FEATURED.mapEmbedUrl}
+          mapTitle="Cloud Elite Janla Live Map"
+          highwayLabel="NH-16"
+          centerPin={{ name: "Cloud Elite", sub: "Janla" }}
+          centerIcon={Building2}
+          landmarks={[
+            { icon: Building2, name: "Infocity-2 IT Hub", detail: "(3 km)" },
+            { icon: ShoppingBag, name: "DN Regalia Mall", detail: "(3 km)" },
+            { icon: Train, name: "Khordha Railway Station", detail: "(5 km)" },
+          ]}
+        />
       </div>
 
       <BrochureGateModal
