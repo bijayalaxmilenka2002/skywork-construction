@@ -1,4 +1,5 @@
 import Layout from "@/components/layout/Layout";
+import { SITE_URL } from "@/components/seo/SeoHead";
 import HeroSection from "@/components/home/HeroSection";
 import TrustStripSection from "@/components/home/TrustStripSection";
 import AboutSection from "@/components/home/AboutSection";
@@ -13,10 +14,20 @@ import TestimonialsSection from "@/components/home/TestimonialsSection";
 import EnquirySection from "@/components/home/EnquirySection";
 
 export default function Home() {
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Sky Work Construction",
+    alternateName: "Skywork Construction Bhubaneswar",
+    url: SITE_URL,
+  };
+
   return (
     <Layout
       transparentHeader
-      description="Sky Work Construction — Bhubaneswar's Trusted Housing Partner. Explore Cloud Elite 4 BHK duplexes in Janla, Skywork Gravity duplex villas in Gohira Chak, Sky Greens, Sky Villas, and Sky Habitat."
+      description="Sky Work Construction — Bhubaneswar's Trusted Housing Partner. Explore Cloud Elite 4 BHK duplexes in Janla, Skywork Gravity duplex villas in Gohira Chak, Skywork Nilakantha plots near Infocity-2, Sky Greens, Sky Villas, and Sky Habitat."
+      keywords="Sky Work Construction, Bhubaneswar real estate, 4 BHK duplex Janla, Cloud Elite Bhubaneswar, Skywork Gravity Gohira Chak, Skywork Nilakantha Infocity-2 plots, duplex villas Odisha"
+      structuredData={websiteSchema}
     >
       {({ onOpenEnquiry }) => (
         <>

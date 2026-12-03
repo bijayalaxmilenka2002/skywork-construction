@@ -95,6 +95,10 @@ export default function SeoHead({
       <meta name="description" content={description} />
       <meta name="keywords" content={keywords} />
       <meta name="author" content={COMPANY_INFO.name} />
+      <meta name="geo.region" content="IN-OR" />
+      <meta name="geo.placename" content="Bhubaneswar, Odisha" />
+      <meta name="geo.position" content="20.29486;85.86178" />
+      <meta name="ICBM" content="20.29486, 85.86178" />
       <meta
         name="robots"
         content={

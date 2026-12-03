@@ -143,13 +143,13 @@ export default function ProjectsPortfolioCatalog({
         )}
 
         {/* Styled 2-Item Dropdown Selector */}
-        <div ref={menuRef} className="relative self-start lg:self-auto z-20">
+        <div ref={menuRef} className="relative w-full sm:w-auto self-start lg:self-auto z-20">
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-haspopup="listbox"
             aria-expanded={menuOpen}
-            className="min-w-[240px] bg-white border border-line hover:border-navy rounded-card px-4 py-3 shadow-soft flex items-center justify-between gap-4 text-left transition-colors"
+            className="w-full sm:w-auto sm:min-w-[240px] bg-white border border-line hover:border-navy rounded-card px-4 py-3 shadow-soft flex items-center justify-between gap-4 text-left transition-colors"
           >
             <div>
               <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
@@ -172,7 +172,7 @@ export default function ProjectsPortfolioCatalog({
             <div
               role="listbox"
               aria-label="Project categories"
-              className="absolute right-0 mt-2 w-72 bg-white rounded-card border border-line shadow-lift overflow-hidden p-1.5 space-y-1"
+              className="absolute left-0 lg:left-auto lg:right-0 mt-2 w-full sm:w-72 bg-white rounded-card border border-line shadow-lift overflow-hidden p-1.5 space-y-1"
             >
               {CATEGORY_OPTIONS.map((opt) => {
                 const selected = openDropdown === opt.id;
@@ -192,6 +192,8 @@ export default function ProjectsPortfolioCatalog({
                     <img
                       src={opt.thumb}
                       alt={opt.label}
+                      width={44}
+                      height={36}
                       className="w-11 h-9 rounded object-cover shrink-0 border border-white/20"
                     />
                     <div className="min-w-0 flex-1">

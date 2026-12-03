@@ -65,12 +65,12 @@ export default function HeroSection({ onOpenEnquiry }) {
     <div
       onMouseEnter={() => setControlsHovered(true)}
       onMouseLeave={() => setControlsHovered(false)}
-      className={`relative overflow-hidden bg-[#091B2C]/92 backdrop-blur-md border border-white/20 rounded-card p-3 flex items-center justify-between gap-3.5 shadow-soft ${extraClass}`}
+      className={`relative overflow-hidden bg-[#091B2C]/92 backdrop-blur-md border border-white/20 rounded-card p-2.5 sm:p-3 flex items-center justify-between gap-2.5 sm:gap-3.5 shadow-soft ${extraClass}`}
     >
       {/* Small Project Thumbnail */}
       <Link
         href={current.href}
-        className="relative w-20 h-14 rounded-[6px] overflow-hidden shrink-0 border border-white/15 group"
+        className="relative w-14 h-12 sm:w-20 sm:h-14 rounded-[6px] overflow-hidden shrink-0 border border-white/15 group"
       >
         <img
           src={current.thumb}
@@ -83,10 +83,10 @@ export default function HeroSection({ onOpenEnquiry }) {
 
       {/* Synchronized Slide Info */}
       <Link href={current.href} className="min-w-0 flex-1 group">
-        <div className="text-[10px] uppercase tracking-[0.12em] text-gold font-semibold whitespace-nowrap">
+        <div className="text-[10px] uppercase tracking-[0.12em] text-gold font-semibold truncate">
           0{activeSlide + 1} / 0{HERO_SLIDES.length} · Featured Project
         </div>
-        <div className="font-display text-base sm:text-lg font-semibold text-white group-hover:text-gold transition-colors truncate">
+        <div className="font-display text-sm sm:text-lg font-semibold text-white group-hover:text-gold transition-colors truncate">
           {current.project}
         </div>
         <div className="flex items-center gap-1 text-[11px] text-white/80 truncate">
@@ -96,20 +96,20 @@ export default function HeroSection({ onOpenEnquiry }) {
       </Link>
 
       {/* Prev / Play-Pause / Next Controls */}
-      <div className="flex items-center gap-1.5 shrink-0">
+      <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
         <button
           type="button"
           onClick={handlePrev}
           aria-label="Previous featured project"
-          className="w-8 h-8 rounded-full border border-white/25 hover:border-gold text-white hover:text-gold flex items-center justify-center transition-colors"
+          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white/25 hover:border-gold text-white hover:text-gold flex items-center justify-center transition-colors"
         >
-          <ChevronLeft className="w-4 h-4" />
+          <ChevronLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
         </button>
         <button
           type="button"
           onClick={() => setIsPlaying((p) => !p)}
           aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
-          className="w-8 h-8 rounded-full bg-gold text-navy hover:bg-gold-hover flex items-center justify-center transition-colors shadow-sm"
+          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gold text-navy hover:bg-gold-hover flex items-center justify-center transition-colors shadow-sm"
         >
           {isPlaying ? (
             <Pause className="w-3.5 h-3.5" />
@@ -121,9 +121,9 @@ export default function HeroSection({ onOpenEnquiry }) {
           type="button"
           onClick={handleNext}
           aria-label="Next featured project"
-          className="w-8 h-8 rounded-full border border-white/25 hover:border-gold text-white hover:text-gold flex items-center justify-center transition-colors"
+          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white/25 hover:border-gold text-white hover:text-gold flex items-center justify-center transition-colors"
         >
-          <ChevronRight className="w-4 h-4" />
+          <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
         </button>
       </div>
 
@@ -197,7 +197,7 @@ export default function HeroSection({ onOpenEnquiry }) {
 
       {/* Main Content Area (~40% Left Content / ~60% Open Architectural Photography) */}
       <div className="max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10 w-full my-auto pt-4 sm:pt-8">
-        <div className="max-w-xl space-y-5">
+        <div className="max-w-lg xl:max-w-xl space-y-5">
           {/* Eyebrow */}
           <div data-hero-fade className="eyebrow text-gold flex items-center gap-3">
             <span className="w-7 h-[1.5px] bg-gold inline-block" />
@@ -294,7 +294,7 @@ export default function HeroSection({ onOpenEnquiry }) {
       {/* Desktop Featured Project Card — Small Equal Padding from Bottom & Right */}
       <div
         data-hero-fade
-        className="hidden lg:block absolute right-5 bottom-5 z-20 w-[440px]"
+        className="hidden lg:block absolute right-5 bottom-5 z-20 w-[390px] xl:w-[440px]"
       >
         {renderFeaturedCard()}
       </div>

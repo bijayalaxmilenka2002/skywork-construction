@@ -2,6 +2,8 @@
 const nextConfig = {
   reactStrictMode: true,
   optimizeFonts: false,
+  poweredByHeader: false,
+  compress: true,
   images: {
     unoptimized: true,
   },

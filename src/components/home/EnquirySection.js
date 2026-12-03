@@ -196,7 +196,7 @@ export default function EnquirySection() {
               </div>
             </div>
 
-            <div className="pt-2 grid grid-cols-2 gap-3">
+            <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
               <a
                 href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`}
                 onClick={() => trackEvent("call_click", { location: "enquiry_card_btn" })}

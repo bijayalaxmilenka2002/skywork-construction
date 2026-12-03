@@ -1,7 +1,9 @@
 import Link from "next/link";
 import Layout from "@/components/layout/Layout";
+import { SITE_URL } from "@/components/seo/SeoHead";
 import ProjectsPortfolioCatalog from "@/components/projects/ProjectsPortfolioCatalog";
 import EnquirySection from "@/components/home/EnquirySection";
+import { PROJECTS } from "@/data/companyData";
 import { ChevronRight } from "lucide-react";
 
 export default function ProjectsPage() {
@@ -10,11 +12,25 @@ export default function ProjectsPage() {
     { name: "Projects", href: "/projects" },
   ];
 
+  const itemListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Sky Work Construction Residential & Plotting Projects in Bhubaneswar",
+    itemListElement: PROJECTS.map((p, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: p.name,
+      url: `${SITE_URL}/projects/${p.slug}`,
+    })),
+  };
+
   return (
     <Layout
       title="Residential & Plotting Projects in Bhubaneswar"
-      description="Explore Sky Work Construction's residential villa communities and demarcated plotting projects across Bhubaneswar."
+      description="Explore Sky Work Construction's residential villa communities (Cloud Elite, Skywork Gravity, Sky Greens, Sky Villas, Sky Habitat) and Infocity-2 plotting (Skywork Nilakantha) across Bhubaneswar."
+      keywords="Cloud Elite Janla, Skywork Gravity Gohira Chak, Skywork Nilakantha Infocity-2 plotting, residential duplex Bhubaneswar, plots Bhubaneswar"
       breadcrumbs={breadcrumbs}
+      structuredData={itemListSchema}
       transparentHeader
     >
       {({ onOpenEnquiry }) => (

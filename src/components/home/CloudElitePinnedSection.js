@@ -131,17 +131,17 @@ export default function CloudElitePinnedSection({ onOpenEnquiry }) {
             </div>
 
             {/* Thumbnail Carousel Bar */}
-            <div className="flex items-center gap-2.5 sm:gap-3">
+            <div className="flex items-center gap-1.5 sm:gap-3">
               <button
                 type="button"
                 onClick={handlePrevPhoto}
                 aria-label="Previous photo"
-                className="w-9 h-9 rounded-full bg-white border border-line hover:border-navy text-navy flex items-center justify-center shadow-sm shrink-0 transition-colors"
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-line hover:border-navy text-navy flex items-center justify-center shadow-sm shrink-0 transition-colors"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
 
-              <div className="grid grid-cols-4 gap-2.5 flex-1">
+              <div className="grid grid-cols-4 gap-1.5 sm:gap-2.5 flex-1">
                 {photos.map((photo, idx) => {
                   const isActive = activePhoto === idx;
                   return (
@@ -172,7 +172,7 @@ export default function CloudElitePinnedSection({ onOpenEnquiry }) {
                 type="button"
                 onClick={handleNextPhoto}
                 aria-label="Next photo"
-                className="w-9 h-9 rounded-full bg-white border border-line hover:border-navy text-navy flex items-center justify-center shadow-sm shrink-0 transition-colors"
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-line hover:border-navy text-navy flex items-center justify-center shadow-sm shrink-0 transition-colors"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>

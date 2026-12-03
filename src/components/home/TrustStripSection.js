@@ -33,15 +33,15 @@ export default function TrustStripSection() {
     >
       <div className="max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="bg-white rounded-[12px] border border-line shadow-soft overflow-hidden">
-          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-line">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-line">
             {TRUST_STRIP_STATS.map((item, idx) => {
               const Icon = iconMap[item.icon] || Building2;
               return (
                 <div
                   key={item.id}
-                  className={`p-5 sm:p-7 flex items-center gap-4 ${
-                    idx % 2 === 1 ? "border-l border-line lg:border-l-0" : ""
-                  } ${idx >= 2 ? "border-t border-line lg:border-t-0" : ""}`}
+                  className={`p-4 sm:p-6 flex items-center gap-3.5 sm:gap-4 ${
+                    idx % 2 === 1 ? "sm:border-l sm:border-line lg:border-l-0" : ""
+                  } ${idx >= 2 ? "sm:border-t sm:border-line lg:border-t-0" : ""}`}
                 >
                   <div className="w-11 h-11 rounded-full bg-sand flex items-center justify-center shrink-0 border border-line">
                     <Icon className="w-5 h-5 text-gold" />
