@@ -13,12 +13,13 @@ export const BLOG_POSTS = [
     slug: "why-duplex-villas-are-a-smart-choice-for-modern-families",
     featured: true,
     category: "Home Buying",
+    topics: ["Home Buying", "Vastu & Living", "Architecture & Design"],
     title: "Why Duplex Villas Are a Smart Choice for Modern Families",
     excerpt:
       "Discover the benefits of duplex living, including spacious layouts, greater privacy, independent living and functional spaces for modern families.",
     intro:
       "Modern Indian families increasingly look beyond conventional apartment layouts toward homes that offer breathing room, natural light, and multi-generational comfort. Independent duplex villas bring together vertical space planning, outdoor terraces, and gated security inside cohesive residential neighbourhoods.",
-    publishedDate: "[Date Placeholder]",
+    publishedDate: "Schedule TBA",
     readingTime: "5 min read",
     image: "/images/optimized/contemporary-duplex.webp",
     imageWidth: 1600,
@@ -58,12 +59,13 @@ export const BLOG_POSTS = [
     slug: "10-essential-things-to-check-before-buying-a-new-home",
     featured: false,
     category: "Home Buying",
+    topics: ["Home Buying", "Construction Tips"],
     title: "10 Essential Things to Check Before Buying a New Home",
     excerpt:
       "Evaluate location, layout, construction quality, documentation and site inspections before making a home-buying decision.",
     intro:
       "Purchasing a residential villa or apartment is both an emotional milestone and a major long-term financial commitment. Walking through a structured pre-purchase evaluation helps homebuyers verify build standards, legal clarity, and everyday practicality before signing an allotment.",
-    publishedDate: "[Date Placeholder]",
+    publishedDate: "Schedule TBA",
     readingTime: "6 min read",
     image: "/images/optimized/blog-site-inspection.webp",
     imageWidth: 1376,
@@ -106,12 +108,13 @@ export const BLOG_POSTS = [
     slug: "modern-home-design-ideas-for-comfortable-living",
     featured: false,
     category: "Architecture & Design",
+    topics: ["Architecture & Design", "Vastu & Living"],
     title: "Modern Home Design Ideas for Comfortable Living",
     excerpt:
       "Explore natural lighting, ventilation, functional layouts, balcony spaces and thoughtful interior design.",
     intro:
       "Great residential architecture starts with how a family actually moves through rooms from morning to night. Contemporary home design prioritizes daylight, cross-breezes, durable finishes, and clutter-free proportions over excessive ornamentation.",
-    publishedDate: "[Date Placeholder]",
+    publishedDate: "Schedule TBA",
     readingTime: "5 min read",
     image: "/images/optimized/blog-modern-interior.webp",
     imageWidth: 1376,
@@ -148,12 +151,13 @@ export const BLOG_POSTS = [
     slug: "homebuyers-guide-to-choosing-a-location-in-bhubaneswar",
     featured: false,
     category: "Real Estate",
+    topics: ["Real Estate", "Home Buying", "Project Updates"],
     title: "A Homebuyer's Guide to Choosing a Location in Bhubaneswar",
     excerpt:
       "Consider road connectivity, schools, healthcare, shopping and nearby workplaces when evaluating a residential location.",
     intro:
       "Bhubaneswar has evolved into one of eastern India's cleanest and fastest-growing urban centres, with growth radiating along key infrastructure corridors. Choosing the right micro-market requires balancing daily commute ease with long-term civic infrastructure.",
-    publishedDate: "[Date Placeholder]",
+    publishedDate: "Schedule TBA",
     readingTime: "5 min read",
     image: "/images/optimized/sky-villas.webp",
     imageWidth: 1600,
@@ -190,12 +194,13 @@ export const BLOG_POSTS = [
     slug: "understanding-the-different-stages-of-home-construction",
     featured: false,
     category: "Construction Tips",
+    topics: ["Construction Tips", "Project Updates"],
     title: "Understanding the Different Stages of Home Construction",
     excerpt:
       "Explore structural framing, masonry, exterior finishing and final inspection in a residential build.",
     intro:
       "Following how a home progresses from foundation trenches to key handover empowers homebuyers to read site updates meaningfully and recognize disciplined civil engineering practices at every milestone.",
-    publishedDate: "[Date Placeholder]",
+    publishedDate: "Schedule TBA",
     readingTime: "6 min read",
     image: "/images/optimized/blog-construction-stages.webp",
     imageWidth: 1376,
@@ -235,3 +240,10 @@ export const BLOG_POSTS = [
     ],
   },
 ];
+
+export function filterBlogPostsByCategory(category) {
+  if (!category || category === "All Blogs") return BLOG_POSTS;
+  return BLOG_POSTS.filter(
+    (post) => post.category === category || (post.topics && post.topics.includes(category))
+  );
+}

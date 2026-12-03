@@ -4,7 +4,7 @@ import { useRouter } from "next/router";
 import Layout from "@/components/layout/Layout";
 import BlogCard from "@/components/blog/BlogCard";
 import EnquirySection from "@/components/home/EnquirySection";
-import { BLOG_CATEGORIES, BLOG_POSTS } from "@/data/blogData";
+import { BLOG_CATEGORIES, BLOG_POSTS, filterBlogPostsByCategory } from "@/data/blogData";
 import { ChevronRight } from "lucide-react";
 
 export default function BlogIndexPage() {
@@ -18,10 +18,7 @@ export default function BlogIndexPage() {
     }
   }, [router.query?.category]);
 
-  const filteredPosts =
-    activeCategory === "All Blogs"
-      ? BLOG_POSTS
-      : BLOG_POSTS.filter((p) => p.category === activeCategory);
+  const filteredPosts = filterBlogPostsByCategory(activeCategory);
 
   const breadcrumbs = [
     { name: "Home", href: "/" },
