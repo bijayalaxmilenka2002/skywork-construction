@@ -8,9 +8,8 @@ import SeoHead from "../seo/SeoHead";
 import { COMPANY_INFO } from "@/data/companyData";
 import { trackEvent } from "@/utils/analytics";
 
-const POPUP_COUNT_KEY = "skywork_enquiry_popup_count";
-const POPUP_SUBMITTED_KEY = "skywork_enquiry_submitted";
-const POPUP_DELAY_MS = 10000;
+const INITIAL_POPUP_DELAY_MS = 2000;
+const SECOND_POPUP_GAP_MS = 10000;
 const MAX_AUTO_POPUPS = 2;
 
 export default function Layout({
@@ -30,52 +29,19 @@ export default function Layout({
   const [selectedProject, setSelectedProject] = useState("");
   const [popupCount, setPopupCount] = useState(0);
 
-  // Sync popup count from sessionStorage on mount
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    try {
-      const savedCount = parseInt(
-        window.sessionStorage.getItem(POPUP_COUNT_KEY) || "0",
-        10
-      );
-      if (!Number.isNaN(savedCount)) {
-        setPopupCount(savedCount);
-      }
-    } catch {
-      // Ignore storage errors in restricted browsing modes
-    }
-  }, []);
-
-  // Trigger EnquiryModal automatically up to 2 times with a 10-second gap
+  // Pop up EnquiryModal 2 times per visit: first quickly at 2s, second after a 10s gap once closed
   useEffect(() => {
     if (typeof window === "undefined" || enquiryOpen) return;
+    if (window.__skyworkEnquirySubmitted || popupCount >= MAX_AUTO_POPUPS) return;
 
-    let submitted = false;
-    let currentCount = popupCount;
-    try {
-      submitted = window.sessionStorage.getItem(POPUP_SUBMITTED_KEY) === "1";
-      const stored = parseInt(
-        window.sessionStorage.getItem(POPUP_COUNT_KEY) || "0",
-        10
-      );
-      if (!Number.isNaN(stored)) currentCount = stored;
-    } catch {
-      // Fallback to component state
-    }
-
-    if (submitted || currentCount >= MAX_AUTO_POPUPS) return;
+    const delay = popupCount === 0 ? INITIAL_POPUP_DELAY_MS : SECOND_POPUP_GAP_MS;
 
     const timer = window.setTimeout(() => {
-      const nextCount = currentCount + 1;
-      try {
-        window.sessionStorage.setItem(POPUP_COUNT_KEY, String(nextCount));
-      } catch {
-        // Ignore storage errors
-      }
+      const nextCount = popupCount + 1;
       setPopupCount(nextCount);
       setEnquiryOpen(true);
       trackEvent("enquiry_auto_popup", { occurrence: nextCount });
-    }, POPUP_DELAY_MS);
+    }, delay);
 
     return () => window.clearTimeout(timer);
   }, [enquiryOpen, popupCount]);
@@ -87,11 +53,7 @@ export default function Layout({
 
   const handleSubmittedEnquiry = () => {
     if (typeof window !== "undefined") {
-      try {
-        window.sessionStorage.setItem(POPUP_SUBMITTED_KEY, "1");
-      } catch {
-        // Ignore storage errors
-      }
+      window.__skyworkEnquirySubmitted = true;
     }
   };
 

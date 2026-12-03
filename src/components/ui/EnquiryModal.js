@@ -97,21 +97,21 @@ export default function EnquiryModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="enquiry-modal-heading"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-4"
     >
       <div
         onClick={onClose}
         className="fixed inset-0 bg-navy-900/80 backdrop-blur-sm"
       />
 
-      <div className="relative z-10 w-full max-w-lg max-h-[92vh] overflow-y-auto bg-sand rounded-card shadow-lift border border-line">
+      <div className="relative z-10 w-full max-w-lg max-h-[92vh] overflow-y-auto bg-sand rounded-card shadow-lift border border-gold/40">
         <div className="sticky top-0 z-10 bg-navy px-6 py-4 text-white flex items-center justify-between">
           <div>
-            <div className="text-[11px] uppercase tracking-[0.14em] text-gold font-semibold">
-              Sky Work Construction
+            <div className="text-[10px] uppercase tracking-[0.16em] text-gold font-bold">
+              Priority Enquiry • Sky Work Construction
             </div>
-            <h3 id="enquiry-modal-heading" className="font-display text-xl font-semibold text-white">
-              Book a Site Visit
+            <h3 id="enquiry-modal-heading" className="font-display text-xl sm:text-2xl font-semibold text-white">
+              Book a Guided Site Visit
             </h3>
           </div>
           <button

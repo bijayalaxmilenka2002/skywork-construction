@@ -63,11 +63,7 @@ export default function EnquirySection() {
       setLoading(false);
       setSubmitted(true);
       if (typeof window !== "undefined") {
-        try {
-          window.sessionStorage.setItem("skywork_enquiry_submitted", "1");
-        } catch {
-          // Ignore storage errors
-        }
+        window.__skyworkEnquirySubmitted = true;
       }
     }, 450);
   };
