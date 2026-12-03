@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Calendar, MessageSquare } from "lucide-react";
 import Header from "./Header";
 import Footer from "./Footer";
 import EnquiryModal from "../ui/EnquiryModal";
@@ -93,6 +94,32 @@ export default function Layout({
       <Footer />
 
       <MobileActionBar onOpenEnquiry={handleOpenEnquiry} />
+
+      {/* Desktop Right-Edge Quick-Enquiry & WhatsApp Launcher */}
+      <div className="hidden lg:flex fixed right-0 top-[45%] -translate-y-1/2 z-40 flex-col items-end gap-2.5">
+        <button
+          type="button"
+          onClick={() => handleOpenEnquiry()}
+          aria-label="Open enquiry popup form"
+          className="btn-gold-shine inline-flex items-center gap-2 pl-4 pr-3.5 py-3 rounded-l-[10px] text-xs font-bold shadow-lift border-y border-l border-white/30 transition-all duration-300 hover:pr-5"
+        >
+          <Calendar className="w-4 h-4 shrink-0" />
+          <span>Enquire Now</span>
+        </button>
+
+        <a
+          href={`https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent(
+            "Hello Sky Work Construction, I would like details about your projects in Bhubaneswar."
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackEvent("whatsapp_click", { location: "desktop_floating" })}
+          aria-label="Chat on WhatsApp"
+          className="inline-flex items-center justify-center w-11 h-11 rounded-l-[10px] bg-success text-white shadow-lift border-y border-l border-white/25 hover:w-12 transition-all duration-300"
+        >
+          <MessageSquare className="w-4 h-4" />
+        </a>
+      </div>
 
       <EnquiryModal
         isOpen={enquiryOpen}
