@@ -173,6 +173,13 @@ export const CLOUD_ELITE_FEATURED = {
       width: 1024,
       height: 724,
     },
+    {
+      src: "/images/optimized/villa-side-elevation.webp",
+      alt: "Cloud Elite evening streetscape and balcony elevations",
+      caption: "Evening Avenue",
+      width: 1600,
+      height: 901,
+    },
   ],
   landmarks: [
     { name: "NH-16 Highway Access", distance: 0.05, unit: "km", display: "50 m", icon: "road" },
