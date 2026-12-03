@@ -29,7 +29,7 @@ export default function TrustStripSection() {
       id="trust-strip"
       ref={stripRef}
       aria-label="Verified company statistics and registration"
-      className="relative z-20 -mt-8 sm:-mt-10 pb-8 bg-sand"
+      className="relative z-20 pt-6 pb-8 bg-sand"
     >
       <div className="max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="bg-white rounded-[12px] border border-line shadow-soft overflow-hidden">

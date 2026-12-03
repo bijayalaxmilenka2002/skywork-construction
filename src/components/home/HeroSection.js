@@ -65,12 +65,12 @@ export default function HeroSection({ onOpenEnquiry }) {
     <div
       onMouseEnter={() => setControlsHovered(true)}
       onMouseLeave={() => setControlsHovered(false)}
-      className={`relative overflow-hidden bg-[#091B2C]/88 backdrop-blur-md border border-white/15 p-3 sm:p-3.5 flex items-center justify-between gap-3.5 shadow-soft ${extraClass}`}
+      className={`relative overflow-hidden bg-[#091B2C]/92 backdrop-blur-md border border-white/20 rounded-card p-3 flex items-center justify-between gap-3.5 shadow-soft ${extraClass}`}
     >
       {/* Small Project Thumbnail */}
       <Link
         href={current.href}
-        className="relative w-20 h-14 sm:w-24 sm:h-16 rounded-[6px] overflow-hidden shrink-0 border border-white/15 group"
+        className="relative w-20 h-14 rounded-[6px] overflow-hidden shrink-0 border border-white/15 group"
       >
         <img
           src={current.thumb}
@@ -83,13 +83,13 @@ export default function HeroSection({ onOpenEnquiry }) {
 
       {/* Synchronized Slide Info */}
       <Link href={current.href} className="min-w-0 flex-1 group">
-        <div className="text-[10px] uppercase tracking-[0.14em] text-gold font-semibold">
+        <div className="text-[10px] uppercase tracking-[0.12em] text-gold font-semibold whitespace-nowrap">
           0{activeSlide + 1} / 0{HERO_SLIDES.length} · Featured Project
         </div>
         <div className="font-display text-base sm:text-lg font-semibold text-white group-hover:text-gold transition-colors truncate">
           {current.project}
         </div>
-        <div className="flex items-center gap-1 text-[11px] text-white/75 truncate">
+        <div className="flex items-center gap-1 text-[11px] text-white/80 truncate">
           <MapPin className="w-3 h-3 text-gold shrink-0" />
           <span className="truncate">{current.location}</span>
         </div>
@@ -144,7 +144,7 @@ export default function HeroSection({ onOpenEnquiry }) {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-[86vh] lg:min-h-[88vh] flex flex-col justify-between overflow-hidden bg-navy text-white pt-24 pb-16 sm:pb-20 lg:pb-24"
+      className="relative min-h-[85vh] lg:min-h-[88vh] flex flex-col justify-between overflow-hidden bg-navy text-white pt-24 pb-5 lg:pb-6"
     >
       <style jsx>{`
         @keyframes heroProgress {
@@ -291,16 +291,16 @@ export default function HeroSection({ onOpenEnquiry }) {
         </div>
       </div>
 
-      {/* Desktop Featured Project Card — Docked Flush With the Right End Border */}
+      {/* Desktop Featured Project Card — Small Equal Padding from Bottom & Right */}
       <div
         data-hero-fade
-        className="hidden lg:block absolute right-0 bottom-20 z-20 w-[440px]"
+        className="hidden lg:block absolute right-5 bottom-5 z-20 w-[440px]"
       >
-        {renderFeaturedCard("rounded-l-card rounded-r-none border-r-0 pr-6")}
+        {renderFeaturedCard()}
       </div>
 
       {/* Centered Bottom Slide Indicators */}
-      <div className="relative z-10 max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-10 flex justify-center mt-6">
+      <div className="relative z-10 max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-10 flex justify-center mt-5">
         <div className="flex items-center gap-2" role="tablist" aria-label="Hero slide indicators">
           {HERO_SLIDES.map((s, idx) => {
             const isActive = idx === activeSlide;
