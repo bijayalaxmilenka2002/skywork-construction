@@ -105,7 +105,7 @@ export default function HeroSection({ onOpenEnquiry }) {
       </div>
 
       {/* Main Content Area (~40% Left Content / ~60% Open Architectural Photography) */}
-      <div className="container-arch relative z-10 w-full my-auto pt-4 sm:pt-8">
+      <div className="max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10 w-full my-auto pt-4 sm:pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           {/* Left Content Block (~40-45% width on desktop) */}
           <div className="lg:col-span-6 xl:col-span-5 space-y-5">
@@ -267,7 +267,7 @@ export default function HeroSection({ onOpenEnquiry }) {
       </div>
 
       {/* Centered Bottom Slide Indicators */}
-      <div className="relative z-10 container-arch flex justify-center mt-6">
+      <div className="relative z-10 max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-10 flex justify-center mt-6">
         <div className="flex items-center gap-2" role="tablist" aria-label="Hero slide indicators">
           {HERO_SLIDES.map((s, idx) => {
             const isActive = idx === activeSlide;
