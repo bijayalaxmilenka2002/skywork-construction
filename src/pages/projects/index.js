@@ -1,20 +1,10 @@
-import { useState } from "react";
 import Link from "next/link";
 import Layout from "@/components/layout/Layout";
-import ProjectCard from "@/components/ui/ProjectCard";
+import ProjectsPortfolioCatalog from "@/components/projects/ProjectsPortfolioCatalog";
 import EnquirySection from "@/components/home/EnquirySection";
-import { PROJECTS } from "@/data/companyData";
 import { ChevronRight } from "lucide-react";
 
 export default function ProjectsPage() {
-  const [activeTab, setActiveTab] = useState("All");
-  const tabs = ["All", "Ongoing", "Upcoming", "Completed"];
-
-  const filteredProjects =
-    activeTab === "All"
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.status.toLowerCase() === activeTab.toLowerCase());
-
   const breadcrumbs = [
     { name: "Home", href: "/" },
     { name: "Projects", href: "/projects" },
@@ -22,12 +12,12 @@ export default function ProjectsPage() {
 
   return (
     <Layout
-      title="Residential Projects in Bhubaneswar"
-      description="Explore Sky Work Construction's residential portfolio in Bhubaneswar: Cloud Elite, Skywork Gravity, Sky Greens, Sky Villas, and Sky Habitat."
+      title="Residential & Plotting Projects in Bhubaneswar"
+      description="Explore Sky Work Construction's residential villa communities and demarcated plotting projects across Bhubaneswar."
       breadcrumbs={breadcrumbs}
       transparentHeader
     >
-      {() => (
+      {({ onOpenEnquiry }) => (
         <>
           <section className="relative pt-28 pb-16 sm:pt-36 sm:pb-20 bg-navy text-white">
             <div className="container-arch space-y-5">
@@ -45,10 +35,10 @@ export default function ProjectsPage() {
                   <span>Portfolio</span>
                 </div>
                 <h1 className="font-display font-semibold text-white">
-                  Residential Developments
+                  Residential &amp; Plotting Portfolio
                 </h1>
                 <p className="text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
-                  Duplex villas, gated communities, and residential apartments across prime Bhubaneswar localities.
+                  Explore our luxury duplex developments and demarcated residential plots in prime Bhubaneswar corridors.
                 </p>
               </div>
             </div>
@@ -56,30 +46,7 @@ export default function ProjectsPage() {
 
           <section className="section-pad bg-sand min-h-[60vh]">
             <div className="container-arch">
-              <div className="flex flex-wrap items-center gap-2 pb-8 border-b border-line">
-                {tabs.map((tab) => {
-                  const isActive = activeTab === tab;
-                  return (
-                    <button
-                      key={tab}
-                      onClick={() => setActiveTab(tab)}
-                      className={`px-5 py-2 rounded-pill text-xs font-semibold transition-all duration-300 ${
-                        isActive
-                          ? "bg-navy text-white shadow-soft"
-                          : "bg-white text-ink border border-line hover:border-navy"
-                      }`}
-                    >
-                      {tab}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 pt-10">
-                {filteredProjects.map((project) => (
-                  <ProjectCard key={project.slug} project={project} />
-                ))}
-              </div>
+              <ProjectsPortfolioCatalog onOpenEnquiry={onOpenEnquiry} showHeader={false} />
             </div>
           </section>
 

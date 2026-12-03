@@ -1,13 +1,24 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { Menu, X, Calendar, ArrowRight, Phone } from "lucide-react";
+import {
+  Menu,
+  X,
+  Calendar,
+  ArrowRight,
+  Phone,
+  ChevronDown,
+  Building2,
+  Map as MapIcon,
+} from "lucide-react";
 import { COMPANY_INFO } from "@/data/companyData";
 import { trackEvent } from "@/utils/analytics";
 
 export default function Header({ onOpenEnquiry, transparentOverHero = false }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [projectsDropdownOpen, setProjectsDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
   const router = useRouter();
 
   useEffect(() => {
@@ -19,7 +30,19 @@ export default function Header({ onOpenEnquiry, transparentOverHero = false }) {
 
   useEffect(() => {
     setMobileMenuOpen(false);
+    setProjectsDropdownOpen(false);
   }, [router.asPath]);
+
+  useEffect(() => {
+    if (!projectsDropdownOpen) return;
+    const onOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setProjectsDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onOutside);
+    return () => document.removeEventListener("mousedown", onOutside);
+  }, [projectsDropdownOpen]);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -34,10 +57,25 @@ export default function Header({ onOpenEnquiry, transparentOverHero = false }) {
     };
   }, [mobileMenuOpen]);
 
+  const projectSubLinks = [
+    {
+      label: "Residential",
+      desc: "Luxury Duplex Villas & Communities",
+      href: "/projects?category=residential",
+      icon: Building2,
+    },
+    {
+      label: "Plotting",
+      desc: "Skywork Nilakantha • Near Infocity-2",
+      href: "/projects?category=plotting",
+      icon: MapIcon,
+    },
+  ];
+
   const navLinks = [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
-    { label: "Projects", href: "/projects" },
+    { label: "Projects", href: "/projects", hasDropdown: true },
     { label: "Gallery", href: "/gallery" },
     { label: "Contact", href: "/contact" },
   ];
@@ -88,6 +126,79 @@ export default function Header({ onOpenEnquiry, transparentOverHero = false }) {
                 link.href === "/"
                   ? router.pathname === "/"
                   : router.pathname.startsWith(link.href);
+
+              if (link.hasDropdown) {
+                return (
+                  <div
+                    key={link.href}
+                    ref={dropdownRef}
+                    className="relative"
+                    onMouseEnter={() => setProjectsDropdownOpen(true)}
+                    onMouseLeave={() => setProjectsDropdownOpen(false)}
+                  >
+                    <div className="flex items-center gap-1">
+                      <Link
+                        href={link.href}
+                        className={`relative py-1.5 text-sm font-medium tracking-wide transition-colors duration-300 ${
+                          isActive ? "text-gold" : "text-white/90 hover:text-gold"
+                        }`}
+                      >
+                        {link.label}
+                        <span
+                          className={`absolute bottom-0 left-0 right-0 h-[2px] bg-gold rounded-full transition-transform duration-300 origin-left ${
+                            isActive ? "scale-x-100" : "scale-x-0"
+                          }`}
+                        />
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setProjectsDropdownOpen((v) => !v)}
+                        aria-label="Toggle projects categories"
+                        aria-expanded={projectsDropdownOpen}
+                        className={`p-0.5 transition-colors ${
+                          isActive ? "text-gold" : "text-white/80 hover:text-gold"
+                        }`}
+                      >
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                            projectsDropdownOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+                    </div>
+
+                    {projectsDropdownOpen && (
+                      <div className="absolute left-0 top-full pt-2.5 w-64">
+                        <div className="bg-navy/95 backdrop-blur-xl rounded-card border border-white/15 shadow-lift p-1.5 space-y-1">
+                          {projectSubLinks.map((sub) => {
+                            const Icon = sub.icon;
+                            return (
+                              <Link
+                                key={sub.href}
+                                href={sub.href}
+                                className="flex items-start gap-3 p-2.5 rounded-card hover:bg-white/10 transition-colors group"
+                              >
+                                <span className="w-8 h-8 rounded-card bg-white/10 text-gold flex items-center justify-center shrink-0">
+                                  <Icon className="w-4 h-4" />
+                                </span>
+                                <div className="min-w-0">
+                                  <span className="block text-sm font-semibold text-white group-hover:text-gold transition-colors">
+                                    {sub.label}
+                                  </span>
+                                  <span className="block text-[11px] text-white/65 truncate">
+                                    {sub.desc}
+                                  </span>
+                                </div>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
               return (
                 <Link
                   key={link.href}
@@ -205,21 +316,36 @@ export default function Header({ onOpenEnquiry, transparentOverHero = false }) {
                       ? router.pathname === "/"
                       : router.pathname.startsWith(link.href);
                   return (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className={`flex items-center justify-between py-4 text-base font-semibold transition-colors ${
-                        isActive ? "text-navy-700" : "text-ink hover:text-navy"
-                      }`}
-                    >
-                      <span className="flex items-center gap-3">
-                        <span className="text-xs font-semibold text-gold tabular-nums">
-                          0{idx + 1}
+                    <div key={link.href}>
+                      <Link
+                        href={link.href}
+                        className={`flex items-center justify-between py-4 text-base font-semibold transition-colors ${
+                          isActive ? "text-navy-700" : "text-ink hover:text-navy"
+                        }`}
+                      >
+                        <span className="flex items-center gap-3">
+                          <span className="text-xs font-semibold text-gold tabular-nums">
+                            0{idx + 1}
+                          </span>
+                          <span>{link.label}</span>
                         </span>
-                        <span>{link.label}</span>
-                      </span>
-                      <ArrowRight className="w-4 h-4 text-muted" />
-                    </Link>
+                        <ArrowRight className="w-4 h-4 text-muted" />
+                      </Link>
+                      {link.hasDropdown && (
+                        <div className="pl-7 pb-3 space-y-1.5">
+                          {projectSubLinks.map((sub) => (
+                            <Link
+                              key={sub.href}
+                              href={sub.href}
+                              className="flex items-center justify-between py-2 px-3 rounded-card bg-white border border-line text-xs font-semibold text-navy hover:border-navy transition-colors"
+                            >
+                              <span>{sub.label}</span>
+                              <ArrowRight className="w-3.5 h-3.5 text-gold" />
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   );
                 })}
               </nav>

@@ -32,7 +32,7 @@ export default function Home() {
           <CloudElitePinnedSection onOpenEnquiry={onOpenEnquiry} />
 
           {/* All Projects Portfolio */}
-          <AllProjectsSection />
+          <AllProjectsSection onOpenEnquiry={onOpenEnquiry} />
 
           {/* Why Sky Work */}
           <WhySkyWorkSection />

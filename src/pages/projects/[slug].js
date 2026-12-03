@@ -288,13 +288,19 @@ export default function ProjectDetailPage({ project }) {
                               setLightboxOpen(true);
                             }
                           }}
-                          className="group relative aspect-[16/10] rounded-card overflow-hidden cursor-pointer bg-navy border border-line"
+                          className={`group relative rounded-card overflow-hidden cursor-pointer bg-navy border border-line ${
+                            project.division === "Plotting" ? "aspect-[3/4]" : "aspect-[16/10]"
+                          }`}
                         >
                           <img
                             src={item.image}
                             alt={item.title}
                             loading="lazy"
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            className={`w-full h-full group-hover:scale-105 transition-transform duration-500 ${
+                              project.division === "Plotting"
+                                ? "object-contain bg-[#182717]"
+                                : "object-cover"
+                            }`}
                           />
                           <span className="absolute bottom-2.5 right-2.5 p-2 rounded-full bg-navy/80 text-white opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                             <Maximize2 className="w-3.5 h-3.5" />
