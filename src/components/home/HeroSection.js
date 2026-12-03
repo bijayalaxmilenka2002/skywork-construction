@@ -7,55 +7,18 @@ import {
   ChevronRight,
   Pause,
   Play,
-  ArrowUpRight,
+  Home,
+  Layers,
+  Compass,
+  ShieldCheck,
+  MapPin,
 } from "lucide-react";
-import { COMPANY_INFO } from "@/data/companyData";
+import {
+  COMPANY_INFO,
+  HERO_SLIDES,
+  HERO_FEATURE_HIGHLIGHTS,
+} from "@/data/companyData";
 import { initHeroAntiGravity, prefersReducedMotion } from "@/utils/animations";
-
-const HERO_SLIDES = [
-  {
-    src: "/images/optimized/cloud-elite-hero.webp",
-    alt: "Cloud Elite 4 BHK Duplex Architecture in Janla, Bhubaneswar",
-    title: "Cloud Elite",
-    location: "Janla • 50m from NH-16",
-    href: "/projects/cloud-elite",
-  },
-  {
-    src: "/images/optimized/contemporary-duplex.webp",
-    alt: "Skywork Gravity Contemporary G+1 Duplex Villa in Gohira Chak",
-    title: "Skywork Gravity",
-    location: "Gohira Chak, Bhubaneswar",
-    href: "/projects/skywork-gravity",
-  },
-  {
-    src: "/images/optimized/sky-villas.webp",
-    alt: "Sky Villas Evening Illumination in Patia Extension, Bhubaneswar",
-    title: "Sky Villas",
-    location: "Patia Extension, Bhubaneswar",
-    href: "/projects/sky-villas",
-  },
-  {
-    src: "/images/optimized/sky-greens.webp",
-    alt: "Sky Greens Landscaped Residential Entrance on Chandaka Road",
-    title: "Sky Greens",
-    location: "Chandaka Road, Bhubaneswar",
-    href: "/projects/sky-greens",
-  },
-  {
-    src: "/images/optimized/villa-side-elevation.webp",
-    alt: "Contemporary Villa Side Elevation and Private Balconies",
-    title: "Sky Villas Elevation",
-    location: "Patia Extension, Bhubaneswar",
-    href: "/projects/sky-villas",
-  },
-  {
-    src: "/images/optimized/sky-habitat.webp",
-    alt: "Sky Habitat Residential Development near SUM Hospital, Bhubaneswar",
-    title: "Sky Habitat",
-    location: "Near SUM Hospital, Bhubaneswar",
-    href: "/projects/sky-habitat",
-  },
-];
 
 export default function HeroSection({ onOpenEnquiry }) {
   const heroRef = useRef(null);
@@ -70,17 +33,23 @@ export default function HeroSection({ onOpenEnquiry }) {
     };
   }, []);
 
-  // Autoplay regular architectural images every 4.5s
+  // Autoplay 5s interval, pauses on desktop hover, honors reduced-motion
   useEffect(() => {
     if (!isPlaying || isHovered || prefersReducedMotion()) return;
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 4500);
+    }, 5000);
     return () => clearInterval(timer);
   }, [isPlaying, isHovered]);
 
-  const headlineWords = COMPANY_INFO.heroHeadline.split(" ");
   const current = HERO_SLIDES[activeSlide];
+
+  const iconMap = {
+    Home,
+    Layers,
+    Compass,
+    ShieldCheck,
+  };
 
   const handlePrev = () => {
     setActiveSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
@@ -95,17 +64,17 @@ export default function HeroSection({ onOpenEnquiry }) {
       ref={heroRef}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative min-h-[100svh] flex flex-col justify-end overflow-hidden bg-navy text-white pt-24 pb-16 sm:pb-20 lg:pb-24"
+      className="relative min-h-[86vh] lg:min-h-[88vh] flex flex-col justify-between overflow-hidden bg-navy text-white pt-24 pb-16 sm:pb-20 lg:pb-24"
     >
-      {/* Full-Bleed Highlighted Auto-Playing Image Carousel */}
-      <div data-hero-bg className="absolute inset-0 z-0 overflow-hidden">
+      {/* Full-Bleed Architectural Background Slideshow (1100ms Crossfade + Slow Zoom-In) */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
         {HERO_SLIDES.map((slide, idx) => {
           const isActive = idx === activeSlide;
           return (
             <div
-              key={slide.src}
+              key={slide.id}
               aria-hidden={!isActive}
-              className={`absolute inset-0 transition-opacity duration-1000 ease-out ${
+              className={`absolute inset-0 transition-opacity duration-[1100ms] ease-out ${
                 isActive ? "opacity-100 z-[1]" : "opacity-0 z-0"
               }`}
             >
@@ -116,160 +85,202 @@ export default function HeroSection({ onOpenEnquiry }) {
                 height={900}
                 loading={idx === 0 ? "eager" : "lazy"}
                 fetchPriority={idx === 0 ? "high" : "auto"}
-                className={`w-full h-full object-cover object-center transition-transform duration-[5500ms] ease-out ${
-                  isActive ? "scale-105" : "scale-100"
+                className={`w-full h-full object-cover object-[70%_center] lg:object-center transition-transform duration-[6000ms] ease-out ${
+                  isActive ? "scale-[1.06]" : "scale-100"
                 }`}
               />
             </div>
           );
         })}
 
-        {/* Subtle Top Scrim for Transparent Navbar Legibility */}
+        {/* Dark Navy Overlay: Stronger on Left 40% for Text Readability, Transparent on Right 60% */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-navy/70 to-transparent z-[2]"
-        />
-
-        {/* Localized Bottom-Left Scrim — Keeps Architectural Images Bright & Highlighted */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-tr from-navy/90 via-navy/35 to-transparent z-[2]"
+          className="absolute inset-0 bg-gradient-to-r from-[#091B2C]/95 via-[#0F2A43]/70 lg:via-[#0F2A43]/55 to-transparent z-[2]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-navy/85 via-navy/30 to-transparent z-[2]"
+          className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#091B2C]/85 via-[#091B2C]/35 to-transparent z-[2]"
         />
       </div>
 
-      {/* Subtle Anti-Gravity Translucent Cloud Layers */}
-      <div
-        aria-hidden="true"
-        data-cloud-layer
-        data-mouse-depth="10"
-        className="pointer-events-none absolute -top-20 -left-16 w-[380px] h-[180px] rounded-full bg-white/10 blur-3xl z-[3]"
-      />
-      <div
-        aria-hidden="true"
-        data-cloud-layer
-        data-mouse-depth="-12"
-        className="pointer-events-none absolute top-1/4 right-[-60px] w-[420px] h-[200px] rounded-full bg-gold/10 blur-3xl z-[3]"
-      />
-
-      {/* Foreground Content: Text Anchored in Left Corner + Autoplay Controls on Bottom Right */}
-      <div className="container-arch relative z-10 w-full">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          {/* Bottom-Left Corner Text Block */}
-          <div className="max-w-lg space-y-4 sm:space-y-5">
-            <div data-hero-fade className="eyebrow text-gold flex items-center gap-2.5">
+      {/* Main Content Area (~40% Left Content / ~60% Open Architectural Photography) */}
+      <div className="container-arch relative z-10 w-full my-auto pt-4 sm:pt-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          {/* Left Content Block (~40-45% width on desktop) */}
+          <div className="lg:col-span-6 xl:col-span-5 space-y-5">
+            {/* Eyebrow */}
+            <div data-hero-fade className="eyebrow text-gold flex items-center gap-3">
               <span className="w-7 h-[1.5px] bg-gold inline-block" />
               <span>{COMPANY_INFO.eyebrow}</span>
             </div>
 
-            <h1 className="font-display font-semibold tracking-tight text-white drop-shadow-sm">
-              {headlineWords.map((word, idx) => (
-                <span
-                  key={idx}
-                  className="inline-block overflow-hidden mr-[0.25em] align-bottom"
+            {/* Single H1 */}
+            <h1
+              data-hero-headline
+              className="font-display font-semibold tracking-tight text-white leading-[1.08]"
+            >
+              {COMPANY_INFO.heroHeadlineBefore}
+              <br />
+              {COMPANY_INFO.heroHeadlineLine2}{" "}
+              <span className="relative inline-block italic text-gold">
+                {COMPANY_INFO.heroHeadlineAccent}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 140 12"
+                  fill="none"
+                  className="absolute -bottom-1.5 left-0 w-full h-2.5 text-gold"
                 >
-                  <span data-hero-word className="inline-block">
-                    {word}
-                  </span>
-                </span>
-              ))}
+                  <path
+                    d="M2 9.5C38 3 98 2 138 7.5"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
             </h1>
 
+            {/* Supporting Description */}
             <p
               data-hero-fade
-              className="text-sm sm:text-base text-white/90 leading-relaxed drop-shadow-sm"
+              className="text-sm sm:text-base text-white/90 max-w-md leading-relaxed"
             >
               {COMPANY_INFO.heroSupport}
             </p>
 
-            {/* Primary & Secondary CTAs */}
+            {/* Horizontal CTA Buttons */}
             <div
               data-hero-fade
               className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1"
             >
               <a
                 href="#all-projects"
-                data-magnetic
                 className="btn-gold-shine inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-pill text-sm font-bold shadow-soft transition-all duration-300"
               >
-                <span>View Projects</span>
+                <span>Explore Projects</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 
               <button
                 type="button"
-                data-magnetic
                 onClick={() => onOpenEnquiry()}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-pill text-sm font-semibold text-white border border-white/35 bg-navy/60 hover:bg-navy/85 backdrop-blur-md transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-pill text-sm font-semibold text-white border border-white/40 bg-navy/55 hover:bg-navy/85 backdrop-blur-md transition-all duration-300"
               >
                 <Calendar className="w-4 h-4 text-gold" />
                 <span>Book Site Visit</span>
               </button>
             </div>
+
+            {/* Four Compact Feature Highlights */}
+            <div
+              data-hero-fade
+              className="pt-5 mt-3 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-0 sm:divide-x sm:divide-white/20"
+            >
+              {HERO_FEATURE_HIGHLIGHTS.map((feat, idx) => {
+                const Icon = iconMap[feat.icon] || ShieldCheck;
+                return (
+                  <div
+                    key={feat.id}
+                    className={`flex items-center sm:flex-col sm:items-start gap-2 sm:gap-1.5 ${
+                      idx > 0 ? "sm:pl-4" : ""
+                    } ${idx < 3 ? "sm:pr-3" : ""}`}
+                  >
+                    <Icon className="w-4 h-4 text-gold shrink-0" />
+                    <span className="text-[11px] sm:text-xs font-medium text-white leading-tight">
+                      {feat.label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Bottom-Right Compact Autoplay Image Pill & Controls */}
-          <div
-            data-hero-fade
-            className="self-start lg:self-end bg-navy/75 backdrop-blur-md border border-white/20 rounded-card px-4 py-3 flex items-center gap-4 shadow-soft"
-          >
-            <Link href={current.href} className="min-w-0 group">
-              <div className="text-[10px] uppercase tracking-[0.14em] text-gold font-semibold">
-                0{activeSlide + 1} / 0{HERO_SLIDES.length} · Featured View
-              </div>
-              <div className="text-xs sm:text-sm font-semibold text-white flex items-center gap-1 group-hover:text-gold transition-colors truncate">
-                <span>{current.title}</span>
-                <span className="text-white/60 font-normal hidden sm:inline">
-                  — {current.location}
-                </span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-gold shrink-0" />
-              </div>
-            </Link>
+          {/* Right Side (~55-60%): Open Architectural View + Floating Synchronized Featured Card */}
+          <div className="lg:col-span-6 xl:col-span-7 flex flex-col items-start lg:items-end justify-end">
+            <div
+              data-hero-fade
+              className="w-full max-w-md bg-[#091B2C]/85 backdrop-blur-md border border-white/15 rounded-card p-3 sm:p-3.5 flex items-center justify-between gap-3.5 shadow-soft"
+            >
+              {/* Small Project Thumbnail */}
+              <Link
+                href={current.href}
+                className="relative w-20 h-14 sm:w-24 sm:h-16 rounded-[6px] overflow-hidden shrink-0 border border-white/15 group"
+              >
+                <img
+                  src={current.thumb}
+                  alt={current.project}
+                  width={160}
+                  height={90}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </Link>
 
-            <div className="flex items-center gap-1.5 border-l border-white/15 pl-3 shrink-0">
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label="Previous hero image"
-                className="p-1.5 rounded-full hover:bg-white/15 text-white/85 hover:text-white transition-colors"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsPlaying((p) => !p)}
-                aria-label={isPlaying ? "Pause image slideshow" : "Play image slideshow"}
-                className="p-1.5 rounded-full hover:bg-white/15 text-gold transition-colors"
-              >
-                {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Next hero image"
-                className="p-1.5 rounded-full hover:bg-white/15 text-white/85 hover:text-white transition-colors"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
+              {/* Synchronized Slide Info */}
+              <Link href={current.href} className="min-w-0 flex-1 group">
+                <div className="text-[10px] uppercase tracking-[0.14em] text-gold font-semibold">
+                  0{activeSlide + 1} / 0{HERO_SLIDES.length} · Featured Project
+                </div>
+                <div className="font-display text-base sm:text-lg font-semibold text-white group-hover:text-gold transition-colors truncate">
+                  {current.project}
+                </div>
+                <div className="flex items-center gap-1 text-[11px] text-white/75 truncate">
+                  <MapPin className="w-3 h-3 text-gold shrink-0" />
+                  <span className="truncate">{current.location}</span>
+                </div>
+              </Link>
+
+              {/* Prev / Play-Pause / Next Controls */}
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Previous featured project"
+                  className="w-8 h-8 rounded-full border border-white/25 hover:border-gold text-white hover:text-gold flex items-center justify-center transition-colors"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsPlaying((p) => !p)}
+                  aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
+                  className="w-8 h-8 rounded-full bg-gold text-navy hover:bg-gold-hover flex items-center justify-center transition-colors shadow-sm"
+                >
+                  {isPlaying ? (
+                    <Pause className="w-3.5 h-3.5" />
+                  ) : (
+                    <Play className="w-3.5 h-3.5 ml-0.5" />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Next featured project"
+                  className="w-8 h-8 rounded-full border border-white/25 hover:border-gold text-white hover:text-gold flex items-center justify-center transition-colors"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Slide Progress Dots */}
-        <div className="flex items-center gap-2 mt-5">
+      {/* Centered Bottom Slide Indicators */}
+      <div className="relative z-10 container-arch flex justify-center mt-6">
+        <div className="flex items-center gap-2" role="tablist" aria-label="Hero slide indicators">
           {HERO_SLIDES.map((s, idx) => {
             const isActive = idx === activeSlide;
             return (
               <button
-                key={s.src}
+                key={s.id}
                 type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-label={`View slide ${idx + 1}: ${s.project}`}
                 onClick={() => setActiveSlide(idx)}
-                aria-label={`Show ${s.title}`}
-                className={`h-1 rounded-pill transition-all duration-500 ${
-                  isActive ? "w-10 bg-gold" : "w-4 bg-white/35 hover:bg-white/60"
+                className={`h-1.5 rounded-pill transition-all duration-500 ${
+                  isActive ? "w-8 bg-gold" : "w-4 bg-white/40 hover:bg-white/70"
                 }`}
               />
             );

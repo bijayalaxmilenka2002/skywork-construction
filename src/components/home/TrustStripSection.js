@@ -1,7 +1,12 @@
 import { useEffect, useRef } from "react";
+import { Building2, Award, Layers, Users } from "lucide-react";
 import { TRUST_STRIP_STATS } from "@/data/companyData";
 import { initCounters } from "@/utils/animations";
 
+/**
+ * Four-Column Horizontal Statistics Panel:
+ * Positioned immediately below the hero section without overlapping hero content.
+ */
 export default function TrustStripSection() {
   const stripRef = useRef(null);
 
@@ -12,42 +17,63 @@ export default function TrustStripSection() {
     };
   }, []);
 
+  const iconMap = {
+    Building2,
+    Award,
+    Layers,
+    Users,
+  };
+
   return (
     <section
       id="trust-strip"
       ref={stripRef}
-      aria-label="Company trust metrics and registration"
-      className="relative z-20 -mt-8 sm:-mt-12"
+      aria-label="Verified company statistics and registration"
+      className="relative z-20 -mt-8 sm:-mt-10 pb-8 bg-sand"
     >
       <div className="container-arch">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {TRUST_STRIP_STATS.map((item) => (
-            <div
-              key={item.id}
-              data-float
-              className="bg-white rounded-card p-6 border border-line shadow-soft flex flex-col justify-between transition-shadow duration-300 hover:shadow-lift"
-            >
-              <div className="text-[11px] uppercase tracking-[0.12em] font-semibold text-muted">
-                {item.label}
-              </div>
+        <div className="bg-white rounded-[12px] border border-line shadow-soft overflow-hidden">
+          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-line">
+            {TRUST_STRIP_STATS.map((item, idx) => {
+              const Icon = iconMap[item.icon] || Building2;
+              return (
+                <div
+                  key={item.id}
+                  className={`p-5 sm:p-7 flex items-center gap-4 ${
+                    idx % 2 === 1 ? "border-l border-line lg:border-l-0" : ""
+                  } ${idx >= 2 ? "border-t border-line lg:border-t-0" : ""}`}
+                >
+                  <div className="w-11 h-11 rounded-full bg-sand flex items-center justify-center shrink-0 border border-line">
+                    <Icon className="w-5 h-5 text-gold" />
+                  </div>
 
-              <div className="mt-2 font-display font-semibold text-navy tracking-tight">
-                {item.isText ? (
-                  <span className="text-base sm:text-lg break-all">{item.value}</span>
-                ) : (
-                  <span
-                    data-counter={item.numericTarget}
-                    data-suffix={item.suffix}
-                    className="text-3xl sm:text-4xl tabular-nums"
-                  >
-                    {item.value}
-                  </span>
-                )}
-              </div>
-
-              <div className="text-xs text-muted mt-1">{item.subtext}</div>
-            </div>
-          ))}
+                  <div className="min-w-0">
+                    <div className="font-display text-2xl sm:text-3xl font-bold text-navy leading-none">
+                      {item.isText ? (
+                        <span>{item.value}</span>
+                      ) : (
+                        <span
+                          data-counter={item.numericTarget}
+                          data-suffix={item.suffix}
+                          className="tabular-nums"
+                        >
+                          {item.value}
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-muted mt-1.5">
+                      {item.label}
+                    </div>
+                    {item.subValue && (
+                      <div className="text-[10px] text-navy-700 font-medium mt-0.5 truncate">
+                        {item.subValue}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

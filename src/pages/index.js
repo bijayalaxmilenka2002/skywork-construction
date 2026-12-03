@@ -1,6 +1,7 @@
 import Layout from "@/components/layout/Layout";
 import HeroSection from "@/components/home/HeroSection";
 import TrustStripSection from "@/components/home/TrustStripSection";
+import AboutSection from "@/components/home/AboutSection";
 import CloudElitePinnedSection from "@/components/home/CloudElitePinnedSection";
 import AllProjectsSection from "@/components/home/AllProjectsSection";
 import WhySkyWorkSection from "@/components/home/WhySkyWorkSection";
@@ -14,39 +15,41 @@ export default function Home() {
   return (
     <Layout
       transparentHeader
-      withPreloader
       description="Sky Work Construction — Bhubaneswar's Trusted Housing Partner. Explore Cloud Elite 4 BHK duplexes in Janla, Skywork Gravity duplex villas in Gohira Chak, Sky Greens, Sky Villas, and Sky Habitat."
     >
       {({ onOpenEnquiry }) => (
         <>
-          {/* 2. Hero */}
+          {/* Hero: Full-width cinematic slideshow + Left content + Floating Featured Project card */}
           <HeroSection onOpenEnquiry={onOpenEnquiry} />
 
-          {/* 3. Trust Strip */}
+          {/* Statistics Panel: 4 equal-width columns immediately below hero */}
           <TrustStripSection />
 
-          {/* 4. Featured Project: Cloud Elite (Pinned Scroll Sequence, Shown Once) */}
+          {/* About Us: Two-column architectural intro */}
+          <AboutSection />
+
+          {/* Featured Project: Cloud Elite (shown once only) */}
           <CloudElitePinnedSection onOpenEnquiry={onOpenEnquiry} />
 
-          {/* 5. All Projects */}
+          {/* All Projects Portfolio */}
           <AllProjectsSection />
 
-          {/* 6. Why Sky Work */}
+          {/* Why Sky Work */}
           <WhySkyWorkSection />
 
-          {/* 7. How Buying Works (5-Step Horizontal Timeline) */}
+          {/* How Buying Works (5-step horizontal timeline) */}
           <BuyingTimelineSection />
 
-          {/* 8. Construction Progress */}
+          {/* Construction Progress */}
           <ConstructionProgressSection />
 
-          {/* Floating Masonry Gallery */}
+          {/* Architectural Gallery */}
           <GallerySection />
 
-          {/* 9. Testimonials */}
+          {/* Testimonials */}
           <TestimonialsSection />
 
-          {/* 10. Enquiry Section */}
+          {/* Enquiry Section */}
           <EnquirySection />
         </>
       )}
