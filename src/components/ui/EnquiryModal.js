@@ -3,7 +3,12 @@ import { X, CheckCircle, Send, MessageSquare, AlertCircle } from "lucide-react";
 import { COMPANY_INFO, PROJECTS } from "@/data/companyData";
 import { trackEvent } from "@/utils/analytics";
 
-export default function EnquiryModal({ isOpen, onClose, defaultProject = "" }) {
+export default function EnquiryModal({
+  isOpen,
+  onClose,
+  onSubmitted,
+  defaultProject = "",
+}) {
   const [formData, setFormData] = useState({
     fullName: "",
     phone: "",
@@ -71,6 +76,7 @@ export default function EnquiryModal({ isOpen, onClose, defaultProject = "" }) {
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSubmitted(true);
+      if (onSubmitted) onSubmitted();
     }, 450);
   };
 
