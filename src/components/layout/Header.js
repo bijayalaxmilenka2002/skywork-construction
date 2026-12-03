@@ -77,6 +77,7 @@ export default function Header({ onOpenEnquiry, transparentOverHero = false }) {
     { label: "About", href: "/about" },
     { label: "Projects", href: "/projects", hasDropdown: true },
     { label: "Gallery", href: "/gallery" },
+    { label: "Blog", href: "/blog" },
     { label: "Contact", href: "/contact" },
   ];
 

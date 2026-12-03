@@ -7,6 +7,7 @@ import AllProjectsSection from "@/components/home/AllProjectsSection";
 import WhySkyWorkSection from "@/components/home/WhySkyWorkSection";
 import BuyingTimelineSection from "@/components/home/BuyingTimelineSection";
 import ConstructionProgressSection from "@/components/home/ConstructionProgressSection";
+import BlogSection from "@/components/home/BlogSection";
 import GallerySection from "@/components/home/GallerySection";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
 import EnquirySection from "@/components/home/EnquirySection";
@@ -42,6 +43,9 @@ export default function Home() {
 
           {/* Construction Progress */}
           <ConstructionProgressSection />
+
+          {/* Blogs & Insights */}
+          <BlogSection />
 
           {/* Architectural Gallery */}
           <GallerySection />
