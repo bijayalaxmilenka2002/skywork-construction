@@ -38,7 +38,7 @@ export default function AboutPage() {
                   <span>About Us</span>
                 </div>
                 <h1 className="font-display font-semibold text-white">
-                  Crafting Enduring Homes Across Bhubaneswar
+                  Residential Duplexes &amp; Plotted Layouts in Bhubaneswar
                 </h1>
                 <p className="text-base sm:text-lg text-white/80 max-w-2xl leading-relaxed">
                   {COMPANY_INFO.whoAreWe}
@@ -69,7 +69,7 @@ export default function AboutPage() {
                     <span>Our Philosophy</span>
                   </div>
                   <h2 className="font-display font-semibold text-navy">
-                    Thoughtful Living Without Surprises
+                    Clear Paperwork and Itemized Cost Schedules
                   </h2>
                   <p className="text-sm sm:text-base text-muted leading-relaxed">
                     Based at N1/102, IRC Village in Bhubaneswar, we pair modern residential architecture with Vastu alignment, transparent pricing schedules, and dedicated handover support.

@@ -18,7 +18,7 @@ export default function WhySkyWorkSection() {
             <span>Why Sky Work</span>
           </div>
           <h2 className="font-display font-semibold text-navy">
-            Built on Clarity, Craft & Commitment
+            Clear Pricing, Prime Access &amp; Direct Support
           </h2>
         </div>
 

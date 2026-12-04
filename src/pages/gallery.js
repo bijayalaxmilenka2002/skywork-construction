@@ -51,7 +51,7 @@ export default function GalleryPage() {
                   Architectural Gallery
                 </h1>
                 <p className="text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
-                  Verified elevations, site updates, and master plans across our Bhubaneswar developments.
+                  Site photos, duplex exteriors, construction progress, and plotted layouts across Skywork Gravity and Skywork Nilakantha.
                 </p>
               </div>
             </div>

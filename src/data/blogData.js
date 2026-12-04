@@ -42,14 +42,14 @@ export const BLOG_POSTS = [
       {
         heading: "Independent Living Inside a Gated Community",
         paragraphs: [
-          "Unlike isolated standalone plots where families manage external security, waste systems, and internal roads alone, thoughtfully planned duplex enclaves pair private entry gates with shared gated infrastructure.",
+          "Unlike standalone plots where homeowners handle perimeter security, street drainage, and road paving themselves, gated duplex communities pair private home entrances with shared infrastructure.",
           "Paved wide internal roads, controlled perimeter entry, dedicated car parking porches, and community open spaces give children safer play areas and homeowners greater peace of mind.",
         ],
       },
       {
         heading: "Functional Outdoor Volume & Daylight",
         paragraphs: [
-          "Duplex elevations allow cross-ventilated windows on multiple sides, glass sit-out balconies, and private rooftop terraces or garden decks that apartments rarely accommodate.",
+          "Duplex layouts allow cross-ventilated windows on multiple walls, wide balconies, and rooftop terraces that standard single-floor apartments rarely offer.",
           "Natural ventilation and balanced orientation also improve daytime indoor brightness and thermal comfort across Odisha's coastal climate.",
         ],
       },
@@ -156,7 +156,7 @@ export const BLOG_POSTS = [
     excerpt:
       "Consider road connectivity, schools, healthcare, shopping and nearby workplaces when evaluating a residential location.",
     intro:
-      "Bhubaneswar has evolved into one of eastern India's cleanest and fastest-growing urban centres, with growth radiating along key infrastructure corridors. Choosing the right micro-market requires balancing daily commute ease with long-term civic infrastructure.",
+      "Bhubaneswar has grown steadily along its main arterial highways and IT corridors. Choosing the right locality depends on daily commute distances, approach road width, and nearby civic utilities.",
     publishedDate: "Schedule TBA",
     readingTime: "5 min read",
     image: "/images/optimized/sky-villas.webp",
@@ -179,7 +179,7 @@ export const BLOG_POSTS = [
       {
         heading: "Access to Education, Healthcare & Urban Retail",
         paragraphs: [
-          "Living within convenient driving reach of universities, engineering campuses, super-speciality hospitals, and shopping hubs adds everyday resilience for families.",
+          "Living within convenient driving reach of schools, universities, hospitals, and daily grocery markets makes daily routines easier for families.",
         ],
       },
       {
@@ -199,7 +199,7 @@ export const BLOG_POSTS = [
     excerpt:
       "Explore structural framing, masonry, exterior finishing and final inspection in a residential build.",
     intro:
-      "Following how a home progresses from foundation trenches to key handover empowers homebuyers to read site updates meaningfully and recognize disciplined civil engineering practices at every milestone.",
+      "Following each stage of construction from excavation to finishing helps homebuyers review site updates accurately and check workmanship at every milestone.",
     publishedDate: "Schedule TBA",
     readingTime: "6 min read",
     image: "/images/optimized/blog-construction-stages.webp",

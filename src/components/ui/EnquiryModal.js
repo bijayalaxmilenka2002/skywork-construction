@@ -159,23 +159,23 @@ export default function EnquiryModal({
             <div className="space-y-2 pt-1">
               <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-gold">
                 <Calendar className="w-3.5 h-3.5" />
-                <span>Exclusive Site Visit Invite</span>
+                <span>Site Visit Booking</span>
               </span>
               <h3
                 id="enquiry-modal-heading"
                 className="font-display text-2xl sm:text-[26px] font-semibold text-white leading-tight"
               >
-                Find Your Future Home in Bhubaneswar
+                Schedule a Site Visit in Bhubaneswar
               </h3>
               <p className="text-xs text-white/80 leading-relaxed">
-                Get verified floor plans, plot layouts, price schedules, and a private guided tour with our advisory team.
+                Visit Skywork Gravity in Gohira Chak or inspect residential plots at Skywork Nilakantha in Nilakantheswar with our team.
               </p>
             </div>
 
             <ul className="space-y-2.5 pt-2 text-xs text-white/90">
               <li className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-gold shrink-0" />
-                <span>ORERA Compliant &amp; Transparent Pricing</span>
+                <span>ORERA Compliant &amp; Itemized Costing</span>
               </li>
               <li className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-gold shrink-0" />

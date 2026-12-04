@@ -36,7 +36,7 @@ export default function AboutSection() {
             </div>
 
             <h2 className="font-display font-semibold text-navy">
-              Building More Than Homes. Creating Better Futures.
+              RCC Duplex Villas &amp; Demarcated Plots in Bhubaneswar
             </h2>
 
             <p className="text-sm sm:text-base text-muted leading-relaxed">

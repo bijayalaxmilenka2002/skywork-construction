@@ -54,7 +54,7 @@ export default function ProjectsPage() {
                   Residential &amp; Plotting Portfolio
                 </h1>
                 <p className="text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
-                  Explore our luxury duplex developments and demarcated residential plots in prime Bhubaneswar corridors.
+                  Review full specifications, floor layouts, and plot sizes for Skywork Gravity in Gohira Chak and Skywork Nilakantha in Nilakantheswar.
                 </p>
               </div>
             </div>

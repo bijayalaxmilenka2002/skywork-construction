@@ -21,7 +21,7 @@ const CATEGORY_OPTIONS = [
     id: "residential",
     label: "Residential",
     eyebrow: "01 · Residential Project",
-    summary: "Skywork Gravity — Gohira Chak, Bhubaneswar • 16 Exclusive G+1 Duplex Villas",
+    summary: "Skywork Gravity — Gohira Chak, Bhubaneswar • 16 G+1 Duplex Villas",
     badge: "Skywork Gravity • 6 Photos",
     thumb: "/images/optimized/sky-greens.webp",
   },
@@ -124,7 +124,7 @@ export default function ProjectsPortfolioCatalog({
               Our 2 Signature Projects
             </h2>
             <p className="text-sm sm:text-base text-muted">
-              Explore our Residential duplex community (Skywork Gravity) and our Plotting project in Nilakantheswar (Skywork Nilakantha).
+              Choose between our 16 G+1 duplex villas at Skywork Gravity in Gohira Chak or our 18 residential plots at Skywork Nilakantha in Nilakantheswar.
             </p>
           </div>
         ) : (
@@ -245,7 +245,7 @@ export default function ProjectsPortfolioCatalog({
                   Skywork Gravity
                 </h3>
                 <p className="text-xs sm:text-sm text-muted line-clamp-1">
-                  Gohira Chak, Bhubaneswar • 16 Exclusive G+1 Duplex Villas with Clubhouse &amp; 30-Ft Avenue.
+                  Gohira Chak, Bhubaneswar • 16 G+1 Duplex Villas with Clubhouse &amp; 30-Ft Road.
                 </p>
               </div>
             </div>
@@ -276,7 +276,7 @@ export default function ProjectsPortfolioCatalog({
                       Skywork Gravity — Project Gallery
                     </h4>
                     <p className="text-xs text-muted">
-                      Elevated views of the duplex villas, illuminated clubhouse, entry gate, avenue streetscape, and kids play park.
+                      Exterior views of the duplex villas, clubhouse facade, entry gate, 30-foot street, and play park.
                     </p>
                   </div>
                   <span className="text-[11px] font-semibold text-navy-700 bg-white px-3 py-1 rounded-pill border border-line self-start sm:self-auto">

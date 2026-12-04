@@ -35,7 +35,7 @@ export default function GallerySection() {
               Architectural Gallery
             </h2>
             <p className="text-sm sm:text-base text-muted">
-              Verified architectural elevations, gated streetscapes, and master plans across our Bhubaneswar developments.
+              Site elevations, 30-foot paved streets, clubhouse views, and master layouts from Skywork Gravity and Skywork Nilakantha.
             </p>
           </div>
 
