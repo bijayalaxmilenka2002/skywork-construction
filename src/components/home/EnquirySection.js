@@ -20,7 +20,7 @@ export default function EnquirySection() {
   const [formData, setFormData] = useState({
     fullName: "",
     phone: "",
-    project: "Cloud Elite",
+    project: "Skywork Gravity",
     consent: true,
     website: "", // Honeypot anti-spam field
   });

@@ -60,13 +60,13 @@ export default function Header({ onOpenEnquiry, transparentOverHero = false }) {
   const projectSubLinks = [
     {
       label: "Residential",
-      desc: "Luxury Duplex Villas & Communities",
+      desc: "Skywork Gravity • Gohira Chak",
       href: "/projects?category=residential",
       icon: Building2,
     },
     {
       label: "Plotting",
-      desc: "Skywork Nilakantha • Near Infocity-2",
+      desc: "Skywork Nilakantha • Nilakantheswar",
       href: "/projects?category=plotting",
       icon: MapIcon,
     },

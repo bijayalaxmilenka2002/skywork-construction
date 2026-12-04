@@ -27,8 +27,8 @@ export default function ProjectsPage() {
   return (
     <Layout
       title="Residential & Plotting Projects in Bhubaneswar"
-      description="Explore Sky Work Construction's residential villa communities (Cloud Elite, Skywork Gravity, Sky Greens, Sky Villas, Sky Habitat) and Infocity-2 plotting (Skywork Nilakantha) across Bhubaneswar."
-      keywords="Cloud Elite Janla, Skywork Gravity Gohira Chak, Skywork Nilakantha Infocity-2 plotting, residential duplex Bhubaneswar, plots Bhubaneswar"
+      description="Explore Sky Work Construction's 2 signature projects in Bhubaneswar: Skywork Gravity (Gohira Chak Residential Duplexes) and Skywork Nilakantha (Nilakantheswar Plotting near Infocity-2)."
+      keywords="Skywork Gravity Gohira Chak, Skywork Nilakantha Nilakantheswar plotting, residential duplex Bhubaneswar, plots Bhubaneswar"
       breadcrumbs={breadcrumbs}
       structuredData={itemListSchema}
       transparentHeader

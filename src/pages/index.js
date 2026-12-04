@@ -3,7 +3,7 @@ import { SITE_URL } from "@/components/seo/SeoHead";
 import HeroSection from "@/components/home/HeroSection";
 import TrustStripSection from "@/components/home/TrustStripSection";
 import AboutSection from "@/components/home/AboutSection";
-import CloudElitePinnedSection from "@/components/home/CloudElitePinnedSection";
+import FeaturedProjectSection from "@/components/home/FeaturedProjectSection";
 import AllProjectsSection from "@/components/home/AllProjectsSection";
 import WhySkyWorkSection from "@/components/home/WhySkyWorkSection";
 import BuyingTimelineSection from "@/components/home/BuyingTimelineSection";
@@ -25,8 +25,8 @@ export default function Home() {
   return (
     <Layout
       transparentHeader
-      description="Sky Work Construction — Bhubaneswar's Trusted Housing Partner. Explore Cloud Elite 4 BHK duplexes in Janla, Skywork Gravity duplex villas in Gohira Chak, Skywork Nilakantha plots near Infocity-2, Sky Greens, Sky Villas, and Sky Habitat."
-      keywords="Sky Work Construction, Bhubaneswar real estate, 4 BHK duplex Janla, Cloud Elite Bhubaneswar, Skywork Gravity Gohira Chak, Skywork Nilakantha Infocity-2 plots, duplex villas Odisha"
+      description="Sky Work Construction — Bhubaneswar's Trusted Housing Partner. Explore Skywork Gravity duplex villas in Gohira Chak and Skywork Nilakantha residential plots in Nilakantheswar near Infocity-2."
+      keywords="Sky Work Construction, Bhubaneswar real estate, Skywork Gravity Gohira Chak, Skywork Nilakantha Nilakantheswar plotting, duplex villas Bhubaneswar, residential plots Infocity-2 Odisha"
       structuredData={websiteSchema}
     >
       {({ onOpenEnquiry }) => (
@@ -40,10 +40,10 @@ export default function Home() {
           {/* About Us: Two-column architectural intro */}
           <AboutSection />
 
-          {/* Featured Project: Cloud Elite (shown once only) */}
-          <CloudElitePinnedSection onOpenEnquiry={onOpenEnquiry} />
+          {/* Featured Residential Project: Skywork Gravity */}
+          <FeaturedProjectSection onOpenEnquiry={onOpenEnquiry} />
 
-          {/* All Projects Portfolio */}
+          {/* Portfolio (Only 2 Projects: Residential & Plotting) */}
           <AllProjectsSection onOpenEnquiry={onOpenEnquiry} />
 
           {/* Why Sky Work */}

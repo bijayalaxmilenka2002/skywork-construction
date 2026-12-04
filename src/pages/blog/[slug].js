@@ -172,7 +172,7 @@ export default function BlogArticlePage({ post, relatedPosts }) {
                   <div className="flex flex-wrap items-center gap-3 shrink-0">
                     <button
                       type="button"
-                      onClick={() => onOpenEnquiry("Cloud Elite")}
+                      onClick={() => onOpenEnquiry("Skywork Gravity")}
                       className="btn-gold-shine px-5 py-2.5 rounded-pill text-xs font-bold shadow-soft"
                     >
                       Book Site Visit

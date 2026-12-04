@@ -14,8 +14,8 @@ export default function ContactPage() {
       a: "Yes. Our advisory team conducts guided site visits Monday through Sunday between 9:00 AM and 6:30 PM.",
     },
     {
-      q: "Are Sky Work residential projects Vastu-compliant?",
-      a: "Yes. All floor layouts, including Cloud Elite and Skywork Gravity duplexes, follow Vastu principles for sunlight and cross-ventilation.",
+      q: "Are Sky Work projects Vastu-compliant?",
+      a: "Yes. Skywork Gravity duplex layouts at Gohira Chak and our Skywork Nilakantha plotting layout in Nilakantheswar follow Vastu principles for sunlight, approach, and cross-ventilation.",
     },
     {
       q: "Do you assist with bank home loans?",

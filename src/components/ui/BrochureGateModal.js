@@ -10,7 +10,7 @@ import { trackEvent } from "@/utils/analytics";
 export default function BrochureGateModal({
   isOpen,
   onClose,
-  projectName = "Cloud Elite",
+  projectName = "Skywork Gravity",
   brochureUrl = "/documents/Cloud-Elite-Brochure.pdf",
 }) {
   const [name, setName] = useState("");

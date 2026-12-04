@@ -28,9 +28,9 @@ export const BLOG_POSTS = [
     supportingImage: "/images/optimized/sky-greens.webp",
     supportingAlt: "Illuminated residential duplex facade and landscaped clubhouse frontage at twilight",
     supportingCaption:
-      "Gated duplex communities balance independent frontages with shared clubhouse convenience.",
+      "Gated duplex communities like Skywork Gravity balance independent frontages with shared clubhouse convenience.",
     keywords:
-      "duplex villas Bhubaneswar, 4 BHK duplex Janla, modern family homes Odisha, Cloud Elite Bhubaneswar",
+      "duplex villas Bhubaneswar, Skywork Gravity Gohira Chak, modern family homes Odisha, Sky Work Construction",
     sections: [
       {
         heading: "Clear Separation Between Social & Private Zones",
@@ -164,22 +164,22 @@ export const BLOG_POSTS = [
     imageHeight: 900,
     alt: "Aerial golden-hour view of a master-planned residential community in Bhubaneswar surrounded by greenery",
     supportingImage: "/images/optimized/skywork-nilakantha.webp",
-    supportingAlt: "Skywork Nilakantha plotted layout near Infocity-2 showing wide road connectivity",
+    supportingAlt: "Skywork Nilakantha plotted layout in Nilakantheswar near Infocity-2 showing wide road connectivity",
     supportingCaption:
-      "Wide government road connectivity and organized internal plots anchor long-term livability.",
+      "Wide government road connectivity and organized internal plots in Nilakantheswar anchor long-term livability.",
     keywords:
-      "best residential location Bhubaneswar, Janla NH-16 real estate, Infocity-2 homes Bhubaneswar, Patia Extension",
+      "best residential location Bhubaneswar, Gohira Chak NH-16 real estate, Nilakantheswar Infocity-2 plots Bhubaneswar",
     sections: [
       {
         heading: "Highway Connectivity & Daily Commute Corridors",
         paragraphs: [
-          "Micro-markets along the NH-16 corridor (such as Janla and Gohira Chak), Chandaka Road, and Patia Extension provide fast arterial access linking central city zones, railway stations, and IT business hubs.",
+          "Micro-markets along the NH-16 corridor such as Gohira Chak and fast-growing hubs like Nilakantheswar near Infocity-2 provide fast arterial access linking central Bhubaneswar, railway stations, and IT business hubs.",
         ],
       },
       {
         heading: "Access to Education, Healthcare & Urban Retail",
         paragraphs: [
-          "Living within convenient driving reach of universities, engineering campuses, super-speciality hospitals (like AIIMS and SUM Hospital corridors), and shopping malls adds everyday resilience for families.",
+          "Living within convenient driving reach of universities, engineering campuses, super-speciality hospitals, and shopping hubs adds everyday resilience for families.",
         ],
       },
       {

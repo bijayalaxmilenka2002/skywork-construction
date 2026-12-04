@@ -20,25 +20,25 @@ const CATEGORY_OPTIONS = [
   {
     id: "residential",
     label: "Residential",
-    eyebrow: "01 · Residential Projects",
-    summary: "Luxury duplex villas, apartments & gated residential communities",
-    badge: "5 Projects • 6 Photos",
+    eyebrow: "01 · Residential Project",
+    summary: "Skywork Gravity — Gohira Chak, Bhubaneswar • 16 Exclusive G+1 Duplex Villas",
+    badge: "Skywork Gravity • 6 Photos",
     thumb: "/images/optimized/sky-greens.webp",
   },
   {
     id: "plotting",
     label: "Plotting",
-    eyebrow: "02 · Plotting Projects",
-    summary: "Skywork Nilakantha — Near Infocity-2 • 18 Demarcated Residential Plots",
-    badge: "18 Plots • Block A & B",
+    eyebrow: "02 · Plotting Project",
+    summary: "Skywork Nilakantha — Nilakantheswar, Near Infocity-2 • 18 Demarcated Plots",
+    badge: "Nilakantheswar • 18 Plots",
     thumb: "/images/optimized/skywork-nilakantha.webp",
   },
 ];
 
 /**
- * Shared 2-category Projects section using Dropdown Design Style:
- * - Contains strictly 2 divisions: Residential (with ZIP architectural photos) & Plotting (Skywork Nilakantha).
- * - Syncs a header dropdown selector with expandable accordion dropdown rows.
+ * Shared 2-project Portfolio Catalog in Dropdown Design Style:
+ * 1) Residential: Skywork Gravity (with all 6 ZIP architectural photos + direct project details).
+ * 2) Plotting: Skywork Nilakantha in Nilakantheswar, Near Infocity-2.
  */
 export default function ProjectsPortfolioCatalog({
   onOpenEnquiry,
@@ -55,11 +55,11 @@ export default function ProjectsPortfolioCatalog({
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const menuRef = useRef(null);
 
-  const residentialProjects = PROJECTS.filter((p) => p.division !== "Plotting");
+  const residentialProject =
+    PROJECTS.find((p) => p.division === "Residential") || PROJECTS[0];
   const plottingProject =
-    PROJECTS.find((p) => p.division === "Plotting") || PROJECTS[PROJECTS.length - 1];
+    PROJECTS.find((p) => p.division === "Plotting") || PROJECTS[1];
 
-  // Sync with ?category=residential|plotting or #plotting
   useEffect(() => {
     const queryCat =
       typeof router.query?.category === "string"
@@ -107,12 +107,6 @@ export default function ProjectsPortfolioCatalog({
   const activeCategoryMeta =
     CATEGORY_OPTIONS.find((c) => c.id === openDropdown) || CATEGORY_OPTIONS[0];
 
-  const statusBadgeStyle = {
-    Ongoing: "bg-navy text-white",
-    Upcoming: "bg-gold text-navy",
-    Completed: "bg-success text-white",
-  };
-
   return (
     <div className="space-y-8">
       {/* Header Row + 2-Option Category Dropdown Selector */}
@@ -127,17 +121,17 @@ export default function ProjectsPortfolioCatalog({
               <span>Portfolio</span>
             </div>
             <h2 className="font-display font-semibold text-navy">
-              Our Projects
+              Our 2 Signature Projects
             </h2>
             <p className="text-sm sm:text-base text-muted">
-              Select a category below to explore our luxury Residential developments or Plotting layout in Bhubaneswar.
+              Explore our Residential duplex community (Skywork Gravity) and our Plotting project in Nilakantheswar (Skywork Nilakantha).
             </p>
           </div>
         ) : (
           <div className="space-y-1">
             <span className="eyebrow text-navy-700 block">Choose Category</span>
             <p className="text-sm text-muted">
-              Browse Residential communities or our Infocity-2 Plotting layout.
+              Select Residential (Skywork Gravity) or Plotting (Skywork Nilakantha — Nilakantheswar).
             </p>
           </div>
         )}
@@ -216,9 +210,9 @@ export default function ProjectsPortfolioCatalog({
         </div>
       </div>
 
-      {/* ONLY 2 Dropdown Panels: 01. Residential & 02. Plotting */}
+      {/* ONLY 2 Dropdown Panels: 01. Residential (Skywork Gravity) & 02. Plotting (Skywork Nilakantha) */}
       <div className="space-y-5">
-        {/* DROPDOWN 1: RESIDENTIAL */}
+        {/* DROPDOWN 1: RESIDENTIAL — SKYWORK GRAVITY */}
         <div
           id="project-dropdown-residential"
           data-lift-up
@@ -236,27 +230,29 @@ export default function ProjectsPortfolioCatalog({
               <div className="w-16 h-12 sm:w-20 sm:h-14 rounded-card overflow-hidden bg-navy border border-line shrink-0">
                 <img
                   src="/images/optimized/sky-greens.webp"
-                  alt="Sky Work Residential Developments"
+                  alt="Skywork Gravity Residential Project"
+                  width={80}
+                  height={56}
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="min-w-0 space-y-1">
                 <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-gold flex items-center gap-1.5">
                   <Building2 className="w-3.5 h-3.5" />
-                  <span>01 · Category</span>
+                  <span>01 · Residential Project</span>
                 </div>
                 <h3 className="font-display text-2xl sm:text-[26px] font-semibold text-navy leading-tight">
-                  Residential
+                  Skywork Gravity
                 </h3>
                 <p className="text-xs sm:text-sm text-muted line-clamp-1">
-                  Luxury 4 BHK &amp; G+1 duplex villas, apartments &amp; gated communities across Bhubaneswar.
+                  Gohira Chak, Bhubaneswar • 16 Exclusive G+1 Duplex Villas with Clubhouse &amp; 30-Ft Avenue.
                 </p>
               </div>
             </div>
 
             <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-line">
               <span className="text-xs font-semibold text-navy bg-sand px-3.5 py-1.5 rounded-pill border border-line">
-                5 Developments • 6 Photos
+                Residential • 6 Photos
               </span>
               <span
                 className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 ${
@@ -270,17 +266,17 @@ export default function ProjectsPortfolioCatalog({
             </div>
           </button>
 
-          {openDropdown === "residential" && (
-            <div className="px-5 sm:px-8 pb-7 pt-5 border-t border-line bg-sand/30 space-y-8">
+          {openDropdown === "residential" && residentialProject && (
+            <div className="px-5 sm:px-8 pb-7 pt-5 border-t border-line bg-sand/30 space-y-7">
               {/* ZIP Residential Picture Showcase (6 Photos in Uniform 16:10 Grid) */}
               <div className="space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <h4 className="font-display text-lg sm:text-xl font-semibold text-navy">
-                      Residential Architectural Gallery
+                      Skywork Gravity — Project Gallery
                     </h4>
                     <p className="text-xs text-muted">
-                      Elevated views of our duplex villas, illuminated clubhouse, gated entrance, and play park.
+                      Elevated views of the duplex villas, illuminated clubhouse, entry gate, avenue streetscape, and kids play park.
                     </p>
                   </div>
                   <span className="text-[11px] font-semibold text-navy-700 bg-white px-3 py-1 rounded-pill border border-line self-start sm:self-auto">
@@ -328,62 +324,59 @@ export default function ProjectsPortfolioCatalog({
                 </div>
               </div>
 
-              {/* Residential Developments Directory */}
-              <div className="space-y-4 pt-4 border-t border-line">
-                <h4 className="font-display text-lg sm:text-xl font-semibold text-navy">
-                  Residential Communities
-                </h4>
+              {/* Skywork Gravity Summary & Direct Action Bar */}
+              <div className="bg-white rounded-card p-6 border border-line shadow-soft flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-3 py-1 rounded-pill bg-navy text-white text-[10px] font-bold uppercase tracking-wider">
+                      {residentialProject.status}
+                    </span>
+                    <span className="text-xs font-semibold text-navy-700">
+                      {residentialProject.bhkRange} • {residentialProject.builtUpArea}
+                    </span>
+                  </div>
+                  <h4 className="font-display text-2xl font-semibold text-navy">
+                    {residentialProject.name} — {residentialProject.locality}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                    {residentialProject.overview}
+                  </p>
+                </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {residentialProjects.map((project) => (
-                    <article
-                      key={project.slug}
-                      className="group bg-white rounded-card overflow-hidden border border-line shadow-soft hover:shadow-lift transition-all duration-300 flex flex-col justify-between p-5 gap-4"
+                <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+                  {onOpenEnquiry ? (
+                    <button
+                      type="button"
+                      onClick={() => onOpenEnquiry(residentialProject.name)}
+                      className="btn-gold-shine py-3 px-6 rounded-pill text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-soft"
                     >
-                      <div className="space-y-2.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <span
-                            className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-pill ${
-                              statusBadgeStyle[project.status] || "bg-navy text-white"
-                            }`}
-                          >
-                            {project.status}
-                          </span>
-                          <span className="text-[11px] font-semibold text-navy-700">
-                            {project.bhkRange}
-                          </span>
-                        </div>
+                      <Calendar className="w-4 h-4" />
+                      <span>Book Site Visit</span>
+                    </button>
+                  ) : (
+                    <Link
+                      href="/contact"
+                      className="btn-gold-shine py-3 px-6 rounded-pill text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-soft"
+                    >
+                      <Calendar className="w-4 h-4" />
+                      <span>Enquire Now</span>
+                    </Link>
+                  )}
 
-                        <h5 className="font-display text-xl font-semibold text-navy group-hover:text-navy-700">
-                          <Link href={`/projects/${project.slug}`}>{project.name}</Link>
-                        </h5>
-
-                        <div className="flex items-center gap-1.5 text-xs text-muted">
-                          <MapPin className="w-3.5 h-3.5 text-gold shrink-0" />
-                          <span>{project.locality}</span>
-                        </div>
-
-                        <p className="text-xs text-muted leading-relaxed line-clamp-2">
-                          {project.propertyType} • {project.builtUpArea}
-                        </p>
-                      </div>
-
-                      <Link
-                        href={`/projects/${project.slug}`}
-                        className="inline-flex items-center justify-between pt-3 border-t border-line text-xs font-semibold text-navy"
-                      >
-                        <span>View Project Details</span>
-                        <ArrowRight className="w-4 h-4 text-gold transition-transform duration-300 group-hover:translate-x-1" />
-                      </Link>
-                    </article>
-                  ))}
+                  <Link
+                    href={`/projects/${residentialProject.slug}`}
+                    className="inline-flex items-center justify-center gap-2 py-3 px-6 rounded-pill border border-navy text-navy hover:bg-navy hover:text-white text-xs sm:text-sm font-semibold transition-colors"
+                  >
+                    <span>View Full Details</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
                 </div>
               </div>
             </div>
           )}
         </div>
 
-        {/* DROPDOWN 2: PLOTTING (SKYWORK NILAKANTHA) */}
+        {/* DROPDOWN 2: PLOTTING — SKYWORK NILAKANTHA (NILAKANTHESWAR) */}
         <div
           id="project-dropdown-plotting"
           data-lift-up
@@ -401,27 +394,29 @@ export default function ProjectsPortfolioCatalog({
               <div className="w-16 h-12 sm:w-20 sm:h-14 rounded-card overflow-hidden bg-navy border border-line shrink-0">
                 <img
                   src="/images/optimized/skywork-nilakantha.webp"
-                  alt="Skywork Nilakantha Plotting Layout"
+                  alt="Skywork Nilakantha Nilakantheswar Plotting Layout"
+                  width={80}
+                  height={56}
                   className="w-full h-full object-cover object-top"
                 />
               </div>
               <div className="min-w-0 space-y-1">
                 <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-gold flex items-center gap-1.5">
                   <MapIcon className="w-3.5 h-3.5" />
-                  <span>02 · Category</span>
+                  <span>02 · Plotting Project</span>
                 </div>
                 <h3 className="font-display text-2xl sm:text-[26px] font-semibold text-navy leading-tight">
-                  Plotting
+                  Skywork Nilakantha
                 </h3>
                 <p className="text-xs sm:text-sm text-muted line-clamp-1">
-                  Skywork Nilakantha — Near Infocity-2 • 18 Demarcated Residential Plots (Block A &amp; Block B).
+                  Nilakantheswar, Near Infocity-2 • 18 Demarcated Residential Plots (Block A &amp; Block B).
                 </p>
               </div>
             </div>
 
             <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-line">
               <span className="text-xs font-semibold text-navy bg-sand px-3.5 py-1.5 rounded-pill border border-line">
-                Skywork Nilakantha • 18 Plots
+                Nilakantheswar • 18 Plots
               </span>
               <span
                 className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 ${
@@ -476,7 +471,7 @@ export default function ProjectsPortfolioCatalog({
                   >
                     <img
                       src={plottingProject.featuredImage}
-                      alt="Skywork Nilakantha Near Infocity-2 Plotting Master Layout"
+                      alt="Skywork Nilakantha Nilakantheswar Near Infocity-2 Plotting Master Layout"
                       width={plottingProject.imageWidth}
                       height={plottingProject.imageHeight}
                       loading="lazy"
@@ -507,7 +502,7 @@ export default function ProjectsPortfolioCatalog({
                       </div>
 
                       <span className="px-3.5 py-1.5 rounded-pill bg-navy text-white text-xs font-bold uppercase tracking-wider">
-                        {plottingProject.status}
+                        {plottingProject.statusBadge}
                       </span>
                     </div>
 
@@ -550,10 +545,10 @@ export default function ProjectsPortfolioCatalog({
                       <div className="p-3.5 rounded-card bg-sand border border-line space-y-1">
                         <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider font-bold text-navy-700">
                           <MapPin className="w-3.5 h-3.5 text-gold" />
-                          Pricing &amp; ORERA
+                          Location &amp; ORERA
                         </span>
                         <p className="text-xs font-semibold text-navy">
-                          {plottingProject.startingPrice} • {plottingProject.reraNumber}
+                          Nilakantheswar • {plottingProject.reraNumber}
                         </p>
                       </div>
                     </div>

@@ -22,7 +22,7 @@ export default function EnquiryModal({
   const [formData, setFormData] = useState({
     fullName: "",
     phone: "",
-    project: defaultProject || "Cloud Elite",
+    project: defaultProject || "Skywork Gravity",
     consent: true,
     website: "", // Honeypot spam field
   });

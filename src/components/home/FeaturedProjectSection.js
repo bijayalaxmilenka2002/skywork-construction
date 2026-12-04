@@ -16,13 +16,13 @@ import {
   ChevronRight,
   Car,
 } from "lucide-react";
-import { CLOUD_ELITE_FEATURED } from "@/data/companyData";
+import { FEATURED_PROJECT } from "@/data/companyData";
 import { initCloudElitePinned } from "@/utils/animations";
 import BrochureGateModal from "@/components/ui/BrochureGateModal";
 import LightboxModal from "@/components/ui/LightboxModal";
 import LocationCorridorBanner from "@/components/ui/LocationCorridorBanner";
 
-export default function CloudElitePinnedSection({ onOpenEnquiry }) {
+export default function FeaturedProjectSection({ onOpenEnquiry }) {
   const sectionRef = useRef(null);
   const [activePhoto, setActivePhoto] = useState(0);
   const [brochureOpen, setBrochureOpen] = useState(false);
@@ -43,7 +43,7 @@ export default function CloudElitePinnedSection({ onOpenEnquiry }) {
     school: GraduationCap,
   };
 
-  const photos = CLOUD_ELITE_FEATURED.gallery;
+  const photos = FEATURED_PROJECT.gallery;
   const currentPhoto = photos[activePhoto] || photos[0];
 
   const handlePrevPhoto = () => {
@@ -55,11 +55,11 @@ export default function CloudElitePinnedSection({ onOpenEnquiry }) {
   };
 
   const googleMapsUrl =
-    "https://www.google.com/maps/search/?api=1&query=Janla+NH+16+Bhubaneswar+Odisha";
+    "https://www.google.com/maps/search/?api=1&query=Gohira+Chak+Janla+NH+16+Bhubaneswar+Odisha";
 
   return (
     <section
-      id="cloud-elite"
+      id="featured-project"
       ref={sectionRef}
       className="section-pad bg-sand border-y border-line overflow-hidden"
     >
@@ -69,13 +69,13 @@ export default function CloudElitePinnedSection({ onOpenEnquiry }) {
           <div className="lg:col-span-7 space-y-2.5" data-lift-up>
             <div className="eyebrow text-navy-700 flex items-center gap-3">
               <span className="w-7 h-[1.5px] bg-gold" />
-              <span>Featured Project</span>
+              <span>Featured Residential Project</span>
             </div>
             <h2 className="font-display font-semibold text-navy">
-              Cloud Elite — Janla, Bhubaneswar
+              Skywork Gravity — Gohira Chak, Bhubaneswar
             </h2>
             <p className="text-sm sm:text-base text-ink/90 font-medium">
-              {CLOUD_ELITE_FEATURED.summaryLine}
+              {FEATURED_PROJECT.summaryLine}
             </p>
           </div>
 
@@ -89,10 +89,10 @@ export default function CloudElitePinnedSection({ onOpenEnquiry }) {
                   Starting Price
                 </span>
                 <span className="font-display text-lg sm:text-xl font-semibold text-navy block truncate">
-                  {CLOUD_ELITE_FEATURED.startingPrice}
+                  {FEATURED_PROJECT.startingPrice}
                 </span>
                 <span className="text-[11px] text-muted block mt-0.5">
-                  ORERA: {CLOUD_ELITE_FEATURED.reraNumber}
+                  ORERA: {FEATURED_PROJECT.reraNumber}
                 </span>
               </div>
             </div>
@@ -123,7 +123,7 @@ export default function CloudElitePinnedSection({ onOpenEnquiry }) {
               <button
                 type="button"
                 onClick={() => setLightboxOpen(true)}
-                aria-label="Expand Cloud Elite gallery image"
+                aria-label="Expand Skywork Gravity gallery image"
                 className="absolute bottom-3.5 right-3.5 w-9 h-9 rounded-full bg-navy/85 hover:bg-navy backdrop-blur-md text-white border border-white/20 flex items-center justify-center transition-colors"
               >
                 <Maximize2 className="w-4 h-4" />
@@ -189,12 +189,12 @@ export default function CloudElitePinnedSection({ onOpenEnquiry }) {
                     <span>Key Landmarks</span>
                   </h3>
                   <span className="text-xs font-semibold text-navy-700">
-                    {CLOUD_ELITE_FEATURED.builtUpArea.split("(")[0].trim()}
+                    {FEATURED_PROJECT.builtUpArea.split("(")[0].trim()}
                   </span>
                 </div>
 
                 <ul className="divide-y divide-line mt-1">
-                  {CLOUD_ELITE_FEATURED.landmarks.map((lm) => {
+                  {FEATURED_PROJECT.landmarks.map((lm) => {
                     const Icon = iconMap[lm.icon] || Route;
                     return (
                       <li
@@ -223,11 +223,11 @@ export default function CloudElitePinnedSection({ onOpenEnquiry }) {
               <div className="pt-2 space-y-3">
                 <button
                   type="button"
-                  onClick={() => onOpenEnquiry("Cloud Elite")}
+                  onClick={() => onOpenEnquiry(FEATURED_PROJECT.name)}
                   className="btn-gold-shine w-full py-3.5 px-6 rounded-pill text-sm font-bold flex items-center justify-center gap-2 shadow-soft"
                 >
                   <Calendar className="w-4 h-4" />
-                  <span>Book Cloud Elite Site Visit</span>
+                  <span>Book Skywork Gravity Visit</span>
                 </button>
 
                 <div className="grid grid-cols-2 gap-3">
@@ -240,7 +240,7 @@ export default function CloudElitePinnedSection({ onOpenEnquiry }) {
                     <span>Brochure PDF</span>
                   </button>
                   <Link
-                    href="/projects/cloud-elite"
+                    href="/projects/skywork-gravity"
                     className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-pill border border-gold text-navy hover:bg-gold/10 text-xs font-semibold transition-colors"
                   >
                     <span>Full Details</span>
@@ -256,17 +256,17 @@ export default function CloudElitePinnedSection({ onOpenEnquiry }) {
         <LocationCorridorBanner
           eyebrow="Location"
           title="Project Location"
-          addressLines={["Janla, NH-16 Corridor", "Bhubaneswar, Odisha"]}
+          addressLines={["Gohira Chak, NH-16 Corridor", "Bhubaneswar, Odisha"]}
           googleMapsUrl={googleMapsUrl}
-          mapEmbedUrl={CLOUD_ELITE_FEATURED.mapEmbedUrl}
-          mapTitle="Cloud Elite Janla Live Map"
+          mapEmbedUrl={FEATURED_PROJECT.mapEmbedUrl}
+          mapTitle="Skywork Gravity Gohira Chak Live Map"
           highwayLabel="NH-16"
-          centerPin={{ name: "Cloud Elite", sub: "Janla" }}
+          centerPin={{ name: "Skywork Gravity", sub: "Gohira Chak" }}
           centerIcon={Building2}
           landmarks={[
-            { icon: Building2, name: "Infocity-2 IT Hub", detail: "(3 km)" },
-            { icon: ShoppingBag, name: "DN Regalia Mall", detail: "(3 km)" },
-            { icon: Train, name: "Khordha Railway Station", detail: "(5 km)" },
+            { icon: Building2, name: "Infocity-2 IT Hub", detail: "(3.5 km)" },
+            { icon: ShoppingBag, name: "DN Regalia Mall", detail: "(3.5 km)" },
+            { icon: Train, name: "Khordha Railway Station", detail: "(5.2 km)" },
           ]}
         />
       </div>
@@ -274,8 +274,8 @@ export default function CloudElitePinnedSection({ onOpenEnquiry }) {
       <BrochureGateModal
         isOpen={brochureOpen}
         onClose={() => setBrochureOpen(false)}
-        projectName="Cloud Elite"
-        brochureUrl={CLOUD_ELITE_FEATURED.brochureUrl}
+        projectName={FEATURED_PROJECT.name}
+        brochureUrl={FEATURED_PROJECT.brochureUrl}
       />
 
       <LightboxModal
@@ -284,7 +284,7 @@ export default function CloudElitePinnedSection({ onOpenEnquiry }) {
           image: p.src,
           title: p.caption,
           desc: p.alt,
-          category: "Cloud Elite",
+          category: FEATURED_PROJECT.name,
         }))}
         currentIndex={activePhoto}
         onClose={() => setLightboxOpen(false)}

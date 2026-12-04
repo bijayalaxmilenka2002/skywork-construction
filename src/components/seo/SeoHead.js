@@ -8,7 +8,7 @@ export const SITE_URL =
 export default function SeoHead({
   title,
   description = COMPANY_INFO.heroSupport,
-  keywords = "Sky Work Construction, Bhubaneswar real estate, Cloud Elite Janla, Skywork Gravity Gohira Chak, 4 BHK duplex Bhubaneswar, luxury villas Odisha",
+  keywords = "Sky Work Construction, Bhubaneswar real estate, Skywork Gravity Gohira Chak, Skywork Nilakantha Nilakantheswar, duplex villas Bhubaneswar, residential plots Infocity-2 Odisha",
   ogImage = "/images/og-cover.jpg",
   ogType = "website",
   breadcrumbs = null,
