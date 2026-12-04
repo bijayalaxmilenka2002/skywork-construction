@@ -258,7 +258,7 @@ export default function FeaturedProjectSection({ onOpenEnquiry }) {
           title="Project Location"
           addressLines={["Gohira Chak, NH-16 Corridor", "Bhubaneswar, Odisha"]}
           googleMapsUrl={googleMapsUrl}
-          mapEmbedUrl={FEATURED_PROJECT.mapEmbedUrl}
+          mapEmbedUrl="https://www.google.com/maps?q=Gohira+Chak+Bhubaneswar+Odisha&t=m&z=15&output=embed&iwloc=near"
           mapTitle="Skywork Gravity Gohira Chak Live Map"
           highwayLabel="NH-16"
           centerPin={{ name: "Skywork Gravity", sub: "Gohira Chak" }}

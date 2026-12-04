@@ -16,8 +16,9 @@ export default function LocationCorridorBanner({
   centerPin = { name: "", sub: "" },
   landmarks = [],
   centerIcon: CenterIcon = Building2,
+  defaultShowLiveMap = false,
 }) {
-  const [showLiveMap, setShowLiveMap] = useState(false);
+  const [showLiveMap, setShowLiveMap] = useState(defaultShowLiveMap);
 
   const slotPositions = [
     "md:absolute md:top-[36%] md:left-[10%]",
@@ -90,19 +91,20 @@ export default function LocationCorridorBanner({
       </div>
 
       {/* Right Corridor Map Visual / Toggleable Live Google Map */}
-      <div className="lg:col-span-8 relative min-h-[250px] sm:min-h-[260px] bg-[#F5F7F2] overflow-hidden">
+      <div className="lg:col-span-8 relative min-h-[280px] sm:min-h-[300px] bg-[#F5F7F2] overflow-hidden">
         {showLiveMap ? (
           <iframe
             src={mapEmbedUrl}
             width="100%"
             height="100%"
-            style={{ border: 0, minHeight: "260px" }}
+            style={{ border: 0, minHeight: "300px" }}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             title={mapTitle}
+            className="w-full h-full block"
           />
         ) : (
-          <div className="relative w-full h-full min-h-[250px] sm:min-h-[260px] p-4 sm:p-6 flex items-center justify-center">
+          <div className="relative w-full h-full min-h-[280px] sm:min-h-[300px] p-4 sm:p-6 flex items-center justify-center">
             <svg
               aria-hidden="true"
               viewBox="0 0 800 260"

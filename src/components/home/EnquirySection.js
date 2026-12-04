@@ -81,9 +81,9 @@ export default function EnquirySection() {
   };
 
   const officeMapsUrl =
-    "https://www.google.com/maps/search/?api=1&query=N1%2F102+IRC+Village+Bhubaneswar+751015+Odisha";
+    "https://www.google.com/maps/search/?api=1&query=N1%2F102+IRC+Village+Nayapalli+Bhubaneswar+751015+Odisha";
   const officeMapEmbedUrl =
-    "https://maps.google.com/maps?q=N1%2F102%2C+IRC+Village%2C+Bhubaneswar+751015+Odisha&t=&z=15&ie=UTF8&iwloc=&output=embed";
+    "https://www.google.com/maps?q=N1%2F102%2C+IRC+Village%2C+Nayapalli%2C+Bhubaneswar%2C+Odisha+751015&t=m&z=16&output=embed&iwloc=near";
 
   return (
     <section id="contact" className="section-pad bg-sand-alt border-t border-line">
@@ -119,7 +119,7 @@ export default function EnquirySection() {
                   Direct Office &amp; Site Visits
                 </p>
                 <p className="text-[11px] text-muted truncate">
-                  N1/102, IRC Village • Mon–Sun Guided Tours
+                  N1/102, IRC Village, Bhubaneswar - 751015 • Mon–Sun Guided Tours
                 </p>
               </div>
             </div>
@@ -376,7 +376,7 @@ export default function EnquirySection() {
           title="Office Location"
           addressLines={[
             "N1/102, IRC Village",
-            "Bhubaneswar - 751015, Odisha",
+            "Nayapalli, Bhubaneswar - 751015, Odisha",
           ]}
           googleMapsUrl={officeMapsUrl}
           mapEmbedUrl={officeMapEmbedUrl}
@@ -384,6 +384,7 @@ export default function EnquirySection() {
           highwayLabel="NH-16"
           centerPin={{ name: "Sky Work Office", sub: "N1/102, IRC Village" }}
           centerIcon={Building2}
+          defaultShowLiveMap
           landmarks={[
             { icon: Navigation, name: "Jayadev Vihar Square", detail: "NH-16 Corridor" },
             { icon: Building2, name: "IRC Village", detail: "Nayapalli Zone" },
