@@ -1,28 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowRight,
-  Calendar,
   ChevronLeft,
   ChevronRight,
   Pause,
   Play,
-  Home,
-  Layers,
-  Compass,
-  ShieldCheck,
   MapPin,
 } from "lucide-react";
-import {
-  COMPANY_INFO,
-  HERO_SLIDES,
-  HERO_FEATURE_HIGHLIGHTS,
-} from "@/data/companyData";
+import { COMPANY_INFO, HERO_SLIDES } from "@/data/companyData";
 import { initHeroAntiGravity, prefersReducedMotion } from "@/utils/animations";
 
 const AUTOPLAY_MS = 4000; // Strictly within 5 seconds (4s interval)
 
-export default function HeroSection({ onOpenEnquiry }) {
+export default function HeroSection() {
   const heroRef = useRef(null);
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -45,13 +35,6 @@ export default function HeroSection({ onOpenEnquiry }) {
   }, [isPlaying, controlsHovered]);
 
   const current = HERO_SLIDES[activeSlide];
-
-  const iconMap = {
-    Home,
-    Layers,
-    Compass,
-    ShieldCheck,
-  };
 
   const handlePrev = () => {
     setActiveSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
@@ -144,7 +127,7 @@ export default function HeroSection({ onOpenEnquiry }) {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-[85vh] lg:min-h-[88vh] flex flex-col justify-between overflow-hidden bg-navy text-white pt-24 pb-5 lg:pb-6"
+      className="relative min-h-[82vh] lg:min-h-[88vh] flex flex-col justify-end overflow-hidden bg-navy text-white pt-24 pb-5 lg:pb-6"
     >
       <style jsx>{`
         @keyframes heroProgress {
@@ -184,30 +167,23 @@ export default function HeroSection({ onOpenEnquiry }) {
           );
         })}
 
-        {/* Dark Navy Overlay: Stronger on Left 40% for Text Readability, Transparent on Right 60% */}
+        {/* Subtle Bottom-Left Corner & Edge Scrim — keeps architecture crisp across the canvas */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#091B2C]/95 via-[#0F2A43]/65 lg:via-[#0F2A43]/50 to-transparent z-[2]"
+          className="absolute inset-0 bg-gradient-to-tr from-[#091B2C]/80 via-[#091B2C]/25 to-transparent z-[2]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#091B2C]/85 via-[#091B2C]/30 to-transparent z-[2]"
+          className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#091B2C]/85 via-[#091B2C]/35 to-transparent z-[2]"
         />
       </div>
 
-      {/* Main Content Area (~40% Left Content / ~60% Open Architectural Photography) */}
-      <div className="max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10 w-full my-auto pt-4 sm:pt-8">
-        <div className="max-w-lg xl:max-w-xl space-y-5">
-          {/* Eyebrow */}
-          <div data-hero-fade className="eyebrow text-gold flex items-center gap-3">
-            <span className="w-7 h-[1.5px] bg-gold inline-block" />
-            <span>{COMPANY_INFO.eyebrow}</span>
-          </div>
-
-          {/* Single H1 */}
+      {/* Lower-Left Headline Lockup */}
+      <div className="max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10 w-full mt-auto pt-28 sm:pt-36 lg:pb-6">
+        <div className="max-w-lg xl:max-w-xl">
           <h1
             data-hero-headline
-            className="font-display font-semibold tracking-tight text-white leading-[1.08]"
+            className="font-display font-semibold tracking-tight text-white leading-[1.08] drop-shadow-[0_4px_20px_rgba(9,27,44,0.55)]"
           >
             {COMPANY_INFO.heroHeadlineBefore}
             <br />
@@ -229,64 +205,10 @@ export default function HeroSection({ onOpenEnquiry }) {
               </svg>
             </span>
           </h1>
-
-          {/* Supporting Description */}
-          <p
-            data-hero-fade
-            className="text-sm sm:text-base text-white/90 max-w-md leading-relaxed"
-          >
-            {COMPANY_INFO.heroSupport}
-          </p>
-
-          {/* Horizontal CTA Buttons */}
-          <div
-            data-hero-fade
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1"
-          >
-            <a
-              href="#all-projects"
-              className="btn-gold-shine inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-pill text-sm font-bold shadow-soft transition-all duration-300"
-            >
-              <span>Explore Projects</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-
-            <button
-              type="button"
-              onClick={() => onOpenEnquiry()}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-pill text-sm font-semibold text-white border border-white/40 bg-navy/55 hover:bg-navy/85 backdrop-blur-md transition-all duration-300"
-            >
-              <Calendar className="w-4 h-4 text-gold" />
-              <span>Book Site Visit</span>
-            </button>
-          </div>
-
-          {/* Four Compact Feature Highlights */}
-          <div
-            data-hero-fade
-            className="pt-5 mt-3 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-0 sm:divide-x sm:divide-white/20"
-          >
-            {HERO_FEATURE_HIGHLIGHTS.map((feat, idx) => {
-              const Icon = iconMap[feat.icon] || ShieldCheck;
-              return (
-                <div
-                  key={feat.id}
-                  className={`flex items-center sm:flex-col sm:items-start gap-2 sm:gap-1.5 ${
-                    idx > 0 ? "sm:pl-4" : ""
-                  } ${idx < 3 ? "sm:pr-3" : ""}`}
-                >
-                  <Icon className="w-4 h-4 text-gold shrink-0" />
-                  <span className="text-[11px] sm:text-xs font-medium text-white leading-tight">
-                    {feat.label}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
         </div>
 
         {/* Mobile / Tablet Flow Featured Project Card */}
-        <div className="mt-8 lg:hidden max-w-md">
+        <div className="mt-6 lg:hidden max-w-md">
           {renderFeaturedCard("rounded-card")}
         </div>
       </div>

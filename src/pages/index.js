@@ -31,8 +31,8 @@ export default function Home() {
     >
       {({ onOpenEnquiry }) => (
         <>
-          {/* Hero: Full-width cinematic slideshow + Left content + Floating Featured Project card */}
-          <HeroSection onOpenEnquiry={onOpenEnquiry} />
+          {/* Hero: Full-width cinematic slideshow + Lower-left Headline + Floating Featured Project card */}
+          <HeroSection />
 
           {/* Statistics Panel: 4 equal-width columns immediately below hero */}
           <TrustStripSection />
