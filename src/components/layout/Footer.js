@@ -41,7 +41,7 @@ export default function Footer() {
                 href={COMPANY_INFO.socials.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-navy flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-white flex items-center justify-center transition-colors duration-200"
                 aria-label="Instagram"
               >
                 <Instagram className="w-4 h-4" />
@@ -50,7 +50,7 @@ export default function Footer() {
                 href={COMPANY_INFO.socials.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-navy flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-white flex items-center justify-center transition-colors duration-200"
                 aria-label="YouTube"
               >
                 <Youtube className="w-4 h-4" />

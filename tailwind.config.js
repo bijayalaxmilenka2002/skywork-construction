@@ -1,3 +1,4 @@
+/** @type {import('next').NextConfig} */
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
@@ -13,24 +14,29 @@ module.exports = {
           800: "#0F2A43",
           700: "#1D4A73",
         },
+        accent: {
+          DEFAULT: "#D95D39",
+          hover: "#BF4C2B",
+          light: "#F08C6D",
+        },
         gold: {
-          DEFAULT: "#C8963E",
-          hover: "#B58430",
-          light: "#E4C07A",
+          DEFAULT: "#D95D39",
+          hover: "#BF4C2B",
+          light: "#F08C6D",
         },
         sand: {
-          DEFAULT: "#FAF7F2",
-          alt: "#F1EBE0",
+          DEFAULT: "#FAF9F6",
+          alt: "#F2EFE9",
         },
-        ink: "#1A1A1A",
+        ink: "#14171A",
         muted: "#5B6470",
-        line: "#E3DDD0",
+        line: "#E3DFD7",
         success: "#2E7D4F",
         error: "#C0392B",
       },
       fontFamily: {
         display: ["var(--font-display)", "Playfair Display", "Georgia", "serif"],
-        sans: ["var(--font-body)", "Inter", "system-ui", "sans-serif"],
+        sans: ["var(--font-body)", "DM Sans", "system-ui", "sans-serif"],
       },
       borderRadius: {
         card: "8px",

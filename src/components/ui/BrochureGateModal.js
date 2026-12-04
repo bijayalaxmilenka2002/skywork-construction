@@ -67,7 +67,7 @@ export default function BrochureGateModal({
     >
       <div
         onClick={onClose}
-        className="fixed inset-0 bg-navy-900/80 backdrop-blur-sm"
+        className="fixed inset-0 bg-navy-900/80"
       />
 
       <div className="relative z-10 w-full max-w-md bg-sand rounded-card shadow-lift border border-line overflow-hidden">

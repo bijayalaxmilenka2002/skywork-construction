@@ -91,7 +91,7 @@ export default function Layout({
 
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-gold focus:text-navy focus:px-4 focus:py-2 focus:rounded-pill focus:text-xs focus:font-bold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-gold focus:text-white focus:px-4 focus:py-2 focus:rounded-pill focus:text-xs focus:font-bold"
       >
         Skip to main content
       </a>

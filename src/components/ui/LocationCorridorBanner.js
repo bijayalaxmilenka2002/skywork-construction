@@ -73,7 +73,7 @@ export default function LocationCorridorBanner({
               href={googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-pill border border-gold text-white hover:bg-gold hover:text-navy text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-pill border border-gold text-white hover:bg-gold hover:text-white text-xs font-semibold transition-colors duration-200"
             >
               <span>Open in Maps</span>
               <ExternalLink className="w-3.5 h-3.5" />

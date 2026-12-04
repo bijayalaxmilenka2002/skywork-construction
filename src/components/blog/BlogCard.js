@@ -6,7 +6,7 @@ import { ArrowRight, Calendar, Clock } from "lucide-react";
  */
 export default function BlogCard({ post, compact = false, imageHeightClass = "aspect-[16/10]" }) {
   return (
-    <article className="group bg-white rounded-[14px] overflow-hidden border border-line hover:border-gold/50 shadow-soft hover:shadow-lift transition-all duration-500 ease-out lg:hover:-translate-y-1 flex flex-col h-full">
+    <article className="group bg-white rounded-[14px] overflow-hidden border border-line hover:border-gold/50 shadow-soft hover:shadow-lift transition-all duration-200 flex flex-col h-full">
       <Link
         href={`/blog/${post.slug}`}
         className={`relative ${imageHeightClass} w-full overflow-hidden bg-navy block shrink-0`}
@@ -17,9 +17,9 @@ export default function BlogCard({ post, compact = false, imageHeightClass = "as
           width={post.imageWidth}
           height={post.imageHeight}
           loading="lazy"
-          className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+          className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-200 group-hover:scale-[1.03]"
         />
-        <span className="absolute top-3 left-3 inline-flex items-center px-3 py-1 rounded-pill bg-white/95 backdrop-blur-sm border border-line text-[10px] font-bold uppercase tracking-[0.12em] text-navy shadow-sm">
+        <span className="absolute top-3 left-3 inline-flex items-center px-3 py-1 rounded-pill bg-white border border-line text-[10px] font-bold uppercase tracking-[0.12em] text-navy shadow-sm">
           <span className="w-1.5 h-1.5 rounded-full bg-gold mr-1.5" />
           {post.category}
         </span>
@@ -59,8 +59,8 @@ export default function BlogCard({ post, compact = false, imageHeightClass = "as
           className="pt-3.5 border-t border-line flex items-center justify-between gap-3 text-xs font-bold text-navy group-hover:text-navy-700 transition-colors"
         >
           <span>Read More</span>
-          <span className="w-8 h-8 rounded-full border border-line bg-sand text-navy group-hover:bg-gold group-hover:border-gold group-hover:text-navy flex items-center justify-center shrink-0 transition-colors">
-            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+          <span className="w-8 h-8 rounded-full border border-line bg-sand text-navy group-hover:bg-gold group-hover:border-gold group-hover:text-white flex items-center justify-center shrink-0 transition-colors duration-200">
+            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
           </span>
         </Link>
       </div>

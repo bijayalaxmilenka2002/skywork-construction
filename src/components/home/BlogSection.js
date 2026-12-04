@@ -69,7 +69,7 @@ export default function BlogSection() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-pill text-xs font-semibold transition-all duration-300 ${
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-pill text-xs font-semibold transition-colors duration-200 ${
                   isActive
                     ? "bg-navy text-white shadow-soft"
                     : "bg-white text-ink border border-line hover:border-gold hover:text-navy"
@@ -95,7 +95,7 @@ export default function BlogSection() {
               <article
                 className={`${
                   secondaryPost ? "lg:col-span-7" : "max-w-4xl mx-auto w-full"
-                } group relative rounded-[14px] overflow-hidden bg-navy text-white border border-line shadow-soft hover:shadow-lift min-h-[380px] sm:min-h-[430px] flex items-center transition-shadow duration-300`}
+                } group relative rounded-[14px] overflow-hidden bg-navy text-white border border-line shadow-soft hover:shadow-lift min-h-[380px] sm:min-h-[430px] flex items-center transition-shadow duration-200`}
               >
                 <img
                   src={heroPost.image}
@@ -103,7 +103,7 @@ export default function BlogSection() {
                   width={heroPost.imageWidth}
                   height={heroPost.imageHeight}
                   loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover object-[75%_center] transition-transform duration-700 group-hover:scale-105"
+                  className="absolute inset-0 w-full h-full object-cover object-[75%_center] transition-transform duration-200 group-hover:scale-[1.03]"
                 />
                 {/* Directional Navy Gradient Scrim: deep readable contrast left, crisp building right */}
                 <div
@@ -113,11 +113,11 @@ export default function BlogSection() {
 
                 <div className="relative z-10 p-6 sm:p-8 lg:p-10 max-w-md space-y-4">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center px-3 py-1 rounded-pill bg-gold text-navy text-[10px] font-bold uppercase tracking-[0.14em]">
+                    <span className="inline-flex items-center px-3 py-1 rounded-pill bg-gold text-white text-[10px] font-bold uppercase tracking-[0.14em]">
                       {heroPost.featured ? "Featured" : heroPost.category}
                     </span>
                     {heroPost.featured && (
-                      <span className="inline-flex items-center px-3 py-1 rounded-pill bg-white/15 backdrop-blur-sm text-white border border-white/25 text-[10px] font-semibold uppercase tracking-[0.12em]">
+                      <span className="inline-flex items-center px-3 py-1 rounded-pill bg-navy text-white border border-white/25 text-[10px] font-semibold uppercase tracking-[0.12em]">
                         {heroPost.category}
                       </span>
                     )}
@@ -185,7 +185,7 @@ export default function BlogSection() {
         <div className="text-center pt-1">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 px-7 py-3 rounded-pill bg-white border border-line hover:border-navy hover:bg-navy hover:text-white text-navy text-xs sm:text-sm font-semibold shadow-soft transition-all duration-300 group"
+            className="inline-flex items-center gap-2 px-7 py-3 rounded-pill bg-white border border-line hover:border-navy hover:bg-navy hover:text-white text-navy text-xs sm:text-sm font-semibold shadow-soft transition-colors duration-200 group"
           >
             <span>View All Blogs</span>
             <ArrowRight className="w-4 h-4 text-gold transition-transform duration-300 group-hover:translate-x-1" />

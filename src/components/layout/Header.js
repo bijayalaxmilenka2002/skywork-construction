@@ -86,10 +86,10 @@ export default function Header({ onOpenEnquiry, transparentOverHero = false }) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
           isTransparent
             ? "bg-gradient-to-b from-navy/85 via-navy/45 to-transparent py-4"
-            : "bg-navy/95 backdrop-blur-md border-b border-white/10 py-3 shadow-soft"
+            : "bg-navy border-b border-white/10 py-3 shadow-soft"
         }`}
       >
         <div className="max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">
@@ -170,7 +170,7 @@ export default function Header({ onOpenEnquiry, transparentOverHero = false }) {
 
                     {projectsDropdownOpen && (
                       <div className="absolute left-0 top-full pt-2.5 w-64">
-                        <div className="bg-navy/95 backdrop-blur-xl rounded-card border border-white/15 shadow-lift p-1.5 space-y-1">
+                        <div className="bg-navy rounded-card border border-white/15 shadow-lift p-1.5 space-y-1">
                           {projectSubLinks.map((sub) => {
                             const Icon = sub.icon;
                             return (
@@ -277,7 +277,7 @@ export default function Header({ onOpenEnquiry, transparentOverHero = false }) {
         >
           <div
             onClick={() => setMobileMenuOpen(false)}
-            className="fixed inset-0 bg-navy-900/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-navy-900/80"
           />
 
           <div className="relative z-10 w-full max-w-sm bg-sand text-ink h-full shadow-lift flex flex-col justify-between overflow-y-auto p-6">

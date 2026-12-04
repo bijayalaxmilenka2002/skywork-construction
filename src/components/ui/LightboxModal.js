@@ -41,7 +41,7 @@ export default function LightboxModal({
       role="dialog"
       aria-modal="true"
       aria-label="Gallery Lightbox"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-navy-900/95 backdrop-blur-md p-4 transition-opacity duration-300"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-navy-900/95 p-4 transition-opacity duration-200"
       onClick={onClose}
     >
       <button

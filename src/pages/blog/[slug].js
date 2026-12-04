@@ -87,7 +87,7 @@ export default function BlogArticlePage({ post, relatedPosts }) {
               </nav>
 
               <div className="flex flex-wrap items-center gap-3">
-                <span className="px-3.5 py-1 rounded-pill bg-gold text-navy text-[11px] font-bold uppercase tracking-wider">
+                <span className="px-3.5 py-1 rounded-pill bg-gold text-white text-[11px] font-bold uppercase tracking-wider">
                   {post.category}
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-xs text-white/75">

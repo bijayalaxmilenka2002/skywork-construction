@@ -110,7 +110,7 @@ export default function EnquiryModal({
     >
       <div
         onClick={onClose}
-        className="fixed inset-0 bg-navy-900/80 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-navy-900/80 transition-opacity duration-200"
       />
 
       <div className="relative z-10 w-full max-w-3xl max-h-[92vh] overflow-y-auto bg-white rounded-[14px] shadow-lift border border-gold/40 grid grid-cols-1 md:grid-cols-12">

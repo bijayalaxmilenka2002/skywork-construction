@@ -48,7 +48,7 @@ export default function HeroSection() {
     <div
       onMouseEnter={() => setControlsHovered(true)}
       onMouseLeave={() => setControlsHovered(false)}
-      className={`relative overflow-hidden bg-[#091B2C]/92 backdrop-blur-md border border-white/20 rounded-card p-2.5 sm:p-3 flex items-center justify-between gap-2.5 sm:gap-3.5 shadow-soft ${extraClass}`}
+      className={`relative overflow-hidden bg-navy border border-white/20 rounded-card p-2.5 sm:p-3 flex items-center justify-between gap-2.5 sm:gap-3.5 shadow-soft ${extraClass}`}
     >
       {/* Small Project Thumbnail */}
       <Link
@@ -60,7 +60,7 @@ export default function HeroSection() {
           alt={current.project}
           width={160}
           height={90}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
         />
       </Link>
 
@@ -92,7 +92,7 @@ export default function HeroSection() {
           type="button"
           onClick={() => setIsPlaying((p) => !p)}
           aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
-          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gold text-navy hover:bg-gold-hover flex items-center justify-center transition-colors shadow-sm"
+          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gold text-white hover:bg-gold-hover flex items-center justify-center transition-colors duration-200 shadow-sm"
         >
           {isPlaying ? (
             <Pause className="w-3.5 h-3.5" />

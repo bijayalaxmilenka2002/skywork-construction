@@ -305,10 +305,10 @@ export default function ProjectsPortfolioCatalog({
                         width={photo.width}
                         height={photo.height}
                         loading="lazy"
-                        className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                        className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-200 group-hover:scale-[1.03]"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
-                      <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/15 backdrop-blur-md text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                      <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity duration-200" />
+                      <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-navy/90 border border-white/20 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200">
                         <Maximize2 className="w-3.5 h-3.5" />
                       </span>
                       <div className="absolute bottom-3 left-4 right-4 text-white">
@@ -475,9 +475,9 @@ export default function ProjectsPortfolioCatalog({
                       width={plottingProject.imageWidth}
                       height={plottingProject.imageHeight}
                       loading="lazy"
-                      className="w-full h-full object-contain bg-[#182717] transition-transform duration-500 group-hover:scale-[1.02]"
+                      className="w-full h-full object-contain bg-[#182717] transition-transform duration-200 group-hover:scale-[1.02]"
                     />
-                    <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-pill bg-navy/85 backdrop-blur-md border border-white/20 text-white text-xs font-semibold shadow-soft">
+                    <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-pill bg-navy border border-white/20 text-white text-xs font-semibold shadow-soft">
                       <Maximize2 className="w-3.5 h-3.5 text-gold" />
                       <span>Zoom Plan</span>
                     </span>

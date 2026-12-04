@@ -172,7 +172,7 @@ export default function ProjectDetailPage({ project }) {
 
               <div className="space-y-3 max-w-3xl">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-pill bg-gold text-navy">
+                  <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-pill bg-gold text-white">
                     {project.status}
                   </span>
                   <span className="text-xs font-medium px-3 py-1 rounded-pill bg-white/15 text-white border border-white/20">

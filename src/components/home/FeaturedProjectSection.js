@@ -110,11 +110,11 @@ export default function FeaturedProjectSection({ onOpenEnquiry }) {
                 width={currentPhoto.width}
                 height={currentPhoto.height}
                 loading="lazy"
-                className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                className="w-full h-full object-cover object-center transition-transform duration-200 group-hover:scale-[1.03]"
               />
 
-              {/* Bottom-Left Frosted Caption Pill */}
-              <div className="absolute bottom-3.5 left-3.5 bg-navy/85 backdrop-blur-md text-white text-xs font-medium px-3.5 py-1.5 rounded-pill border border-white/15 inline-flex items-center gap-2">
+              {/* Bottom-Left Solid Caption Pill */}
+              <div className="absolute bottom-3.5 left-3.5 bg-navy text-white text-xs font-medium px-3.5 py-1.5 rounded-pill border border-white/15 inline-flex items-center gap-2">
                 <Home className="w-3.5 h-3.5 text-gold" />
                 <span>{currentPhoto.caption}</span>
               </div>
@@ -124,7 +124,7 @@ export default function FeaturedProjectSection({ onOpenEnquiry }) {
                 type="button"
                 onClick={() => setLightboxOpen(true)}
                 aria-label="Expand Skywork Gravity gallery image"
-                className="absolute bottom-3.5 right-3.5 w-9 h-9 rounded-full bg-navy/85 hover:bg-navy backdrop-blur-md text-white border border-white/20 flex items-center justify-center transition-colors"
+                className="absolute bottom-3.5 right-3.5 w-9 h-9 rounded-full bg-navy hover:bg-navy-900 text-white border border-white/20 flex items-center justify-center transition-colors duration-200"
               >
                 <Maximize2 className="w-4 h-4" />
               </button>
