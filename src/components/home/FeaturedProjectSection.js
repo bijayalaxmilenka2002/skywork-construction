@@ -16,7 +16,7 @@ import {
   ChevronRight,
   Car,
 } from "lucide-react";
-import { FEATURED_PROJECT } from "@/data/companyData";
+import { FEATURED_PROJECT, FEATURED_PROJECT_LOCATION_BANNER } from "@/data/projects";
 import { initCloudElitePinned } from "@/utils/animations";
 import BrochureGateModal from "@/components/ui/BrochureGateModal";
 import LightboxModal from "@/components/ui/LightboxModal";
@@ -54,8 +54,11 @@ export default function FeaturedProjectSection({ onOpenEnquiry }) {
     setActivePhoto((prev) => (prev + 1) % photos.length);
   };
 
-  const googleMapsUrl =
-    "https://www.google.com/maps/search/?api=1&query=Gohira+Chak+Janla+NH+16+Bhubaneswar+Odisha";
+  const bannerIconMap = {
+    building: Building2,
+    shopping: ShoppingBag,
+    train: Train,
+  };
 
   return (
     <section
@@ -254,20 +257,20 @@ export default function FeaturedProjectSection({ onOpenEnquiry }) {
 
         {/* Bottom Full-Width Project Location Banner */}
         <LocationCorridorBanner
-          eyebrow="Location"
-          title="Project Location"
-          addressLines={["Gohira Chak, NH-16 Corridor", "Bhubaneswar, Odisha"]}
-          googleMapsUrl={googleMapsUrl}
-          mapEmbedUrl="https://www.google.com/maps?q=Gohira+Chak+Bhubaneswar+Odisha&t=m&z=15&output=embed&iwloc=near"
-          mapTitle="Skywork Gravity Gohira Chak Live Map"
-          highwayLabel="NH-16"
-          centerPin={{ name: "Skywork Gravity", sub: "Gohira Chak" }}
+          eyebrow={FEATURED_PROJECT_LOCATION_BANNER.eyebrow}
+          title={FEATURED_PROJECT_LOCATION_BANNER.title}
+          addressLines={FEATURED_PROJECT_LOCATION_BANNER.addressLines}
+          googleMapsUrl={FEATURED_PROJECT_LOCATION_BANNER.googleMapsUrl}
+          mapEmbedUrl={FEATURED_PROJECT_LOCATION_BANNER.mapEmbedUrl}
+          mapTitle={FEATURED_PROJECT_LOCATION_BANNER.mapTitle}
+          highwayLabel={FEATURED_PROJECT_LOCATION_BANNER.highwayLabel}
+          centerPin={FEATURED_PROJECT_LOCATION_BANNER.centerPin}
           centerIcon={Building2}
-          landmarks={[
-            { icon: Building2, name: "Infocity-2 IT Hub", detail: "(3.5 km)" },
-            { icon: ShoppingBag, name: "DN Regalia Mall", detail: "(3.5 km)" },
-            { icon: Train, name: "Khordha Railway Station", detail: "(5.2 km)" },
-          ]}
+          landmarks={FEATURED_PROJECT_LOCATION_BANNER.landmarks.map((item) => ({
+            icon: bannerIconMap[item.iconKey] || Building2,
+            name: item.name,
+            detail: item.detail,
+          }))}
         />
       </div>
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { CONSTRUCTION_PROGRESS } from "@/data/companyData";
+import { CONSTRUCTION_PROGRESS } from "@/data/projects";
 
 /**
  * Construction Progress:

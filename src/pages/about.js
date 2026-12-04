@@ -4,20 +4,16 @@ import TrustStripSection from "@/components/home/TrustStripSection";
 import WhySkyWorkSection from "@/components/home/WhySkyWorkSection";
 import BuyingTimelineSection from "@/components/home/BuyingTimelineSection";
 import EnquirySection from "@/components/home/EnquirySection";
-import { COMPANY_INFO } from "@/data/companyData";
+import { COMPANY_INFO } from "@/data/company";
+import { PAGE_BREADCRUMBS } from "@/data/navigation";
 import { Target, Eye, Check, ArrowRight, ChevronRight } from "lucide-react";
 
 export default function AboutPage() {
-  const breadcrumbs = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-  ];
-
   return (
     <Layout
       title="About Sky Work Construction – Bhubaneswar Real Estate"
       description="Learn about Sky Work Construction, a residential property developer in Bhubaneswar committed to ethical engineering, Vastu design, and transparent dealings."
-      breadcrumbs={breadcrumbs}
+      breadcrumbs={PAGE_BREADCRUMBS.about}
       transparentHeader
     >
       {({ onOpenEnquiry }) => (

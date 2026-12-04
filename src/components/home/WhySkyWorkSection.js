@@ -1,4 +1,4 @@
-import { WHY_SKY_WORK } from "@/data/companyData";
+import { WHY_SKY_WORK } from "@/data/services";
 
 export default function WhySkyWorkSection() {
   return (

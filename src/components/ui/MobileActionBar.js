@@ -1,5 +1,5 @@
 import { Phone, MessageSquare, Calendar } from "lucide-react";
-import { COMPANY_INFO } from "@/data/companyData";
+import { COMPANY_INFO } from "@/data/company";
 import { trackEvent } from "@/utils/analytics";
 
 /**

@@ -1,5 +1,6 @@
 import { ExternalLink } from "lucide-react";
-import { COMPANY_INFO, TESTIMONIALS } from "@/data/companyData";
+import { COMPANY_INFO } from "@/data/company";
+import { TESTIMONIALS } from "@/data/testimonials";
 
 /**
  * Homeowner Stories:

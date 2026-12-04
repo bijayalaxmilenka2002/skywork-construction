@@ -3,7 +3,8 @@ import Link from "next/link";
 import Layout from "@/components/layout/Layout";
 import LightboxModal from "@/components/ui/LightboxModal";
 import EnquirySection from "@/components/home/EnquirySection";
-import { GALLERY_ITEMS } from "@/data/companyData";
+import { GALLERY_CATEGORIES, GALLERY_ITEMS } from "@/data/gallery";
+import { PAGE_BREADCRUMBS } from "@/data/navigation";
 import { Maximize2, ChevronRight } from "lucide-react";
 
 export default function GalleryPage() {
@@ -11,23 +12,16 @@ export default function GalleryPage() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
-  const categories = ["All", "Exterior", "Community", "Progress", "Blueprints"];
-
   const filteredItems =
     activeCategory === "All"
       ? GALLERY_ITEMS
       : GALLERY_ITEMS.filter((item) => item.category === activeCategory);
 
-  const breadcrumbs = [
-    { name: "Home", href: "/" },
-    { name: "Gallery", href: "/gallery" },
-  ];
-
   return (
     <Layout
       title="Architectural Gallery – Bhubaneswar Projects"
       description="Browse exterior elevations, community landscapes, construction progress, and master plans from Sky Work Construction in Bhubaneswar."
-      breadcrumbs={breadcrumbs}
+      breadcrumbs={PAGE_BREADCRUMBS.gallery}
       transparentHeader
     >
       {() => (
@@ -60,7 +54,7 @@ export default function GalleryPage() {
           <section className="section-pad bg-sand min-h-[65vh]">
             <div className="container-arch">
               <div className="flex flex-wrap items-center gap-2 pb-8 border-b border-line">
-                {categories.map((cat) => (
+                {GALLERY_CATEGORIES.map((cat) => (
                   <button
                     key={cat}
                     onClick={() => setActiveCategory(cat)}

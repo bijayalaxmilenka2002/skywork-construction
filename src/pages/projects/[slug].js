@@ -4,7 +4,9 @@ import Layout from "@/components/layout/Layout";
 import LightboxModal from "@/components/ui/LightboxModal";
 import BrochureGateModal from "@/components/ui/BrochureGateModal";
 import { SITE_URL } from "@/components/seo/SeoHead";
-import { PROJECTS, COMPANY_INFO } from "@/data/companyData";
+import { COMPANY_INFO } from "@/data/company";
+import { PROJECTS } from "@/data/projects";
+import { buildProjectBreadcrumbs } from "@/data/navigation";
 import { trackEvent } from "@/utils/analytics";
 import {
   MapPin,
@@ -100,11 +102,7 @@ export default function ProjectDetailPage({ project }) {
     window.open(`https://wa.me/${COMPANY_INFO.whatsapp}?text=${text}`, "_blank");
   };
 
-  const breadcrumbs = [
-    { name: "Home", href: "/" },
-    { name: "Projects", href: "/projects" },
-    { name: project.name, href: `/projects/${project.slug}` },
-  ];
+  const breadcrumbs = buildProjectBreadcrumbs(project.name, project.slug);
 
   // JSON-LD: Residence + Offer markup
   const projectSchema = {

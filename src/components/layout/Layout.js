@@ -6,7 +6,7 @@ import EnquiryModal from "../ui/EnquiryModal";
 import MobileActionBar from "../ui/MobileActionBar";
 import Preloader from "../ui/Preloader";
 import SeoHead from "../seo/SeoHead";
-import { COMPANY_INFO } from "@/data/companyData";
+import { COMPANY_INFO } from "@/data/company";
 import { trackEvent } from "@/utils/analytics";
 
 const INITIAL_POPUP_DELAY_MS = 2000;

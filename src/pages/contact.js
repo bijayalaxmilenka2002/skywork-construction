@@ -2,40 +2,18 @@ import { useState } from "react";
 import Link from "next/link";
 import Layout from "@/components/layout/Layout";
 import EnquirySection from "@/components/home/EnquirySection";
-import { COMPANY_INFO } from "@/data/companyData";
+import { COMPANY_INFO } from "@/data/company";
+import { CONTACT_FAQS } from "@/data/faqs";
+import { PAGE_BREADCRUMBS } from "@/data/navigation";
 import { ChevronRight, ChevronDown } from "lucide-react";
 
 export default function ContactPage() {
   const [openFaq, setOpenFaq] = useState(0);
 
-  const faqs = [
-    {
-      q: "Can I book a site visit on weekends?",
-      a: "Yes. Our advisory team conducts guided site visits Monday through Sunday between 9:00 AM and 6:30 PM.",
-    },
-    {
-      q: "Are Sky Work projects Vastu-compliant?",
-      a: "Yes. Skywork Gravity duplex layouts at Gohira Chak and our Skywork Nilakantha plotting layout in Nilakantheswar follow Vastu principles for sunlight, approach, and cross-ventilation.",
-    },
-    {
-      q: "Do you assist with bank home loans?",
-      a: "Yes, we assist homebuyers with documentation and coordination for housing loans across major nationalized and private banks.",
-    },
-    {
-      q: "Where is your registered office located?",
-      a: COMPANY_INFO.address,
-    },
-  ];
-
-  const breadcrumbs = [
-    { name: "Home", href: "/" },
-    { name: "Contact", href: "/contact" },
-  ];
-
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
+    mainEntity: CONTACT_FAQS.map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -46,7 +24,7 @@ export default function ContactPage() {
     <Layout
       title="Contact Us – IRC Village, Bhubaneswar Office"
       description={`Contact Sky Work Construction at ${COMPANY_INFO.address}. Call ${COMPANY_INFO.phone} or email ${COMPANY_INFO.email}.`}
-      breadcrumbs={breadcrumbs}
+      breadcrumbs={PAGE_BREADCRUMBS.contact}
       structuredData={faqSchema}
       transparentHeader
     >
@@ -89,7 +67,7 @@ export default function ContactPage() {
               </div>
 
               <div className="divide-y divide-line border border-line rounded-card bg-white overflow-hidden shadow-soft">
-                {faqs.map((faq, idx) => {
+                {CONTACT_FAQS.map((faq, idx) => {
                   const isOpen = openFaq === idx;
                   return (
                     <div key={idx}>

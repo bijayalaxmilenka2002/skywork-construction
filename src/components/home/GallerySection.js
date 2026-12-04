@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Maximize2, ArrowRight } from "lucide-react";
-import { GALLERY_ITEMS } from "@/data/companyData";
+import { GALLERY_ITEMS } from "@/data/gallery";
 import LightboxModal from "@/components/ui/LightboxModal";
 
 /**

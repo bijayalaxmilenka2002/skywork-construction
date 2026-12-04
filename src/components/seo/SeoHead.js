@@ -1,6 +1,6 @@
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { COMPANY_INFO } from "@/data/companyData";
+import { COMPANY_INFO } from "@/data/company";
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://skywork-construction.vercel.app";

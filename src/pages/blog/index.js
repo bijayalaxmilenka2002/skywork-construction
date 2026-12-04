@@ -5,6 +5,7 @@ import Layout from "@/components/layout/Layout";
 import BlogCard from "@/components/blog/BlogCard";
 import EnquirySection from "@/components/home/EnquirySection";
 import { BLOG_CATEGORIES, BLOG_POSTS, filterBlogPostsByCategory } from "@/data/blogData";
+import { PAGE_BREADCRUMBS } from "@/data/navigation";
 import { ChevronRight } from "lucide-react";
 
 export default function BlogIndexPage() {
@@ -19,11 +20,6 @@ export default function BlogIndexPage() {
   }, [router.query?.category]);
 
   const filteredPosts = filterBlogPostsByCategory(activeCategory);
-
-  const breadcrumbs = [
-    { name: "Home", href: "/" },
-    { name: "Blog", href: "/blog" },
-  ];
 
   const blogSchema = {
     "@context": "https://schema.org",
@@ -44,7 +40,7 @@ export default function BlogIndexPage() {
       title="Blog & Insights – Home Guides & Construction Tips"
       description="Explore expert insights, home-buying guides, architectural ideas, construction tips, and Bhubaneswar real estate updates from Sky Work Construction."
       keywords="Bhubaneswar home buying guide, duplex villa benefits Odisha, home construction stages, Sky Work Construction blog"
-      breadcrumbs={breadcrumbs}
+      breadcrumbs={PAGE_BREADCRUMBS.blog}
       structuredData={blogSchema}
       transparentHeader
     >

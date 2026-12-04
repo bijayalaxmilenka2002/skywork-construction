@@ -10,7 +10,8 @@ import {
   MapPin,
   Calendar,
 } from "lucide-react";
-import { COMPANY_INFO, PROJECTS } from "@/data/companyData";
+import { COMPANY_INFO } from "@/data/company";
+import { PROJECTS } from "@/data/projects";
 import { trackEvent } from "@/utils/analytics";
 
 export default function EnquiryModal({

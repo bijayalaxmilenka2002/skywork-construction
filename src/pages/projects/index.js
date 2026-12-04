@@ -3,15 +3,11 @@ import Layout from "@/components/layout/Layout";
 import { SITE_URL } from "@/components/seo/SeoHead";
 import ProjectsPortfolioCatalog from "@/components/projects/ProjectsPortfolioCatalog";
 import EnquirySection from "@/components/home/EnquirySection";
-import { PROJECTS } from "@/data/companyData";
+import { PROJECTS } from "@/data/projects";
+import { PAGE_BREADCRUMBS } from "@/data/navigation";
 import { ChevronRight } from "lucide-react";
 
 export default function ProjectsPage() {
-  const breadcrumbs = [
-    { name: "Home", href: "/" },
-    { name: "Projects", href: "/projects" },
-  ];
-
   const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -29,7 +25,7 @@ export default function ProjectsPage() {
       title="Residential & Plotting Projects in Bhubaneswar"
       description="Explore Sky Work Construction's 2 signature projects in Bhubaneswar: Skywork Gravity (Gohira Chak Residential Duplexes) and Skywork Nilakantha (Nilakantheswar Plotting near Infocity-2)."
       keywords="Skywork Gravity Gohira Chak, Skywork Nilakantha Nilakantheswar plotting, residential duplex Bhubaneswar, plots Bhubaneswar"
-      breadcrumbs={breadcrumbs}
+      breadcrumbs={PAGE_BREADCRUMBS.projects}
       structuredData={itemListSchema}
       transparentHeader
     >

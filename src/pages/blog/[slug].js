@@ -4,7 +4,8 @@ import BlogCard from "@/components/blog/BlogCard";
 import EnquirySection from "@/components/home/EnquirySection";
 import { SITE_URL } from "@/components/seo/SeoHead";
 import { BLOG_POSTS } from "@/data/blogData";
-import { COMPANY_INFO } from "@/data/companyData";
+import { COMPANY_INFO } from "@/data/company";
+import { buildBlogBreadcrumbs } from "@/data/navigation";
 import { ArrowLeft, Calendar, ChevronRight, Clock, MessageSquare } from "lucide-react";
 
 export async function getStaticPaths() {
@@ -26,11 +27,7 @@ export async function getStaticProps({ params }) {
 }
 
 export default function BlogArticlePage({ post, relatedPosts }) {
-  const breadcrumbs = [
-    { name: "Home", href: "/" },
-    { name: "Blog", href: "/blog" },
-    { name: post.title, href: `/blog/${post.slug}` },
-  ];
+  const breadcrumbs = buildBlogBreadcrumbs(post.title, post.slug);
 
   const articleSchema = {
     "@context": "https://schema.org",

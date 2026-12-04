@@ -13,27 +13,9 @@ import {
   Route,
   Ruler,
 } from "lucide-react";
-import { PROJECTS, RESIDENTIAL_SHOWCASE_PHOTOS } from "@/data/companyData";
+import { PROJECT_CATEGORY_OPTIONS, PROJECTS } from "@/data/projects";
+import { RESIDENTIAL_SHOWCASE_PHOTOS } from "@/data/gallery";
 import LightboxModal from "@/components/ui/LightboxModal";
-
-const CATEGORY_OPTIONS = [
-  {
-    id: "residential",
-    label: "Residential",
-    eyebrow: "01 · Residential Project",
-    summary: "Skywork Gravity — Gohira Chak, Bhubaneswar • 16 G+1 Duplex Villas",
-    badge: "Skywork Gravity • 6 Photos",
-    thumb: "/images/optimized/sky-greens.webp",
-  },
-  {
-    id: "plotting",
-    label: "Plotting",
-    eyebrow: "02 · Plotting Project",
-    summary: "Skywork Nilakantha — Nilakantheswar, Near Infocity-2 • 18 Demarcated Plots",
-    badge: "Nilakantheswar • 18 Plots",
-    thumb: "/images/optimized/skywork-nilakantha.webp",
-  },
-];
 
 /**
  * Shared 2-project Portfolio Catalog in Dropdown Design Style:
@@ -105,7 +87,7 @@ export default function ProjectsPortfolioCatalog({
   };
 
   const activeCategoryMeta =
-    CATEGORY_OPTIONS.find((c) => c.id === openDropdown) || CATEGORY_OPTIONS[0];
+    PROJECT_CATEGORY_OPTIONS.find((c) => c.id === openDropdown) || PROJECT_CATEGORY_OPTIONS[0];
 
   return (
     <div className="space-y-8">
@@ -168,7 +150,7 @@ export default function ProjectsPortfolioCatalog({
               aria-label="Project categories"
               className="absolute left-0 lg:left-auto lg:right-0 mt-2 w-full sm:w-72 bg-white rounded-card border border-line shadow-lift overflow-hidden p-1.5 space-y-1"
             >
-              {CATEGORY_OPTIONS.map((opt) => {
+              {PROJECT_CATEGORY_OPTIONS.map((opt) => {
                 const selected = openDropdown === opt.id;
                 return (
                   <button

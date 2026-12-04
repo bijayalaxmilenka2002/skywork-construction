@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin, Instagram, Youtube, FileCheck } from "lucide-react";
-import { COMPANY_INFO, PROJECTS } from "@/data/companyData";
+import { COMPANY_INFO } from "@/data/company";
+import { FOOTER_QUICK_LINKS } from "@/data/navigation";
+import { PROJECTS } from "@/data/projects";
 import { trackEvent } from "@/utils/analytics";
 
 export default function Footer() {
@@ -62,14 +64,7 @@ export default function Footer() {
           <div className="lg:col-span-2 space-y-4">
             <h3 className="eyebrow text-gold">Quick Links</h3>
             <ul className="space-y-2.5 text-sm">
-              {[
-                { label: "Home", href: "/" },
-                { label: "About", href: "/about" },
-                { label: "Projects", href: "/projects" },
-                { label: "Gallery", href: "/gallery" },
-                { label: "Blog", href: "/blog" },
-                { label: "Contact", href: "/contact" },
-              ].map((item) => (
+              {FOOTER_QUICK_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}

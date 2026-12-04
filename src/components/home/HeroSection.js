@@ -7,7 +7,7 @@ import {
   Play,
   MapPin,
 } from "lucide-react";
-import { COMPANY_INFO, HERO_SLIDES } from "@/data/companyData";
+import { COMPANY_INFO, HERO_SLIDES } from "@/data/company";
 import { initHeroAntiGravity, prefersReducedMotion } from "@/utils/animations";
 
 const AUTOPLAY_MS = 4000; // Strictly within 5 seconds (4s interval)

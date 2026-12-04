@@ -11,7 +11,8 @@ import {
   Navigation,
   Clock,
 } from "lucide-react";
-import { COMPANY_INFO, PROJECTS } from "@/data/companyData";
+import { COMPANY_INFO, OFFICE_LOCATION_BANNER } from "@/data/company";
+import { PROJECTS } from "@/data/projects";
 import { trackEvent } from "@/utils/analytics";
 import LocationCorridorBanner from "@/components/ui/LocationCorridorBanner";
 
@@ -80,10 +81,11 @@ export default function EnquirySection() {
     window.open(`https://wa.me/${COMPANY_INFO.whatsapp}?text=${text}`, "_blank");
   };
 
-  const officeMapsUrl =
-    "https://www.google.com/maps/search/?api=1&query=N1%2F102+IRC+Village+Nayapalli+Bhubaneswar+751015+Odisha";
-  const officeMapEmbedUrl =
-    "https://www.google.com/maps?q=N1%2F102%2C+IRC+Village%2C+Nayapalli%2C+Bhubaneswar%2C+Odisha+751015&t=m&z=16&output=embed&iwloc=near";
+  const officeIconMap = {
+    navigation: Navigation,
+    building: Building2,
+    mapPin: MapPin,
+  };
 
   return (
     <section id="contact" className="section-pad bg-sand-alt border-t border-line">
@@ -372,24 +374,21 @@ export default function EnquirySection() {
 
         {/* Bottom Full-Width Office Location Banner */}
         <LocationCorridorBanner
-          eyebrow="Registered Office"
-          title="Office Location"
-          addressLines={[
-            "N1/102, IRC Village",
-            "Nayapalli, Bhubaneswar - 751015, Odisha",
-          ]}
-          googleMapsUrl={officeMapsUrl}
-          mapEmbedUrl={officeMapEmbedUrl}
-          mapTitle="Sky Work Construction IRC Village Office Map"
-          highwayLabel="NH-16"
-          centerPin={{ name: "Sky Work Office", sub: "N1/102, IRC Village" }}
+          eyebrow={OFFICE_LOCATION_BANNER.eyebrow}
+          title={OFFICE_LOCATION_BANNER.title}
+          addressLines={OFFICE_LOCATION_BANNER.addressLines}
+          googleMapsUrl={OFFICE_LOCATION_BANNER.googleMapsUrl}
+          mapEmbedUrl={OFFICE_LOCATION_BANNER.mapEmbedUrl}
+          mapTitle={OFFICE_LOCATION_BANNER.mapTitle}
+          highwayLabel={OFFICE_LOCATION_BANNER.highwayLabel}
+          centerPin={OFFICE_LOCATION_BANNER.centerPin}
           centerIcon={Building2}
           defaultShowLiveMap
-          landmarks={[
-            { icon: Navigation, name: "Jayadev Vihar Square", detail: "NH-16 Corridor" },
-            { icon: Building2, name: "IRC Village", detail: "Nayapalli Zone" },
-            { icon: MapPin, name: "CRP Square", detail: "NH-16 Junction" },
-          ]}
+          landmarks={OFFICE_LOCATION_BANNER.landmarks.map((item) => ({
+            icon: officeIconMap[item.iconKey] || MapPin,
+            name: item.name,
+            detail: item.detail,
+          }))}
         />
       </div>
     </section>

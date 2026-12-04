@@ -1,3 +1,29 @@
+/**
+ * @typedef {{ id: string, label: string }} BlogCategory
+ * @typedef {{ heading: string, paragraphs: string[] }} BlogSection
+ * @typedef {{
+ *   slug: string,
+ *   featured: boolean,
+ *   category: string,
+ *   topics: string[],
+ *   title: string,
+ *   excerpt: string,
+ *   intro: string,
+ *   publishedDate: string,
+ *   readingTime: string,
+ *   image: string,
+ *   imageWidth: number,
+ *   imageHeight: number,
+ *   alt: string,
+ *   supportingImage: string,
+ *   supportingAlt: string,
+ *   supportingCaption: string,
+ *   keywords: string,
+ *   sections: BlogSection[]
+ * }} BlogPost
+ */
+
+/** @type {BlogCategory[]} */
 export const BLOG_CATEGORIES = [
   { id: "All Blogs", label: "All Blogs" },
   { id: "Home Buying", label: "Home Buying" },
@@ -8,6 +34,7 @@ export const BLOG_CATEGORIES = [
   { id: "Vastu & Living", label: "Vastu & Living" },
 ];
 
+/** @type {BlogPost[]} */
 export const BLOG_POSTS = [
   {
     slug: "why-duplex-villas-are-a-smart-choice-for-modern-families",
@@ -241,6 +268,11 @@ export const BLOG_POSTS = [
   },
 ];
 
+/**
+ * Filter blog articles by selected category or topic tag.
+ * @param {string} category
+ * @returns {BlogPost[]}
+ */
 export function filterBlogPostsByCategory(category) {
   if (!category || category === "All Blogs") return BLOG_POSTS;
   return BLOG_POSTS.filter(

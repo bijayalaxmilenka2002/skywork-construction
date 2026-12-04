@@ -1,4 +1,4 @@
-import { TRUST_STRIP_STATS } from "@/data/companyData";
+import { TRUST_STRIP_STATS } from "@/data/company";
 
 /**
  * Four-Column Horizontal Specification Strip:

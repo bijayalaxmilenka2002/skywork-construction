@@ -11,7 +11,8 @@ import {
   Building2,
   Map as MapIcon,
 } from "lucide-react";
-import { COMPANY_INFO } from "@/data/companyData";
+import { COMPANY_INFO } from "@/data/company";
+import { NAV_LINKS, PROJECT_CATEGORY_NAV } from "@/data/navigation";
 import { trackEvent } from "@/utils/analytics";
 
 export default function Header({ onOpenEnquiry, transparentOverHero = false }) {
@@ -57,29 +58,10 @@ export default function Header({ onOpenEnquiry, transparentOverHero = false }) {
     };
   }, [mobileMenuOpen]);
 
-  const projectSubLinks = [
-    {
-      label: "Residential",
-      desc: "Skywork Gravity • Gohira Chak",
-      href: "/projects?category=residential",
-      icon: Building2,
-    },
-    {
-      label: "Plotting",
-      desc: "Skywork Nilakantha • Nilakantheswar",
-      href: "/projects?category=plotting",
-      icon: MapIcon,
-    },
-  ];
-
-  const navLinks = [
-    { label: "Home", href: "/" },
-    { label: "About", href: "/about" },
-    { label: "Projects", href: "/projects", hasDropdown: true },
-    { label: "Gallery", href: "/gallery" },
-    { label: "Blog", href: "/blog" },
-    { label: "Contact", href: "/contact" },
-  ];
+  const projectIconMap = {
+    building: Building2,
+    map: MapIcon,
+  };
 
   const isTransparent = transparentOverHero && !scrolled;
 
@@ -122,7 +104,7 @@ export default function Header({ onOpenEnquiry, transparentOverHero = false }) {
 
           {/* Center: Navigation Links */}
           <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-7">
-            {navLinks.map((link) => {
+            {NAV_LINKS.map((link) => {
               const isActive =
                 link.href === "/"
                   ? router.pathname === "/"
@@ -171,8 +153,8 @@ export default function Header({ onOpenEnquiry, transparentOverHero = false }) {
                     {projectsDropdownOpen && (
                       <div className="absolute left-0 top-full pt-2.5 w-64">
                         <div className="bg-navy rounded-card border border-white/15 shadow-lift p-1.5 space-y-1">
-                          {projectSubLinks.map((sub) => {
-                            const Icon = sub.icon;
+                          {PROJECT_CATEGORY_NAV.map((sub) => {
+                            const Icon = projectIconMap[sub.icon] || Building2;
                             return (
                               <Link
                                 key={sub.href}
@@ -311,7 +293,7 @@ export default function Header({ onOpenEnquiry, transparentOverHero = false }) {
               </div>
 
               <nav className="flex flex-col divide-y divide-line">
-                {navLinks.map((link, idx) => {
+                {NAV_LINKS.map((link, idx) => {
                   const isActive =
                     link.href === "/"
                       ? router.pathname === "/"
@@ -334,7 +316,7 @@ export default function Header({ onOpenEnquiry, transparentOverHero = false }) {
                       </Link>
                       {link.hasDropdown && (
                         <div className="pl-7 pb-3 space-y-1.5">
-                          {projectSubLinks.map((sub) => (
+                          {PROJECT_CATEGORY_NAV.map((sub) => (
                             <Link
                               key={sub.href}
                               href={sub.href}

@@ -1,4 +1,4 @@
-import { BUYING_TIMELINE } from "@/data/companyData";
+import { BUYING_TIMELINE } from "@/data/services";
 
 export default function BuyingTimelineSection() {
   return (
