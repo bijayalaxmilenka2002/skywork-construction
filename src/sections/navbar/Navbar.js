@@ -65,13 +65,17 @@ export default function Navbar({ onOpenEnquiry, transparentOverHero = false }) {
       >
         <div className="max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 shrink-0">
-            <Link href="/" className="flex items-center gap-3 group">
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-[8px] bg-white p-1 flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105">
+            <Link href="/" className="flex items-center gap-3 group shrink-0">
+              <div
+                className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 overflow-hidden rounded-[8px] bg-white p-1 flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105"
+                style={{ width: 44, height: 44 }}
+              >
                 <img
                   src="/images/optimized/logo-main.webp"
                   alt="Sky Work Construction Logo"
-                  width={40}
-                  height={37}
+                  width={36}
+                  height={33}
+                  style={{ width: 36, height: 33, maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }}
                   className="w-full h-full object-contain"
                 />
               </div>
@@ -168,7 +172,7 @@ export default function Navbar({ onOpenEnquiry, transparentOverHero = false }) {
             <ActionButton
               onClick={() => onOpenEnquiry()}
               size="sm"
-              className="px-5 py-2.5 tracking-wide"
+              className="tracking-wide"
             >
               <Calendar className="w-3.5 h-3.5" />
               <span>Book Site Visit</span>
