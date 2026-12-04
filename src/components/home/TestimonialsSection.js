@@ -1,6 +1,8 @@
 import { ExternalLink } from "lucide-react";
 import { COMPANY_INFO } from "@/data/company";
 import { TESTIMONIALS } from "@/data/testimonials";
+import SectionContainer from "@/components/ui/SectionContainer";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 /**
  * Homeowner Stories:
@@ -11,18 +13,13 @@ export default function TestimonialsSection() {
   const secondaryTestimonials = TESTIMONIALS.slice(1);
 
   return (
-    <section className="section-pad bg-sand border-t border-line">
-      <div className="container-arch">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
-          <div className="space-y-3 max-w-xl">
-            <div className="eyebrow text-navy-700 flex items-center gap-3">
-              <span className="w-7 h-[1.5px] bg-gold" />
-              <span>Homeowner Stories</span>
-            </div>
-            <h2 className="font-display font-semibold text-navy">
-              Words From Our Residents
-            </h2>
-          </div>
+    <SectionContainer bg="sand" className="border-t border-line">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+        <SectionHeader
+          eyebrow="Homeowner Stories"
+          title="Words From Our Residents"
+          className="max-w-xl"
+        />
 
           <a
             href={COMPANY_INFO.googleReviewsUrl}
@@ -80,7 +77,6 @@ export default function TestimonialsSection() {
             ))}
           </div>
         </div>
-      </div>
-    </section>
+    </SectionContainer>
   );
 }

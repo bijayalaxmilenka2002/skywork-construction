@@ -1,11 +1,12 @@
 import { useState } from "react";
-import Link from "next/link";
 import Layout from "@/components/layout/Layout";
+import PageHeroBanner from "@/components/ui/PageHeroBanner";
+import SectionContainer from "@/components/ui/SectionContainer";
 import LightboxModal from "@/components/ui/LightboxModal";
 import EnquirySection from "@/components/home/EnquirySection";
 import { GALLERY_CATEGORIES, GALLERY_ITEMS } from "@/data/gallery";
 import { PAGE_BREADCRUMBS } from "@/data/navigation";
-import { Maximize2, ChevronRight } from "lucide-react";
+import { Maximize2 } from "lucide-react";
 
 export default function GalleryPage() {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -26,33 +27,14 @@ export default function GalleryPage() {
     >
       {() => (
         <>
-          <section className="relative pt-28 pb-16 sm:pt-36 sm:pb-20 bg-navy text-white">
-            <div className="container-arch space-y-5">
-              <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-white/70">
-                <Link href="/" className="hover:text-gold transition-colors">
-                  Home
-                </Link>
-                <ChevronRight className="w-3.5 h-3.5" />
-                <span className="text-gold font-semibold">Gallery</span>
-              </nav>
+          <PageHeroBanner
+            currentLabel="Gallery"
+            eyebrow="Visual Archive"
+            title="Architectural Gallery"
+            description="Site photos, duplex exteriors, construction progress, and plotted layouts across Skywork Gravity and Skywork Nilakantha."
+          />
 
-              <div className="max-w-3xl space-y-3">
-                <div className="eyebrow text-gold flex items-center gap-3">
-                  <span className="w-7 h-[1.5px] bg-gold" />
-                  <span>Visual Archive</span>
-                </div>
-                <h1 className="font-display font-semibold text-white">
-                  Architectural Gallery
-                </h1>
-                <p className="text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
-                  Site photos, duplex exteriors, construction progress, and plotted layouts across Skywork Gravity and Skywork Nilakantha.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <section className="section-pad bg-sand min-h-[65vh]">
-            <div className="container-arch">
+          <SectionContainer bg="sand" className="min-h-[65vh]">
               <div className="flex flex-wrap items-center gap-2 pb-8 border-b border-line">
                 {GALLERY_CATEGORIES.map((cat) => (
                   <button
@@ -111,8 +93,7 @@ export default function GalleryPage() {
                   </div>
                 ))}
               </div>
-            </div>
-          </section>
+          </SectionContainer>
 
           <LightboxModal
             isOpen={lightboxOpen}

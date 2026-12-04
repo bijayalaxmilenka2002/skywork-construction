@@ -1,18 +1,15 @@
 import { BUYING_TIMELINE } from "@/data/services";
+import SectionContainer from "@/components/ui/SectionContainer";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 export default function BuyingTimelineSection() {
   return (
-    <section className="section-pad bg-sand overflow-hidden">
-      <div className="container-arch">
-        <div className="max-w-2xl space-y-3 mb-12">
-          <div className="eyebrow text-navy-700 flex items-center gap-3">
-            <span className="w-7 h-[1.5px] bg-gold" />
-            <span>How Buying Works</span>
-          </div>
-          <h2 className="font-display font-semibold text-navy">
-            Five Clear Steps From Visit to Handover
-          </h2>
-        </div>
+    <SectionContainer bg="sand" className="overflow-hidden">
+      <SectionHeader
+        eyebrow="How Buying Works"
+        title="Five Clear Steps From Visit to Handover"
+        className="max-w-2xl mb-12"
+      />
 
         {/* Horizontal 5-Step Process Rail */}
         <div className="relative">
@@ -46,7 +43,6 @@ export default function BuyingTimelineSection() {
             ))}
           </div>
         </div>
-      </div>
-    </section>
+    </SectionContainer>
   );
 }

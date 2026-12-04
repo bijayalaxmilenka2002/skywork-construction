@@ -1,6 +1,8 @@
-import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { COMPANY_INFO } from "@/data/company";
+import SectionContainer from "@/components/ui/SectionContainer";
+import SectionHeader from "@/components/ui/SectionHeader";
+import ActionButton from "@/components/ui/ActionButton";
 
 /**
  * Section 9: About Sky Work Construction
@@ -8,8 +10,7 @@ import { COMPANY_INFO } from "@/data/company";
  */
 export default function AboutSection() {
   return (
-    <section className="section-pad bg-sand">
-      <div className="container-arch">
+    <SectionContainer bg="sand">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left: Large Architectural / Construction Photograph */}
           <div className="lg:col-span-6">
@@ -30,18 +31,11 @@ export default function AboutSection() {
 
           {/* Right: Eyebrow, Heading, Short Intro, 3 Strengths, About Button */}
           <div data-lift-up className="lg:col-span-6 space-y-6">
-            <div className="eyebrow text-navy-700 flex items-center gap-3">
-              <span className="w-7 h-[1.5px] bg-gold" />
-              <span>About Sky Work Construction</span>
-            </div>
-
-            <h2 className="font-display font-semibold text-navy">
-              RCC Duplex Villas &amp; Demarcated Plots in Bhubaneswar
-            </h2>
-
-            <p className="text-sm sm:text-base text-muted leading-relaxed">
-              {COMPANY_INFO.whoAreWe}
-            </p>
+            <SectionHeader
+              eyebrow="About Sky Work Construction"
+              title="RCC Duplex Villas & Demarcated Plots in Bhubaneswar"
+              description={COMPANY_INFO.whoAreWe}
+            />
 
             {/* Three Key Company Strengths */}
             <ul className="divide-y divide-line border-y border-line">
@@ -56,17 +50,13 @@ export default function AboutSection() {
             </ul>
 
             <div className="pt-1">
-              <Link
-                href="/about"
-                className="btn-gold-shine inline-flex items-center gap-2 px-7 py-3.5 rounded-pill text-sm font-bold shadow-soft transition-all duration-300"
-              >
+              <ActionButton href="/about" size="lg">
                 <span>About Us</span>
                 <ArrowRight className="w-4 h-4" />
-              </Link>
+              </ActionButton>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+    </SectionContainer>
   );
 }

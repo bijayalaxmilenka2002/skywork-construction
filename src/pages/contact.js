@@ -1,11 +1,12 @@
 import { useState } from "react";
-import Link from "next/link";
 import Layout from "@/components/layout/Layout";
+import PageHeroBanner from "@/components/ui/PageHeroBanner";
+import SectionContainer from "@/components/ui/SectionContainer";
 import EnquirySection from "@/components/home/EnquirySection";
 import { COMPANY_INFO } from "@/data/company";
 import { CONTACT_FAQS } from "@/data/faqs";
 import { PAGE_BREADCRUMBS } from "@/data/navigation";
-import { ChevronRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 export default function ContactPage() {
   const [openFaq, setOpenFaq] = useState(0);
@@ -30,35 +31,16 @@ export default function ContactPage() {
     >
       {() => (
         <>
-          <section className="relative pt-28 pb-16 sm:pt-36 sm:pb-20 bg-navy text-white">
-            <div className="container-arch space-y-5">
-              <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-white/70">
-                <Link href="/" className="hover:text-gold transition-colors">
-                  Home
-                </Link>
-                <ChevronRight className="w-3.5 h-3.5" />
-                <span className="text-gold font-semibold">Contact</span>
-              </nav>
-
-              <div className="max-w-3xl space-y-3">
-                <div className="eyebrow text-gold flex items-center gap-3">
-                  <span className="w-7 h-[1.5px] bg-gold" />
-                  <span>Contact Desk</span>
-                </div>
-                <h1 className="font-display font-semibold text-white">
-                  Visit Our Bhubaneswar Office
-                </h1>
-                <p className="text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
-                  Reach out for floor plans, project brochures, site visits, or RERA documentation.
-                </p>
-              </div>
-            </div>
-          </section>
+          <PageHeroBanner
+            currentLabel="Contact"
+            eyebrow="Contact Desk"
+            title="Visit Our Bhubaneswar Office"
+            description="Reach out for floor plans, project brochures, site visits, or RERA documentation."
+          />
 
           <EnquirySection />
 
-          <section className="section-pad bg-sand border-t border-line">
-            <div className="container-arch max-w-3xl">
+          <SectionContainer bg="sand" className="border-t border-line" containerClassName="max-w-3xl">
               <div className="text-center space-y-2 mb-10">
                 <div className="eyebrow text-navy-700">Common Questions</div>
                 <h2 className="font-display font-semibold text-navy">
@@ -95,8 +77,7 @@ export default function ContactPage() {
                   );
                 })}
               </div>
-            </div>
-          </section>
+          </SectionContainer>
         </>
       )}
     </Layout>

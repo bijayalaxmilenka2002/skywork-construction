@@ -1,11 +1,11 @@
-import Link from "next/link";
 import Layout from "@/components/layout/Layout";
+import PageHeroBanner from "@/components/ui/PageHeroBanner";
+import SectionContainer from "@/components/ui/SectionContainer";
 import { SITE_URL } from "@/components/seo/SeoHead";
 import ProjectsPortfolioCatalog from "@/components/projects/ProjectsPortfolioCatalog";
 import EnquirySection from "@/components/home/EnquirySection";
 import { PROJECTS } from "@/data/projects";
 import { PAGE_BREADCRUMBS } from "@/data/navigation";
-import { ChevronRight } from "lucide-react";
 
 export default function ProjectsPage() {
   const itemListSchema = {
@@ -31,36 +31,16 @@ export default function ProjectsPage() {
     >
       {({ onOpenEnquiry }) => (
         <>
-          <section className="relative pt-28 pb-16 sm:pt-36 sm:pb-20 bg-navy text-white">
-            <div className="container-arch space-y-5">
-              <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-white/70">
-                <Link href="/" className="hover:text-gold transition-colors">
-                  Home
-                </Link>
-                <ChevronRight className="w-3.5 h-3.5" />
-                <span className="text-gold font-semibold">Projects</span>
-              </nav>
+          <PageHeroBanner
+            currentLabel="Projects"
+            eyebrow="Portfolio"
+            title="Residential & Plotting Portfolio"
+            description="Review full specifications, floor layouts, and plot sizes for Skywork Gravity in Gohira Chak and Skywork Nilakantha in Nilakantheswar."
+          />
 
-              <div className="max-w-3xl space-y-3">
-                <div className="eyebrow text-gold flex items-center gap-3">
-                  <span className="w-7 h-[1.5px] bg-gold" />
-                  <span>Portfolio</span>
-                </div>
-                <h1 className="font-display font-semibold text-white">
-                  Residential &amp; Plotting Portfolio
-                </h1>
-                <p className="text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
-                  Review full specifications, floor layouts, and plot sizes for Skywork Gravity in Gohira Chak and Skywork Nilakantha in Nilakantheswar.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <section className="section-pad bg-sand min-h-[60vh]">
-            <div className="container-arch">
-              <ProjectsPortfolioCatalog onOpenEnquiry={onOpenEnquiry} showHeader={false} />
-            </div>
-          </section>
+          <SectionContainer bg="sand" className="min-h-[60vh]">
+            <ProjectsPortfolioCatalog onOpenEnquiry={onOpenEnquiry} showHeader={false} />
+          </SectionContainer>
 
           <EnquirySection />
         </>

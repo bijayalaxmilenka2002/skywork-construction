@@ -1,18 +1,15 @@
 import { WHY_SKY_WORK } from "@/data/services";
+import SectionContainer from "@/components/ui/SectionContainer";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 export default function WhySkyWorkSection() {
   return (
-    <section className="section-pad bg-white border-y border-line">
-      <div className="container-arch">
-        <div className="max-w-2xl space-y-3 mb-12">
-          <div className="eyebrow text-navy-700 flex items-center gap-3">
-            <span className="w-7 h-[1.5px] bg-gold" />
-            <span>Why Sky Work</span>
-          </div>
-          <h2 className="font-display font-semibold text-navy">
-            Clear Pricing, Prime Access &amp; Direct Support
-          </h2>
-        </div>
+    <SectionContainer bg="white" className="border-y border-line">
+      <SectionHeader
+        eyebrow="Why Sky Work"
+        title="Clear Pricing, Prime Access & Direct Support"
+        className="max-w-2xl mb-12"
+      />
 
         {/* 4 Clean Specification Tiles Without Decorative Icons */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -31,7 +28,6 @@ export default function WhySkyWorkSection() {
             </div>
           ))}
         </div>
-      </div>
-    </section>
+    </SectionContainer>
   );
 }

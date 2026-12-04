@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/router";
 import Layout from "@/components/layout/Layout";
+import PageHeroBanner from "@/components/ui/PageHeroBanner";
+import SectionContainer from "@/components/ui/SectionContainer";
 import BlogCard from "@/components/blog/BlogCard";
 import EnquirySection from "@/components/home/EnquirySection";
 import { BLOG_CATEGORIES, BLOG_POSTS, filterBlogPostsByCategory } from "@/data/blogData";
 import { PAGE_BREADCRUMBS } from "@/data/navigation";
-import { ChevronRight } from "lucide-react";
 
 export default function BlogIndexPage() {
   const router = useRouter();
@@ -46,33 +46,14 @@ export default function BlogIndexPage() {
     >
       {() => (
         <>
-          <section className="relative pt-28 pb-16 sm:pt-36 sm:pb-20 bg-navy text-white">
-            <div className="container-arch space-y-5">
-              <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-white/70">
-                <Link href="/" className="hover:text-gold transition-colors">
-                  Home
-                </Link>
-                <ChevronRight className="w-3.5 h-3.5" />
-                <span className="text-gold font-semibold">Blog</span>
-              </nav>
+          <PageHeroBanner
+            currentLabel="Blog"
+            eyebrow="Our Blog & Insights"
+            title="Insights, Ideas & Updates."
+            description="Explore expert insights, home-buying guides, architectural ideas, construction tips and real estate updates to make informed decisions about your future home."
+          />
 
-              <div className="max-w-3xl space-y-3">
-                <div className="eyebrow text-gold flex items-center gap-3">
-                  <span className="w-7 h-[1.5px] bg-gold" />
-                  <span>Our Blog &amp; Insights</span>
-                </div>
-                <h1 className="font-display font-semibold text-white">
-                  Insights, Ideas &amp; Updates.
-                </h1>
-                <p className="text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
-                  Explore expert insights, home-buying guides, architectural ideas, construction tips and real estate updates to make informed decisions about your future home.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <section className="section-pad bg-sand min-h-[60vh]">
-            <div className="container-arch space-y-10">
+          <SectionContainer bg="sand" className="min-h-[60vh]" containerClassName="space-y-10">
               {/* Filter Bar */}
               <div
                 role="tablist"
@@ -123,8 +104,7 @@ export default function BlogIndexPage() {
                   ))}
                 </div>
               )}
-            </div>
-          </section>
+          </SectionContainer>
 
           <EnquirySection />
         </>
