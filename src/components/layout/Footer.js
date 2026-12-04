@@ -146,7 +146,7 @@ export default function Footer() {
         {/* Bottom Copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/70">
           <div>© 2026 Sky Work Construction. All rights reserved.</div>
-          <div>Rasulgarh, Bhubaneswar, Odisha</div>
+          <div>N1/102, IRC Village, Bhubaneswar - 751015, Odisha</div>
         </div>
       </div>
     </footer>

@@ -44,7 +44,7 @@ export default function ContactPage() {
 
   return (
     <Layout
-      title="Contact Us – Rasulgarh, Bhubaneswar Office"
+      title="Contact Us – IRC Village, Bhubaneswar Office"
       description={`Contact Sky Work Construction at ${COMPANY_INFO.address}. Call ${COMPANY_INFO.phone} or email ${COMPANY_INFO.email}.`}
       breadcrumbs={breadcrumbs}
       structuredData={faqSchema}

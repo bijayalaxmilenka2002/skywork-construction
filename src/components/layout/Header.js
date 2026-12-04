@@ -365,7 +365,7 @@ export default function Header({ onOpenEnquiry, transparentOverHero = false }) {
             </div>
 
             <div className="pt-6 border-t border-line text-xs text-muted space-y-2">
-              <div className="font-semibold text-navy">Rasulgarh Office</div>
+              <div className="font-semibold text-navy">IRC Village Office</div>
               <p>{COMPANY_INFO.address}</p>
               <a
                 href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`}

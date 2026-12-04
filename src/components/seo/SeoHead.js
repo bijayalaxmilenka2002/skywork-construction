@@ -39,16 +39,16 @@ export default function SeoHead({
     email: COMPANY_INFO.email,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Plot No-1220, Satya Vihar, Rasulgarh",
+      streetAddress: "N1/102, IRC Village",
       addressLocality: "Bhubaneswar",
       addressRegion: "Odisha",
-      postalCode: "751010",
+      postalCode: "751015",
       addressCountry: "IN",
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 20.29486,
-      longitude: 85.86178,
+      latitude: 20.2958,
+      longitude: 85.8122,
     },
     openingHoursSpecification: [
       {
@@ -97,8 +97,8 @@ export default function SeoHead({
       <meta name="author" content={COMPANY_INFO.name} />
       <meta name="geo.region" content="IN-OR" />
       <meta name="geo.placename" content="Bhubaneswar, Odisha" />
-      <meta name="geo.position" content="20.29486;85.86178" />
-      <meta name="ICBM" content="20.29486, 85.86178" />
+      <meta name="geo.position" content="20.2958;85.8122" />
+      <meta name="ICBM" content="20.2958, 85.8122" />
       <meta
         name="robots"
         content={

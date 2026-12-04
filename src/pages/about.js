@@ -72,7 +72,7 @@ export default function AboutPage() {
                     Thoughtful Living Without Surprises
                   </h2>
                   <p className="text-sm sm:text-base text-muted leading-relaxed">
-                    Based at Satya Vihar, Rasulgarh in Bhubaneswar, we pair modern residential architecture with Vastu alignment, transparent pricing schedules, and dedicated handover support.
+                    Based at N1/102, IRC Village in Bhubaneswar, we pair modern residential architecture with Vastu alignment, transparent pricing schedules, and dedicated handover support.
                   </p>
 
                   <div className="flex flex-col sm:flex-row gap-3 pt-2">

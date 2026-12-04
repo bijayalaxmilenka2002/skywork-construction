@@ -20,8 +20,8 @@ export const COMPANY_INFO = {
     "Vastu-compliant duplex & plotted layouts built for natural daylight",
     "Dedicated personal assistance from site visit to key handover",
   ],
-  address: "Plot No-1220, Satya Vihar, Rasulgarh, Bhubaneswar - 751010, Odisha",
-  officeLocation: "Satya Vihar, Rasulgarh, Bhubaneswar",
+  address: "N1/102, IRC Village, Bhubaneswar - 751015, Odisha",
+  officeLocation: "N1/102, IRC Village, Bhubaneswar",
   // Single verified phone number used consistently across the entire website
   phone: "+91 99388 05566",
   phonePlaceholderNote: "[SINGLE VERIFIED NUMBER]",

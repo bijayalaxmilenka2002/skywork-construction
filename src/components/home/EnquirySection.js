@@ -8,7 +8,6 @@ import {
   MessageSquare,
   AlertCircle,
   Building2,
-  Hospital,
   Navigation,
   Clock,
 } from "lucide-react";
@@ -82,9 +81,9 @@ export default function EnquirySection() {
   };
 
   const officeMapsUrl =
-    "https://www.google.com/maps/search/?api=1&query=Plot+No-1220+Satya+Vihar+Rasulgarh+Bhubaneswar+751010+Odisha";
+    "https://www.google.com/maps/search/?api=1&query=N1%2F102+IRC+Village+Bhubaneswar+751015+Odisha";
   const officeMapEmbedUrl =
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14969.570182602717!2d85.86178!3d20.29486!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a19098bc29731ad%3A0xb3fc7a3d3c8c5192!2sRasulgarh%2C%20Bhubaneswar%2C%20Odisha!5e0!1sen!2sin!4v1700000000000!5m2!1sen!2sin";
+    "https://maps.google.com/maps?q=N1%2F102%2C+IRC+Village%2C+Bhubaneswar+751015+Odisha&t=&z=15&ie=UTF8&iwloc=&output=embed";
 
   return (
     <section id="contact" className="section-pad bg-sand-alt border-t border-line">
@@ -120,7 +119,7 @@ export default function EnquirySection() {
                   Direct Office &amp; Site Visits
                 </p>
                 <p className="text-[11px] text-muted truncate">
-                  Satya Vihar, Rasulgarh • Mon–Sun Guided Tours
+                  N1/102, IRC Village • Mon–Sun Guided Tours
                 </p>
               </div>
             </div>
@@ -376,19 +375,19 @@ export default function EnquirySection() {
           eyebrow="Registered Office"
           title="Office Location"
           addressLines={[
-            "Plot No-1220, Satya Vihar",
-            "Rasulgarh, Bhubaneswar - 751010",
+            "N1/102, IRC Village",
+            "Bhubaneswar - 751015, Odisha",
           ]}
           googleMapsUrl={officeMapsUrl}
           mapEmbedUrl={officeMapEmbedUrl}
-          mapTitle="Sky Work Construction Rasulgarh Office Map"
+          mapTitle="Sky Work Construction IRC Village Office Map"
           highwayLabel="NH-16"
-          centerPin={{ name: "Sky Work Office", sub: "Satya Vihar, Rasulgarh" }}
+          centerPin={{ name: "Sky Work Office", sub: "N1/102, IRC Village" }}
           centerIcon={Building2}
           landmarks={[
-            { icon: Navigation, name: "Vani Vihar", detail: "NH-16 Corridor" },
-            { icon: Hospital, name: "Hi-Tech Medical", detail: "Satya Vihar" },
-            { icon: MapPin, name: "Rasulgarh Square", detail: "NH-16 & NH-316" },
+            { icon: Navigation, name: "Jayadev Vihar Square", detail: "NH-16 Corridor" },
+            { icon: Building2, name: "IRC Village", detail: "Nayapalli Zone" },
+            { icon: MapPin, name: "CRP Square", detail: "NH-16 Junction" },
           ]}
         />
       </div>
