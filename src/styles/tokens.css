@@ -43,7 +43,7 @@
   --space-9: 128px;
 
   /* Layout & Surfaces */
-  --container-max: 1640px;
+  --container-max: 1920px;
   --section-pad-y: clamp(48px, 5vw, 80px);
   --radius-card: 8px;
   --radius-pill: 999px;
