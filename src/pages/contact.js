@@ -40,15 +40,22 @@ export default function ContactPage() {
 
           <EnquirySection />
 
-          <SectionContainer bg="sand" className="border-t border-line" containerClassName="max-w-3xl">
-              <div className="text-center space-y-2 mb-10">
-                <div className="eyebrow text-navy-700">Common Questions</div>
+          <SectionContainer bg="sand" className="border-t border-line">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+              <div className="lg:col-span-5 space-y-4">
+                <div className="eyebrow text-navy-700 flex items-center gap-3">
+                  <span className="w-7 h-[1.5px] bg-gold" />
+                  <span>Common Questions</span>
+                </div>
                 <h2 className="font-display font-semibold text-navy">
                   Frequently Asked Questions
                 </h2>
+                <p className="text-sm sm:text-base text-muted leading-relaxed">
+                  Answers to common questions about site visits, Vastu orientation, financing coordination, and our IRC Village office in Bhubaneswar.
+                </p>
               </div>
 
-              <div className="divide-y divide-line border border-line rounded-card bg-white overflow-hidden shadow-soft">
+              <div className="lg:col-span-7 divide-y divide-line border border-line rounded-card bg-white overflow-hidden shadow-soft">
                 {CONTACT_FAQS.map((faq, idx) => {
                   const isOpen = openFaq === idx;
                   return (
@@ -77,6 +84,7 @@ export default function ContactPage() {
                   );
                 })}
               </div>
+            </div>
           </SectionContainer>
         </>
       )}

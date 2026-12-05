@@ -63,7 +63,7 @@ export default function Hero() {
 
       <HeroSlideshow activeSlide={activeSlide} />
 
-      <div className="max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10 w-full mt-auto pt-28 sm:pt-36 lg:pb-6">
+      <div className="container-arch relative z-10 w-full mt-auto pt-28 sm:pt-36 lg:pb-6">
         <div className="max-w-lg xl:max-w-xl">
           <h1
             data-hero-headline
@@ -100,7 +100,7 @@ export default function Hero() {
         <HeroFeaturedCard {...cardProps} />
       </div>
 
-      <div className="relative z-10 max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-10 flex justify-center mt-5">
+      <div className="relative z-10 container-arch flex justify-center mt-5">
         <div className="flex items-center gap-2" role="tablist" aria-label="Hero slide indicators">
           {HERO_SLIDES.map((s, idx) => {
             const isActive = idx === activeSlide;

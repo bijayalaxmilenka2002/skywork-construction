@@ -63,7 +63,7 @@ export default function Navbar({ onOpenEnquiry, transparentOverHero = false }) {
             : "bg-navy border-b border-white/10 py-3 shadow-soft"
         }`}
       >
-        <div className="max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">
+        <div className="container-arch flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 shrink-0">
             <Link href="/" className="flex items-center gap-3 group shrink-0">
               <div

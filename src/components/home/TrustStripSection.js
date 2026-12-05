@@ -11,7 +11,7 @@ export default function TrustStripSection() {
       aria-label="Verified project specifications and legal compliance"
       className="relative z-20 pt-6 pb-8 bg-sand"
     >
-      <div className="max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="container-arch">
         <div className="bg-white rounded-[12px] border border-line shadow-soft overflow-hidden">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-line">
             {TRUST_STRIP_STATS.map((item, idx) => (

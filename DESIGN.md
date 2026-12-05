@@ -36,8 +36,8 @@
 
 ## 3. Surfaces, Spacing & Layout
 
-- **Grid & Container**: 12-column responsive layout, `1200px` max container width (`1420px` full-bleed header/hero rails), `clamp(16px, 3vw, 24px)` horizontal gutter.
-- **Section Spacing**: `clamp(56px, 6vw, 96px)` vertical section padding (`8px` base spacing scale).
+- **Grid & Container**: 12-column responsive layout, unified `1640px` max container width (`container-arch`) across header, hero, body sections, and footer, with `clamp(16px, 2vw, 32px)` horizontal gutter.
+- **Section Spacing**: `clamp(48px, 5vw, 80px)` vertical section padding (`8px` base spacing scale).
 - **Radius & Elevation**: `8px`–`12px` card radius, `999px` pill buttons, single soft elevation shadow (`0 8px 24px rgba(15, 42, 67, 0.08)`).
 
 ---
