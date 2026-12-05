@@ -91,7 +91,7 @@ export default function Navbar({ onOpenEnquiry, transparentOverHero = false }) {
             <span aria-hidden="true" className="hidden xl:inline-block h-7 w-px bg-white/20 ml-2" />
           </div>
 
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-7">
+          <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-4 2xl:gap-6">
             {NAV_LINKS.map((link) => {
               const isActive =
                 link.href === "/" ? router.pathname === "/" : router.pathname.startsWith(link.href);
@@ -108,7 +108,7 @@ export default function Navbar({ onOpenEnquiry, transparentOverHero = false }) {
                     <div className="flex items-center gap-1">
                       <Link
                         href={link.href}
-                        className={`relative py-1.5 text-sm font-medium tracking-wide transition-colors duration-300 ${
+                        className={`relative py-1.5 text-[13px] 2xl:text-sm font-medium tracking-wide whitespace-nowrap transition-colors duration-300 ${
                           isActive ? "text-gold" : "text-white/90 hover:text-gold"
                         }`}
                       >
@@ -144,7 +144,7 @@ export default function Navbar({ onOpenEnquiry, transparentOverHero = false }) {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative py-1.5 text-sm font-medium tracking-wide transition-colors duration-300 ${
+                  className={`relative py-1.5 text-[13px] 2xl:text-sm font-medium tracking-wide whitespace-nowrap transition-colors duration-300 ${
                     isActive ? "text-gold" : "text-white/90 hover:text-gold"
                   }`}
                 >
@@ -159,20 +159,20 @@ export default function Navbar({ onOpenEnquiry, transparentOverHero = false }) {
             })}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-4 shrink-0">
+          <div className="hidden xl:flex items-center gap-3 2xl:gap-4 shrink-0">
             <a
               href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`}
               onClick={() => trackEvent("call_click", { location: "header" })}
-              className="text-xs sm:text-sm font-medium text-white/90 hover:text-gold transition-colors inline-flex items-center gap-2"
+              className="hidden 2xl:inline-flex text-sm font-medium text-white/90 hover:text-gold transition-colors items-center gap-2 whitespace-nowrap"
             >
               <Phone className="w-3.5 h-3.5 text-gold" />
               <span>{COMPANY_INFO.phone}</span>
             </a>
-            <span aria-hidden="true" className="h-5 w-px bg-white/20" />
+            <span aria-hidden="true" className="hidden 2xl:inline-block h-5 w-px bg-white/20" />
             <ActionButton
               onClick={() => onOpenEnquiry()}
               size="sm"
-              className="tracking-wide"
+              className="tracking-wide whitespace-nowrap"
             >
               <Calendar className="w-3.5 h-3.5" />
               <span>Book Site Visit</span>
@@ -180,7 +180,7 @@ export default function Navbar({ onOpenEnquiry, transparentOverHero = false }) {
             </ActionButton>
           </div>
 
-          <div className="lg:hidden flex items-center gap-2">
+          <div className="xl:hidden flex items-center gap-2">
             <button
               type="button"
               onClick={() => onOpenEnquiry()}

@@ -63,8 +63,8 @@ export default function Hero() {
 
       <HeroSlideshow activeSlide={activeSlide} />
 
-      <div className="container-arch relative z-10 w-full mt-auto pt-28 sm:pt-36 lg:pb-6">
-        <div className="max-w-lg xl:max-w-xl">
+      <div className="container-arch relative z-10 w-full mt-auto pt-28 sm:pt-36 lg:pb-6 flex flex-col xl:flex-row xl:items-end justify-between gap-6">
+        <div className="max-w-lg xl:max-w-md 2xl:max-w-xl">
           <h1
             data-hero-headline
             className="font-display font-semibold tracking-tight text-white leading-[1.08] drop-shadow-[0_4px_20px_rgba(9,27,44,0.55)]"
@@ -91,13 +91,9 @@ export default function Hero() {
           </h1>
         </div>
 
-        <div className="mt-6 lg:hidden max-w-md">
-          <HeroFeaturedCard {...cardProps} extraClass="rounded-card" />
+        <div data-hero-fade className="w-full max-w-md xl:w-[370px] 2xl:w-[420px] shrink-0">
+          <HeroFeaturedCard {...cardProps} />
         </div>
-      </div>
-
-      <div data-hero-fade className="hidden lg:block absolute right-5 bottom-5 z-20 w-[390px] xl:w-[440px]">
-        <HeroFeaturedCard {...cardProps} />
       </div>
 
       <div className="relative z-10 container-arch flex justify-center mt-5">

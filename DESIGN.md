@@ -36,7 +36,7 @@
 
 ## 3. Surfaces, Spacing & Layout
 
-- **Grid & Container**: 12-column responsive layout using unified `.container-arch` (`80%` width on desktop `>=1024px` keeping crisp `10%` left and `10%` right outer margins up to `1920px`, with `clamp(16px, 5vw, 32px)` mobile/tablet horizontal gutter) across header, hero, body sections, and footer.
+- **Grid & Container**: 12-column responsive layout using unified `.container-arch` (`60%` width on desktop `>=1024px` keeping exact `20%` left and `20%` right outer margins, with `clamp(16px, 5vw, 32px)` mobile/tablet horizontal gutter) across header, hero, body sections, and footer.
 - **Section Spacing**: `clamp(48px, 5vw, 80px)` vertical section padding (`8px` base spacing scale).
 - **Radius & Elevation**: `8px`–`12px` card radius, `999px` pill buttons, single soft elevation shadow (`0 8px 24px rgba(15, 42, 67, 0.08)`).
 

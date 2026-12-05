@@ -19,7 +19,7 @@ export default function MobileNavDrawer({
       role="dialog"
       aria-modal="true"
       aria-label="Mobile navigation"
-      className="fixed inset-0 z-50 lg:hidden flex justify-end"
+      className="fixed inset-0 z-50 xl:hidden flex justify-end"
     >
       <div onClick={onClose} className="fixed inset-0 bg-navy-900/80" />
 
