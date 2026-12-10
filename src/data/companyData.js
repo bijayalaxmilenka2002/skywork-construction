@@ -24,6 +24,7 @@ export { TESTIMONIALS } from "./testimonials";
 export {
   GALLERY_CATEGORIES,
   RESIDENTIAL_SHOWCASE_PHOTOS,
+  GALLERY_PROJECT_GROUPS,
   GALLERY_ITEMS,
 } from "./gallery";
 export { CONTACT_FAQS, ENQUIRY_INFO_OPTIONS } from "./faqs";

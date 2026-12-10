@@ -59,7 +59,7 @@ export default function Home() {
           <BlogSection />
 
           {/* Architectural Gallery */}
-          <GallerySection />
+          <GallerySection onOpenEnquiry={onOpenEnquiry} />
 
           {/* Testimonials */}
           <TestimonialsSection />
