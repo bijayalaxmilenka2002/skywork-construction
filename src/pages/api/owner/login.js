@@ -28,14 +28,12 @@ export default async function handler(req, res) {
   const { userOk, passOk } = checkOwnerCredentials(effectiveUser, password);
   if (!userOk) {
     return res.status(401).json({
-      error:
-        "Owner Username does not match OWNER_PORTAL_USERNAME in Vercel (remember to Redeploy after editing Environment Variables).",
+      error: "Invalid Owner Username. Please check the username and try again.",
     });
   }
   if (!passOk) {
     return res.status(401).json({
-      error:
-        "Incorrect Owner Password for OWNER_PORTAL_PASSWORD in Vercel (remember to Redeploy after editing Environment Variables).",
+      error: "Incorrect Owner Password. Please check the password and try again.",
     });
   }
 

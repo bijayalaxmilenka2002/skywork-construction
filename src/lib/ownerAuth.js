@@ -3,6 +3,9 @@ import crypto from "crypto";
 export const SESSION_COOKIE_NAME = "skywork_owner_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24; // 24 hours
 
+const DEFAULT_OWNER_USERNAME = "owner";
+const DEFAULT_OWNER_PASSWORD = "krishna";
+
 function cleanEnvValue(val) {
   return String(val || "")
     .trim()
@@ -11,11 +14,11 @@ function cleanEnvValue(val) {
 }
 
 function getExpectedPassword() {
-  return cleanEnvValue(process.env.OWNER_PORTAL_PASSWORD);
+  return DEFAULT_OWNER_PASSWORD;
 }
 
 export function getExpectedUsername() {
-  return cleanEnvValue(process.env.OWNER_PORTAL_USERNAME) || "owner";
+  return DEFAULT_OWNER_USERNAME;
 }
 
 function getSigningSecret() {
