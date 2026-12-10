@@ -3,18 +3,24 @@ import crypto from "crypto";
 export const SESSION_COOKIE_NAME = "skywork_owner_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24; // 24 hours
 
+function cleanEnvValue(val) {
+  return String(val || "")
+    .trim()
+    .replace(/^["'](.*)["']$/, "$1")
+    .trim();
+}
+
 function getExpectedPassword() {
-  return String(process.env.OWNER_PORTAL_PASSWORD || "").trim();
+  return cleanEnvValue(process.env.OWNER_PORTAL_PASSWORD);
 }
 
 export function getExpectedUsername() {
-  return String(process.env.OWNER_PORTAL_USERNAME || "owner").trim() || "owner";
+  return cleanEnvValue(process.env.OWNER_PORTAL_USERNAME) || "owner";
 }
 
 function getSigningSecret() {
-  if (process.env.OWNER_SESSION_SECRET) {
-    return process.env.OWNER_SESSION_SECRET;
-  }
+  const custom = cleanEnvValue(process.env.OWNER_SESSION_SECRET);
+  if (custom) return custom;
   const pass = getExpectedPassword();
   return pass
     ? crypto.createHash("sha256").update(`skywork-owner:${pass}`).digest("hex")
@@ -26,16 +32,22 @@ export function isOwnerAuthConfigured() {
 }
 
 export function verifyOwnerCredentials(username, password) {
+  const { userOk, passOk } = checkOwnerCredentials(username, password);
+  return userOk && passOk;
+}
+
+export function checkOwnerCredentials(username, password) {
   const expectedPass = getExpectedPassword();
   const expectedUser = getExpectedUsername();
-  if (!expectedPass || !password) return false;
+  if (!expectedPass || !password) return { userOk: false, passOk: false };
 
+  const cleanInputPass = cleanEnvValue(password);
   const userOk = safeEqualString(
-    String(username || expectedUser).trim().toLowerCase(),
+    cleanEnvValue(username || expectedUser).toLowerCase(),
     expectedUser.toLowerCase()
   );
-  const passOk = safeEqualString(String(password).trim(), expectedPass);
-  return userOk && passOk;
+  const passOk = safeEqualString(cleanInputPass, expectedPass);
+  return { userOk, passOk };
 }
 
 function safeEqualString(a, b) {
