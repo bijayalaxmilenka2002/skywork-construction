@@ -1,0 +1,147 @@
+import fs from "fs/promises";
+import path from "path";
+import { BLOG_POSTS } from "@/data/blogData";
+import { GALLERY_PROJECT_GROUPS } from "@/data/gallery";
+
+const STORE_KEYS = {
+  enquiries: "skywork:portal:enquiries",
+  blog: "skywork:portal:blog_posts",
+  gallery: "skywork:portal:gallery_groups",
+};
+
+const LOCAL_FILE = path.join(process.cwd(), "data", "portal-store.json");
+const TMP_FILE = path.join("/tmp", "skywork-portal-store.json");
+
+function getKvConfig() {
+  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";
+  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
+  return url && token ? { url: url.replace(/\/$/, ""), token } : null;
+}
+
+export async function getStorageMode() {
+  if (getKvConfig()) return "cloud-kv";
+  if (process.env.VERCEL) return "ephemeral-tmp";
+  return "local-file";
+}
+
+async function kvGet(key) {
+  const cfg = getKvConfig();
+  if (!cfg) return undefined;
+  const res = await fetch(`${cfg.url}/get/${encodeURIComponent(key)}`, {
+    headers: { Authorization: `Bearer ${cfg.token}` },
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`KV read failed (${res.status})`);
+  const json = await res.json();
+  if (json.result === null || json.result === undefined) return null;
+  return typeof json.result === "string" ? JSON.parse(json.result) : json.result;
+}
+
+async function kvSet(key, value) {
+  const cfg = getKvConfig();
+  if (!cfg) return;
+  const res = await fetch(`${cfg.url}/set/${encodeURIComponent(key)}`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${cfg.token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(JSON.stringify(value)),
+  });
+  if (!res.ok) throw new Error(`KV write failed (${res.status})`);
+}
+
+async function readLocalStore() {
+  for (const target of [LOCAL_FILE, TMP_FILE]) {
+    try {
+      const raw = await fs.readFile(target, "utf8");
+      return JSON.parse(raw);
+    } catch {
+      // try next store location
+    }
+  }
+  return {};
+}
+
+async function writeLocalStore(data) {
+  const payload = JSON.stringify(data, null, 2);
+  try {
+    await fs.mkdir(path.dirname(LOCAL_FILE), { recursive: true });
+    await fs.writeFile(LOCAL_FILE, payload, "utf8");
+  } catch {
+    await fs.writeFile(TMP_FILE, payload, "utf8");
+  }
+}
+
+async function readCollection(name, fallback) {
+  const kvKey = STORE_KEYS[name];
+  if (getKvConfig()) {
+    const val = await kvGet(kvKey);
+    return Array.isArray(val) ? val : fallback();
+  }
+  const db = await readLocalStore();
+  return Array.isArray(db[name]) ? db[name] : fallback();
+}
+
+async function writeCollection(name, items) {
+  if (getKvConfig()) {
+    await kvSet(STORE_KEYS[name], items);
+    return items;
+  }
+  const db = await readLocalStore();
+  db[name] = items;
+  await writeLocalStore(db);
+  return items;
+}
+
+export async function getEnquiries() {
+  return readCollection("enquiries", () => []);
+}
+
+export async function addEnquiry(entry) {
+  const list = await getEnquiries();
+  const next = [entry, ...list];
+  await writeCollection("enquiries", next);
+  return entry;
+}
+
+export async function updateEnquiry(id, patch) {
+  const list = await getEnquiries();
+  let updatedItem = null;
+  const next = list.map((item) => {
+    if (item.id !== id) return item;
+    updatedItem = {
+      ...item,
+      ...patch,
+      updatedAt: new Date().toISOString(),
+    };
+    return updatedItem;
+  });
+  if (!updatedItem) return null;
+  await writeCollection("enquiries", next);
+  return updatedItem;
+}
+
+export async function deleteEnquiry(id) {
+  const list = await getEnquiries();
+  const next = list.filter((item) => item.id !== id);
+  if (next.length === list.length) return false;
+  await writeCollection("enquiries", next);
+  return true;
+}
+
+export async function getBlogPosts() {
+  return readCollection("blog", () => BLOG_POSTS);
+}
+
+export async function saveBlogPosts(posts) {
+  return writeCollection("blog", posts);
+}
+
+export async function getGalleryGroups() {
+  return readCollection("gallery", () => GALLERY_PROJECT_GROUPS);
+}
+
+export async function saveGalleryGroups(groups) {
+  return writeCollection("gallery", groups);
+}

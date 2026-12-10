@@ -6,11 +6,13 @@ import SectionContainer from "@/components/ui/SectionContainer";
 import BlogCard from "@/components/blog/BlogCard";
 import EnquirySection from "@/components/home/EnquirySection";
 import { BLOG_CATEGORIES, BLOG_POSTS, filterBlogPostsByCategory } from "@/data/blogData";
+import { useLiveBlogPosts } from "@/utils/useLiveCatalog";
 import { PAGE_BREADCRUMBS } from "@/data/navigation";
 
 export default function BlogIndexPage() {
   const router = useRouter();
   const [activeCategory, setActiveCategory] = useState("All Blogs");
+  const livePosts = useLiveBlogPosts(BLOG_POSTS);
 
   useEffect(() => {
     const qCat = typeof router.query?.category === "string" ? router.query.category : "";
@@ -19,7 +21,7 @@ export default function BlogIndexPage() {
     }
   }, [router.query?.category]);
 
-  const filteredPosts = filterBlogPostsByCategory(activeCategory);
+  const filteredPosts = filterBlogPostsByCategory(activeCategory, livePosts);
 
   const blogSchema = {
     "@context": "https://schema.org",
@@ -27,7 +29,7 @@ export default function BlogIndexPage() {
     name: "Sky Work Construction – Blog & Insights",
     description:
       "Home-buying guides, architectural design ideas, construction stage insights, and Bhubaneswar real estate perspectives.",
-    blogPost: BLOG_POSTS.map((post) => ({
+    blogPost: livePosts.map((post) => ({
       "@type": "BlogPosting",
       headline: post.title,
       description: post.excerpt,

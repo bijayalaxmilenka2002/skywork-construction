@@ -271,11 +271,12 @@ export const BLOG_POSTS = [
 /**
  * Filter blog articles by selected category or topic tag.
  * @param {string} category
+ * @param {BlogPost[]} [list]
  * @returns {BlogPost[]}
  */
-export function filterBlogPostsByCategory(category) {
-  if (!category || category === "All Blogs") return BLOG_POSTS;
-  return BLOG_POSTS.filter(
+export function filterBlogPostsByCategory(category, list = BLOG_POSTS) {
+  if (!category || category === "All Blogs") return list;
+  return list.filter(
     (post) => post.category === category || (post.topics && post.topics.includes(category))
   );
 }

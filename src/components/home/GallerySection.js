@@ -1,7 +1,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Building2, Map as MapIcon } from "lucide-react";
-import { GALLERY_ITEMS, GALLERY_PROJECT_GROUPS } from "@/data/gallery";
+import { GALLERY_PROJECT_GROUPS } from "@/data/gallery";
+import { useLiveGalleryGroups } from "@/utils/useLiveCatalog";
 import SectionContainer from "@/components/ui/SectionContainer";
 import SectionHeader from "@/components/ui/SectionHeader";
 import LightboxModal from "@/components/ui/LightboxModal";
@@ -14,14 +15,16 @@ export default function GallerySection({ onOpenEnquiry }) {
   const [activeProject, setActiveProject] = useState("skywork-gravity");
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const liveGroups = useLiveGalleryGroups(GALLERY_PROJECT_GROUPS);
+  const liveItems = liveGroups.flatMap((g) => g.sections.flatMap((s) => s.items));
 
   const visibleGroups =
     activeProject === "all"
-      ? GALLERY_PROJECT_GROUPS
-      : GALLERY_PROJECT_GROUPS.filter((g) => g.slug === activeProject);
+      ? liveGroups
+      : liveGroups.filter((g) => g.slug === activeProject);
 
   const handleOpenImage = (selectedItem) => {
-    const idx = GALLERY_ITEMS.findIndex((item) => item.id === selectedItem.id);
+    const idx = liveItems.findIndex((item) => item.id === selectedItem.id);
     setActiveIndex(idx >= 0 ? idx : 0);
     setLightboxOpen(true);
   };
@@ -51,7 +54,7 @@ export default function GallerySection({ onOpenEnquiry }) {
         role="tablist"
         aria-label="Filter homepage gallery by project"
       >
-        {GALLERY_PROJECT_GROUPS.map((group) => {
+        {liveGroups.map((group) => {
           const isSelected = activeProject === group.slug;
           const count = group.sections.reduce((sum, s) => sum + s.items.length, 0);
           const Icon = group.division === "Plotting" ? MapIcon : Building2;
@@ -94,7 +97,7 @@ export default function GallerySection({ onOpenEnquiry }) {
               : "bg-sand text-ink border border-line hover:border-navy"
           }`}
         >
-          Both Projects ({GALLERY_ITEMS.length})
+          Both Projects ({liveItems.length})
         </button>
       </div>
 
@@ -118,7 +121,7 @@ export default function GallerySection({ onOpenEnquiry }) {
 
       <LightboxModal
         isOpen={lightboxOpen}
-        images={GALLERY_ITEMS}
+        images={liveItems}
         currentIndex={activeIndex}
         onClose={() => setLightboxOpen(false)}
         onIndexChange={setActiveIndex}

@@ -6,21 +6,24 @@ import SectionContainer from "@/components/ui/SectionContainer";
 import LightboxModal from "@/components/ui/LightboxModal";
 import EnquirySection from "@/components/home/EnquirySection";
 import ProjectGalleryGroup from "@/sections/gallery/ProjectGalleryGroup";
-import { GALLERY_ITEMS, GALLERY_PROJECT_GROUPS } from "@/data/gallery";
+import { GALLERY_PROJECT_GROUPS } from "@/data/gallery";
+import { useLiveGalleryGroups } from "@/utils/useLiveCatalog";
 import { PAGE_BREADCRUMBS } from "@/data/navigation";
 
 export default function GalleryPage() {
   const [activeProject, setActiveProject] = useState("all");
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const liveGroups = useLiveGalleryGroups(GALLERY_PROJECT_GROUPS);
+  const liveItems = liveGroups.flatMap((g) => g.sections.flatMap((s) => s.items));
 
   const visibleGroups =
     activeProject === "all"
-      ? GALLERY_PROJECT_GROUPS
-      : GALLERY_PROJECT_GROUPS.filter((g) => g.slug === activeProject);
+      ? liveGroups
+      : liveGroups.filter((g) => g.slug === activeProject);
 
   const handleOpenImage = (selectedItem) => {
-    const idx = GALLERY_ITEMS.findIndex((item) => item.id === selectedItem.id);
+    const idx = liveItems.findIndex((item) => item.id === selectedItem.id);
     setActiveImageIndex(idx >= 0 ? idx : 0);
     setLightboxOpen(true);
   };
@@ -59,10 +62,10 @@ export default function GalleryPage() {
                 }`}
               >
                 <Layers className="w-4 h-4 text-gold" />
-                <span>All Projects ({GALLERY_ITEMS.length})</span>
+                <span>All Projects ({liveItems.length})</span>
               </button>
 
-              {GALLERY_PROJECT_GROUPS.map((group) => {
+              {liveGroups.map((group) => {
                 const isSelected = activeProject === group.slug;
                 const count = group.sections.reduce((sum, s) => sum + s.items.length, 0);
                 const Icon = group.division === "Plotting" ? MapIcon : Building2;
@@ -103,7 +106,7 @@ export default function GalleryPage() {
 
           <LightboxModal
             isOpen={lightboxOpen}
-            images={GALLERY_ITEMS}
+            images={liveItems}
             currentIndex={activeImageIndex}
             onClose={() => setLightboxOpen(false)}
             onIndexChange={setActiveImageIndex}

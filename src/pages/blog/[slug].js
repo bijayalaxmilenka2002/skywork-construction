@@ -1,23 +1,20 @@
 import Layout from "@/components/layout/Layout";
 import EnquirySection from "@/components/home/EnquirySection";
 import { SITE_URL } from "@/components/seo/SeoHead";
-import { BLOG_POSTS } from "@/data/blogData";
+import { getBlogPosts } from "@/lib/portalStore";
 import { COMPANY_INFO } from "@/data/company";
 import { buildBlogBreadcrumbs } from "@/data/navigation";
 import BlogArticleHero from "@/sections/blog/BlogArticleHero";
 import BlogArticleBody from "@/sections/blog/BlogArticleBody";
 import RelatedArticlesSection from "@/sections/blog/RelatedArticlesSection";
 
-export async function getStaticPaths() {
-  const paths = BLOG_POSTS.map((post) => ({
-    params: { slug: post.slug },
-  }));
-  return { paths, fallback: false };
-}
-
-export async function getStaticProps({ params }) {
-  const post = BLOG_POSTS.find((p) => p.slug === params.slug);
-  const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== params.slug).slice(0, 3);
+export async function getServerSideProps({ params }) {
+  const allPosts = await getBlogPosts();
+  const post = allPosts.find((p) => p.slug === params.slug);
+  if (!post) {
+    return { notFound: true };
+  }
+  const relatedPosts = allPosts.filter((p) => p.slug !== params.slug).slice(0, 3);
   return {
     props: {
       post,

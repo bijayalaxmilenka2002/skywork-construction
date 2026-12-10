@@ -15,7 +15,7 @@ export default function ProjectEnquirySidebar({ project, onOpenBrochure }) {
   const [errorMsg, setErrorMsg] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const handleEnquirySubmit = (e) => {
+  const handleEnquirySubmit = async (e) => {
     e.preventDefault();
     setErrorMsg("");
     if (formState.website) return;
@@ -33,11 +33,32 @@ export default function ProjectEnquirySidebar({ project, onOpenBrochure }) {
       return;
     }
 
-    trackEvent("form_submit", {
-      form_name: "project_detail_enquiry",
-      project: project.name,
-    });
-    setSubmitted(true);
+    try {
+      const res = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: formState.name,
+          phone: formState.phone,
+          topic: project.name,
+          query: `Site visit enquiry from ${project.name} page`,
+          source: "project_detail",
+          website: formState.website,
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorMsg(json.error || "Unable to submit request. Please try again.");
+        return;
+      }
+      trackEvent("form_submit", {
+        form_name: "project_detail_enquiry",
+        project: project.name,
+      });
+      setSubmitted(true);
+    } catch {
+      setErrorMsg("Network error submitting request. Please try again.");
+    }
   };
 
   const handleWhatsApp = () => {

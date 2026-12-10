@@ -19,38 +19,39 @@ export default function EnquiryFormCard() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg("");
-
     if (formData.website) return;
 
-    if (!formData.fullName.trim()) {
-      setErrorMsg("Please enter your full name.");
-      return;
-    }
-    if (!validateIndianPhone(formData.phone)) {
-      setErrorMsg("Please enter a valid 10-digit Indian mobile number (+91).");
-      return;
-    }
-    if (!formData.consent) {
-      setErrorMsg("Please accept the contact consent checkbox.");
-      return;
-    }
+    if (!formData.fullName.trim()) return setErrorMsg("Please enter your full name.");
+    if (!validateIndianPhone(formData.phone)) return setErrorMsg("Please enter a valid 10-digit Indian mobile number (+91).");
+    if (!formData.consent) return setErrorMsg("Please accept the contact consent checkbox.");
 
     setLoading(true);
-    trackEvent("form_submit", {
-      form_name: "homepage_enquiry",
-      project: formData.project,
-    });
-
-    setTimeout(() => {
-      setLoading(false);
+    try {
+      const res = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: formData.fullName,
+          phone: formData.phone,
+          topic: formData.project,
+          query: `Callback / Site Visit request for ${formData.project}`,
+          source: "enquiry_section",
+          website: formData.website,
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) return setErrorMsg(json.error || "Unable to submit enquiry. Please try again.");
+      trackEvent("form_submit", { form_name: "homepage_enquiry", project: formData.project });
       setSubmitted(true);
-      if (typeof window !== "undefined") {
-        window.__skyworkEnquirySubmitted = true;
-      }
-    }, 450);
+      if (typeof window !== "undefined") window.__skyworkEnquirySubmitted = true;
+    } catch {
+      setErrorMsg("Network error submitting enquiry. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleWhatsApp = () => {

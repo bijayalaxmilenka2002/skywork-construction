@@ -130,7 +130,12 @@ export default function Footer() {
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/70">
           <div>© 2026 Sky Work Construction. All rights reserved.</div>
-          <div>{COMPANY_INFO.address}</div>
+          <div className="flex flex-wrap items-center gap-4">
+            <span>{COMPANY_INFO.address}</span>
+            <Link href="/owner" className="text-white/55 hover:text-gold transition-colors">
+              Owner Portal
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

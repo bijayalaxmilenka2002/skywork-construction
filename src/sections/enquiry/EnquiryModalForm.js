@@ -51,7 +51,7 @@ export default function EnquiryModalForm({ defaultProject, onClose, onSubmitted 
     if (nextId === "custom" && !queryEdited) setQueryEdited(false);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg("");
     if (formData.website) return;
@@ -62,12 +62,33 @@ export default function EnquiryModalForm({ defaultProject, onClose, onSubmitted 
     if (!formData.consent) return setErrorMsg("Please accept the contact consent checkbox to proceed.");
 
     setIsSubmitting(true);
-    trackEvent("form_submit", { form_name: "site_visit_modal", topic: activeTopic.label });
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const res = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: formData.fullName,
+          phone: formData.phone,
+          topic: activeTopic.label,
+          query: formData.query,
+          source: "enquiry_modal",
+          website: formData.website,
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorMsg(json.error || "Unable to submit enquiry. Please try again.");
+        setIsSubmitting(false);
+        return;
+      }
+      trackEvent("form_submit", { form_name: "site_visit_modal", topic: activeTopic.label });
       setIsSubmitted(true);
       if (onSubmitted) onSubmitted();
-    }, 450);
+    } catch {
+      setErrorMsg("Network error submitting enquiry. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleWhatsApp = () => {

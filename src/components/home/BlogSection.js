@@ -13,7 +13,8 @@ import {
   MapPin,
   Sparkles,
 } from "lucide-react";
-import { BLOG_CATEGORIES, filterBlogPostsByCategory } from "@/data/blogData";
+import { BLOG_CATEGORIES, BLOG_POSTS, filterBlogPostsByCategory } from "@/data/blogData";
+import { useLiveBlogPosts } from "@/utils/useLiveCatalog";
 import BlogCard from "@/components/blog/BlogCard";
 
 const CATEGORY_ICONS = {
@@ -28,8 +29,9 @@ const CATEGORY_ICONS = {
 
 export default function BlogSection() {
   const [activeCategory, setActiveCategory] = useState("All Blogs");
+  const livePosts = useLiveBlogPosts(BLOG_POSTS);
 
-  const filteredPosts = filterBlogPostsByCategory(activeCategory);
+  const filteredPosts = filterBlogPostsByCategory(activeCategory, livePosts);
   const heroPost = filteredPosts[0] || null;
   const secondaryPost = filteredPosts[1] || null;
   const bottomRowPosts = filteredPosts.slice(2, 5);
