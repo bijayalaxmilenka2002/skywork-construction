@@ -1,13 +1,14 @@
-import { ChevronDown } from "lucide-react";
+import { Building2, ChevronDown, Layers, Map as MapIcon } from "lucide-react";
 import { PROJECT_CATEGORY_OPTIONS } from "@/data/projects";
 import SectionHeader from "@/components/ui/SectionHeader";
 
 export default function PortfolioSelectorHeader({
   showHeader,
-  openDropdown,
+  allowAll = true,
+  activeCategory,
   menuOpen,
   menuRef,
-  activeCategoryMeta,
+  activeLabel,
   onToggleMenu,
   onSelectCategory,
 }) {
@@ -17,18 +18,83 @@ export default function PortfolioSelectorHeader({
       className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-line pb-6"
     >
       {showHeader ? (
-        <SectionHeader
-          eyebrow="Portfolio"
-          title="Our 2 Signature Projects"
-          description="Choose between our 16 G+1 duplex villas at Skywork Gravity in Gohira Chak or our 18 residential plots at Skywork Nilakantha in Nilakantheswar."
-          className="max-w-2xl"
-        />
+        <div className="space-y-4 max-w-2xl">
+          <SectionHeader
+            eyebrow="Portfolio"
+            title="Our 2 Signature Projects"
+            description="Select Residential to view Skywork Gravity duplex villas or Plotting to view Skywork Nilakantha plots."
+          />
+          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Select project division">
+            {PROJECT_CATEGORY_OPTIONS.map((opt) => {
+              const selected = activeCategory === opt.id;
+              const Icon = opt.id === "plotting" ? MapIcon : Building2;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => onSelectCategory(opt.id)}
+                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-pill text-xs font-semibold transition-colors ${
+                    selected
+                      ? "bg-navy text-white shadow-soft"
+                      : "bg-white text-ink border border-line hover:border-navy"
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5 text-gold" />
+                  <span>{opt.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
       ) : (
-        <div className="space-y-1">
-          <span className="eyebrow text-navy-700 block">Choose Category</span>
-          <p className="text-sm text-muted">
-            Select Residential (Skywork Gravity) or Plotting (Skywork Nilakantha — Nilakantheswar).
-          </p>
+        <div className="space-y-3">
+          <span className="eyebrow text-navy-700 block">Project Division</span>
+          <div
+            className="flex flex-wrap items-center gap-2"
+            role="tablist"
+            aria-label="Filter projects by category"
+          >
+            {allowAll && (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeCategory === "all"}
+                onClick={() => onSelectCategory("all")}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-pill text-xs font-semibold transition-colors ${
+                  activeCategory === "all"
+                    ? "bg-navy text-white shadow-soft"
+                    : "bg-white text-ink border border-line hover:border-navy"
+                }`}
+              >
+                <Layers className="w-3.5 h-3.5 text-gold" />
+                <span>All Projects (2)</span>
+              </button>
+            )}
+
+            {PROJECT_CATEGORY_OPTIONS.map((opt) => {
+              const selected = activeCategory === opt.id;
+              const Icon = opt.id === "plotting" ? MapIcon : Building2;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => onSelectCategory(opt.id)}
+                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-pill text-xs font-semibold transition-colors ${
+                    selected
+                      ? "bg-navy text-white shadow-soft"
+                      : "bg-white text-ink border border-line hover:border-navy"
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5 text-gold" />
+                  <span>{opt.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
 
@@ -42,11 +108,9 @@ export default function PortfolioSelectorHeader({
         >
           <div>
             <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
-              Project Category
+              Selected Division
             </span>
-            <span className="font-display text-base font-bold text-navy">
-              {activeCategoryMeta.label}
-            </span>
+            <span className="font-display text-base font-bold text-navy">{activeLabel}</span>
           </div>
           <span
             className={`w-8 h-8 rounded-full bg-sand border border-line flex items-center justify-center text-navy transition-transform duration-300 ${
@@ -64,7 +128,7 @@ export default function PortfolioSelectorHeader({
             className="absolute left-0 lg:left-auto lg:right-0 mt-2 w-full sm:w-72 bg-white rounded-card border border-line shadow-lift overflow-hidden p-1.5 space-y-1"
           >
             {PROJECT_CATEGORY_OPTIONS.map((opt) => {
-              const selected = openDropdown === opt.id;
+              const selected = activeCategory === opt.id;
               return (
                 <button
                   key={opt.id}

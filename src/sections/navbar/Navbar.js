@@ -96,53 +96,8 @@ export default function Navbar({ onOpenEnquiry, transparentOverHero = false }) {
               const isActive =
                 link.href === "/" ? router.pathname === "/" : router.pathname.startsWith(link.href);
 
-              if (link.hasDropdown) {
-                return (
-                  <div
-                    key={link.href}
-                    ref={dropdownRef}
-                    className="relative"
-                    onMouseEnter={() => setProjectsDropdownOpen(true)}
-                    onMouseLeave={() => setProjectsDropdownOpen(false)}
-                  >
-                    <div className="flex items-center gap-1">
-                      <Link
-                        href={link.href}
-                        className={`relative py-1.5 text-[13px] 2xl:text-sm font-medium tracking-wide whitespace-nowrap transition-colors duration-300 ${
-                          isActive ? "text-gold" : "text-white/90 hover:text-gold"
-                        }`}
-                      >
-                        {link.label}
-                        <span
-                          className={`absolute bottom-0 left-0 right-0 h-[2px] bg-gold rounded-full transition-transform duration-300 origin-left ${
-                            isActive ? "scale-x-100" : "scale-x-0"
-                          }`}
-                        />
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => setProjectsDropdownOpen((v) => !v)}
-                        aria-label="Toggle projects categories"
-                        aria-expanded={projectsDropdownOpen}
-                        className={`p-0.5 transition-colors ${
-                          isActive ? "text-gold" : "text-white/80 hover:text-gold"
-                        }`}
-                      >
-                        <ChevronDown
-                          className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                            projectsDropdownOpen ? "rotate-180" : ""
-                          }`}
-                        />
-                      </button>
-                    </div>
-                    {projectsDropdownOpen && <ProjectsDropdownMenu />}
-                  </div>
-                );
-              }
-
-              return (
+              const linkEl = (
                 <Link
-                  key={link.href}
                   href={link.href}
                   className={`relative py-1.5 text-[13px] 2xl:text-sm font-medium tracking-wide whitespace-nowrap transition-colors duration-300 ${
                     isActive ? "text-gold" : "text-white/90 hover:text-gold"
@@ -155,6 +110,40 @@ export default function Navbar({ onOpenEnquiry, transparentOverHero = false }) {
                     }`}
                   />
                 </Link>
+              );
+
+              if (!link.hasDropdown) return <span key={link.href}>{linkEl}</span>;
+
+              return (
+                <div
+                  key={link.href}
+                  ref={dropdownRef}
+                  className="relative"
+                  onMouseEnter={() => setProjectsDropdownOpen(true)}
+                  onMouseLeave={() => setProjectsDropdownOpen(false)}
+                >
+                  <div className="flex items-center gap-1">
+                    {linkEl}
+                    <button
+                      type="button"
+                      onClick={() => setProjectsDropdownOpen((v) => !v)}
+                      aria-label="Toggle projects categories"
+                      aria-expanded={projectsDropdownOpen}
+                      className={`p-0.5 transition-colors ${
+                        isActive ? "text-gold" : "text-white/80 hover:text-gold"
+                      }`}
+                    >
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                          projectsDropdownOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                  </div>
+                  {projectsDropdownOpen && (
+                    <ProjectsDropdownMenu onClose={() => setProjectsDropdownOpen(false)} />
+                  )}
+                </div>
               );
             })}
           </nav>

@@ -7,17 +7,25 @@ import ResidentialDivisionPanel from "@/sections/projects/ResidentialDivisionPan
 import PlottingDivisionPanel from "@/sections/projects/PlottingDivisionPanel";
 
 /**
- * Shared 2-project Portfolio Catalog in Dropdown Design Style:
- * 1) Residential: Skywork Gravity (with all 6 ZIP architectural photos + direct project details).
- * 2) Plotting: Skywork Nilakantha in Nilakantheswar, Near Infocity-2.
+ * Shared 2-project Portfolio Catalog with strict exclusive category filtering:
+ * - "residential" -> shows ONLY Skywork Gravity (Residential)
+ * - "plotting" -> shows ONLY Skywork Nilakantha (Plotting)
+ * - "all" -> shows both divisions (collapsible on /projects when no category filter is active)
  */
 export default function ProjectsPortfolioCatalog({
   onOpenEnquiry,
   showHeader = true,
+  allowAll = false,
   initialDivision = "residential",
+  syncUrl = false,
 }) {
   const router = useRouter();
-  const [openDropdown, setOpenDropdown] = useState(
+  const [activeCategory, setActiveCategory] = useState(
+    initialDivision === "plotting" || initialDivision === "all"
+      ? initialDivision
+      : "residential"
+  );
+  const [expandedPanel, setExpandedPanel] = useState(
     initialDivision === "plotting" ? "plotting" : "residential"
   );
   const [menuOpen, setMenuOpen] = useState(false);
@@ -37,11 +45,13 @@ export default function ProjectsPortfolioCatalog({
         ? router.query.category.toLowerCase()
         : "";
     if (queryCat === "plotting" || queryCat === "residential") {
-      setOpenDropdown(queryCat);
-    } else if (typeof window !== "undefined" && window.location.hash === "#plotting") {
-      setOpenDropdown("plotting");
+      setActiveCategory(queryCat);
+      setExpandedPanel(queryCat);
+    } else if (syncUrl) {
+      setActiveCategory(allowAll ? "all" : "residential");
+      setExpandedPanel("residential");
     }
-  }, [router.query?.category, router.asPath]);
+  }, [router.query?.category, router.asPath, syncUrl, allowAll]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -54,18 +64,15 @@ export default function ProjectsPortfolioCatalog({
     return () => document.removeEventListener("mousedown", handleOutside);
   }, [menuOpen]);
 
-  const handleToggleDivision = (id) => {
-    setOpenDropdown((prev) => (prev === id ? null : id));
-  };
-
-  const handleSelectFromMenu = (id) => {
-    setOpenDropdown(id);
+  const handleSelectCategory = (id) => {
+    setActiveCategory(id);
     setMenuOpen(false);
-    if (typeof window !== "undefined") {
-      const target = document.getElementById(`project-dropdown-${id}`);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
+    if (id === "residential" || id === "plotting") {
+      setExpandedPanel(id);
+    }
+    if (syncUrl) {
+      const nextUrl = id === "all" ? "/projects" : `/projects?category=${id}`;
+      router.push(nextUrl, undefined, { shallow: true });
     }
   };
 
@@ -82,37 +89,52 @@ export default function ProjectsPortfolioCatalog({
     setLightboxOpen(true);
   };
 
-  const activeCategoryMeta =
-    PROJECT_CATEGORY_OPTIONS.find((c) => c.id === openDropdown) || PROJECT_CATEGORY_OPTIONS[0];
+  const activeCategoryMeta = PROJECT_CATEGORY_OPTIONS.find((c) => c.id === activeCategory);
+  const activeLabel = activeCategoryMeta ? activeCategoryMeta.label : "All Projects";
+  const showResidential = activeCategory === "all" || activeCategory === "residential";
+  const showPlotting = activeCategory === "all" || activeCategory === "plotting";
 
   return (
     <div className="space-y-8">
       <PortfolioSelectorHeader
         showHeader={showHeader}
-        openDropdown={openDropdown}
+        allowAll={allowAll}
+        activeCategory={activeCategory}
         menuOpen={menuOpen}
         menuRef={menuRef}
-        activeCategoryMeta={activeCategoryMeta}
+        activeLabel={activeLabel}
         onToggleMenu={() => setMenuOpen((prev) => !prev)}
-        onSelectCategory={handleSelectFromMenu}
+        onSelectCategory={handleSelectCategory}
       />
 
       <div className="space-y-5">
-        <ResidentialDivisionPanel
-          isOpen={openDropdown === "residential"}
-          project={residentialProject}
-          onToggle={() => handleToggleDivision("residential")}
-          onOpenLightbox={openPhotoLightbox}
-          onOpenEnquiry={onOpenEnquiry}
-        />
+        {showResidential && (
+          <ResidentialDivisionPanel
+            isOpen={activeCategory === "residential" || expandedPanel === "residential"}
+            project={residentialProject}
+            onToggle={() =>
+              activeCategory === "all"
+                ? setExpandedPanel((prev) => (prev === "residential" ? null : "residential"))
+                : null
+            }
+            onOpenLightbox={openPhotoLightbox}
+            onOpenEnquiry={onOpenEnquiry}
+          />
+        )}
 
-        <PlottingDivisionPanel
-          isOpen={openDropdown === "plotting"}
-          project={plottingProject}
-          onToggle={() => handleToggleDivision("plotting")}
-          onOpenLightbox={openPhotoLightbox}
-          onOpenEnquiry={onOpenEnquiry}
-        />
+        {showPlotting && (
+          <PlottingDivisionPanel
+            isOpen={activeCategory === "plotting" || expandedPanel === "plotting"}
+            project={plottingProject}
+            onToggle={() =>
+              activeCategory === "all"
+                ? setExpandedPanel((prev) => (prev === "plotting" ? null : "plotting"))
+                : null
+            }
+            onOpenLightbox={openPhotoLightbox}
+            onOpenEnquiry={onOpenEnquiry}
+          />
+        )}
       </div>
 
       <LightboxModal
