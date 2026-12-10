@@ -10,8 +10,7 @@ import { COMPANY_INFO } from "@/data/company";
 import { trackEvent } from "@/utils/analytics";
 
 const INITIAL_POPUP_DELAY_MS = 2000;
-const REPEAT_POPUP_GAP_MS = 10000;
-const MAX_AUTO_POPUPS = 3;
+const MAX_AUTO_POPUPS = 1;
 
 export default function Layout({
   children,
@@ -30,7 +29,7 @@ export default function Layout({
   const [selectedProject, setSelectedProject] = useState("");
   const [popupCount, setPopupCount] = useState(0);
 
-  // Pop up EnquiryModal strictly up to 3 times per page refresh (2s initial, 10s gap after close)
+  // Pop up EnquiryModal strictly once per load (2s initial delay)
   useEffect(() => {
     if (typeof window === "undefined" || enquiryOpen) return;
 
@@ -44,8 +43,6 @@ export default function Layout({
       return;
     }
 
-    const delay = currentCount === 0 ? INITIAL_POPUP_DELAY_MS : REPEAT_POPUP_GAP_MS;
-
     const timer = window.setTimeout(() => {
       const latestCount =
         typeof window.__skyworkAutoPopupCount === "number"
@@ -53,17 +50,19 @@ export default function Layout({
           : 0;
       if (window.__skyworkEnquirySubmitted || latestCount >= MAX_AUTO_POPUPS) return;
 
-      const nextCount = latestCount + 1;
-      window.__skyworkAutoPopupCount = nextCount;
-      setPopupCount(nextCount);
+      window.__skyworkAutoPopupCount = 1;
+      setPopupCount(1);
       setEnquiryOpen(true);
-      trackEvent("enquiry_auto_popup", { occurrence: nextCount });
-    }, delay);
+      trackEvent("enquiry_auto_popup", { occurrence: 1 });
+    }, INITIAL_POPUP_DELAY_MS);
 
     return () => window.clearTimeout(timer);
   }, [enquiryOpen, popupCount]);
 
   const handleOpenEnquiry = (projectName = "") => {
+    if (typeof window !== "undefined") {
+      window.__skyworkAutoPopupCount = MAX_AUTO_POPUPS;
+    }
     setSelectedProject(projectName);
     setEnquiryOpen(true);
   };

@@ -105,7 +105,10 @@ export default function EnquiryModalForm({ defaultProject, onClose, onSubmitted 
             <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-gold block">
               Quick Callback Form
             </span>
-            <h4 className="font-display text-xl sm:text-2xl font-semibold text-navy mt-0.5">
+            <h4
+              id="enquiry-modal-heading"
+              className="font-display text-xl sm:text-2xl font-semibold text-navy mt-0.5"
+            >
               Request Call Back or Site Visit
             </h4>
           </div>
