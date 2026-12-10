@@ -4,11 +4,11 @@ export const SESSION_COOKIE_NAME = "skywork_owner_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24; // 24 hours
 
 function getExpectedPassword() {
-  return process.env.OWNER_PORTAL_PASSWORD || "";
+  return String(process.env.OWNER_PORTAL_PASSWORD || "").trim();
 }
 
 export function getExpectedUsername() {
-  return process.env.OWNER_PORTAL_USERNAME || "owner";
+  return String(process.env.OWNER_PORTAL_USERNAME || "owner").trim() || "owner";
 }
 
 function getSigningSecret() {
@@ -32,9 +32,9 @@ export function verifyOwnerCredentials(username, password) {
 
   const userOk = safeEqualString(
     String(username || expectedUser).trim().toLowerCase(),
-    expectedUser.trim().toLowerCase()
+    expectedUser.toLowerCase()
   );
-  const passOk = safeEqualString(String(password), expectedPass);
+  const passOk = safeEqualString(String(password).trim(), expectedPass);
   return userOk && passOk;
 }
 
