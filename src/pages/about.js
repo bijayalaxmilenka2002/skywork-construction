@@ -25,7 +25,12 @@ export default function AboutPage() {
             currentLabel="About"
             eyebrow="About Us"
             title="Residential Duplexes & Plotted Layouts in Bhubaneswar"
-            description={COMPANY_INFO.whoAreWe}
+            description="Built in Bhubaneswar from our IRC Village office with clear land titles and itemized pricing."
+            highlights={[
+              "N1/102, IRC Village",
+              "Skywork Gravity · Gohira Chak",
+              "Skywork Nilakantha · Nilakantheswar",
+            ]}
             compact={false}
           />
 
