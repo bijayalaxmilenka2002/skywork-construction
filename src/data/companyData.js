@@ -26,7 +26,7 @@ export {
   RESIDENTIAL_SHOWCASE_PHOTOS,
   GALLERY_ITEMS,
 } from "./gallery";
-export { CONTACT_FAQS } from "./faqs";
+export { CONTACT_FAQS, ENQUIRY_INFO_OPTIONS } from "./faqs";
 export {
   NAV_LINKS,
   PROJECT_CATEGORY_NAV,

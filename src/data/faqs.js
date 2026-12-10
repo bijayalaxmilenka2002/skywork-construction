@@ -2,7 +2,41 @@ import { COMPANY_INFO } from "./company";
 
 /**
  * @typedef {{ q: string, a: string }} FaqItem
+ * @typedef {{ id: string, label: string, sampleQuery: string }} EnquiryInfoOption
  */
+
+/** @type {EnquiryInfoOption[]} */
+export const ENQUIRY_INFO_OPTIONS = [
+  {
+    id: "skywork-gravity-pricing",
+    label: "Skywork Gravity — Pricing, Floor Plans & Visit (Gohira Chak)",
+    sampleQuery:
+      "Please share 2+2 BHK duplex villa pricing, availability, and floor plans for Skywork Gravity.",
+  },
+  {
+    id: "skywork-nilakantha-plots",
+    label: "Skywork Nilakantha — Plot Sizes & Pricing (Nilakantheswar)",
+    sampleQuery:
+      "I would like plot availability and rate details for 30'×52' and 40'×52' plots at Skywork Nilakantha.",
+  },
+  {
+    id: "loan-legal-docs",
+    label: "ORERA, Land Title & Home Loan Assistance",
+    sampleQuery:
+      "Please share ORERA / clear-title documentation details and eligible bank financing options.",
+  },
+  {
+    id: "weekend-visit",
+    label: "Guided Site Visit Appointment",
+    sampleQuery:
+      "I would like to schedule a guided site visit with your Bhubaneswar advisory desk.",
+  },
+  {
+    id: "custom",
+    label: "Other / Write Your Own Query",
+    sampleQuery: "",
+  },
+];
 
 /** @type {FaqItem[]} */
 export const CONTACT_FAQS = [
