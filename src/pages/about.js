@@ -40,10 +40,10 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div data-clip-lift className="lg:col-span-6 relative aspect-[16/10] rounded-card overflow-hidden bg-navy shadow-soft border border-line">
                 <img
-                  src="/images/optimized/skywork-gravity-villa.webp"
-                  alt="Skywork Gravity residential architecture in Bhubaneswar"
+                  src="/images/optimized/sky-greens.webp"
+                  alt="Skywork Gravity illuminated clubhouse and luxury duplex facade"
                   width={1600}
-                  height={758}
+                  height={901}
                   loading="lazy"
                   className="w-full h-full object-cover object-center"
                 />
