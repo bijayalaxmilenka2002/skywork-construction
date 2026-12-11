@@ -91,9 +91,9 @@ export const COMPANY_INFO = {
   address: "N1/102, IRC Village, Bhubaneswar - 751015, Odisha",
   officeLocation: "N1/102, IRC Village, Bhubaneswar",
   // Single verified phone number used consistently across the entire website
-  phone: "+91 99388 05566",
+  phone: "+91 99381 90456",
   phonePlaceholderNote: "",
-  whatsapp: "919938805566",
+  whatsapp: "919938190456",
   email: "support@skyworkconstruction.com",
   reraNumber: "ORERA Details on Request",
   googleReviewsUrl:
