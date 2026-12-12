@@ -2,6 +2,7 @@ import fs from "fs/promises";
 import path from "path";
 import { BLOG_POSTS } from "@/data/blogData";
 import { GALLERY_PROJECT_GROUPS } from "@/data/gallery";
+import { getMongoDb, getMongoUri } from "@/lib/mongoClient";
 
 const STORE_KEYS = {
   enquiries: "skywork:portal:enquiries",
@@ -52,6 +53,7 @@ function getKvConfig() {
 }
 
 export async function getStorageMode() {
+  if (getMongoUri()) return "mongodb";
   if (getKvConfig()) return "cloud-kv";
   if (process.env.VERCEL) return "ephemeral-tmp";
   return "local-file";
@@ -140,11 +142,43 @@ async function writeCollection(name, items) {
   return items;
 }
 
+async function readMongoState(key, fallback) {
+  const db = await getMongoDb();
+  const doc = await db.collection("portal_state").findOne(
+    { key },
+    { projection: { _id: 0, items: 1 } }
+  );
+  return Array.isArray(doc?.items) ? doc.items : fallback();
+}
+
+async function writeMongoState(key, items) {
+  const db = await getMongoDb();
+  await db.collection("portal_state").updateOne(
+    { key },
+    { $set: { key, items, updatedAt: new Date().toISOString() } },
+    { upsert: true }
+  );
+  return items;
+}
+
 export async function getEnquiries() {
+  if (getMongoUri()) {
+    const db = await getMongoDb();
+    return db
+      .collection("enquiries")
+      .find({}, { projection: { _id: 0 } })
+      .sort({ createdAt: -1 })
+      .toArray();
+  }
   return readCollection("enquiries", () => []);
 }
 
 export async function addEnquiry(entry) {
+  if (getMongoUri()) {
+    const db = await getMongoDb();
+    await db.collection("enquiries").insertOne({ ...entry });
+    return entry;
+  }
   const list = await getEnquiries();
   const next = [entry, ...list];
   await writeCollection("enquiries", next);
@@ -152,6 +186,15 @@ export async function addEnquiry(entry) {
 }
 
 export async function updateEnquiry(id, patch) {
+  if (getMongoUri()) {
+    const db = await getMongoDb();
+    const res = await db.collection("enquiries").findOneAndUpdate(
+      { id },
+      { $set: { ...patch, updatedAt: new Date().toISOString() } },
+      { returnDocument: "after", projection: { _id: 0 } }
+    );
+    return res?.value !== undefined ? res.value : res;
+  }
   const list = await getEnquiries();
   let updatedItem = null;
   const next = list.map((item) => {
@@ -169,6 +212,11 @@ export async function updateEnquiry(id, patch) {
 }
 
 export async function deleteEnquiry(id) {
+  if (getMongoUri()) {
+    const db = await getMongoDb();
+    const res = await db.collection("enquiries").deleteOne({ id });
+    return res.deletedCount > 0;
+  }
   const list = await getEnquiries();
   const next = list.filter((item) => item.id !== id);
   if (next.length === list.length) return false;
@@ -177,17 +225,29 @@ export async function deleteEnquiry(id) {
 }
 
 export async function getBlogPosts() {
+  if (getMongoUri()) {
+    return readMongoState("blog", () => BLOG_POSTS);
+  }
   return readCollection("blog", () => BLOG_POSTS);
 }
 
 export async function saveBlogPosts(posts) {
+  if (getMongoUri()) {
+    return writeMongoState("blog", posts);
+  }
   return writeCollection("blog", posts);
 }
 
 export async function getGalleryGroups() {
+  if (getMongoUri()) {
+    return readMongoState("gallery", () => GALLERY_PROJECT_GROUPS);
+  }
   return readCollection("gallery", () => GALLERY_PROJECT_GROUPS);
 }
 
 export async function saveGalleryGroups(groups) {
+  if (getMongoUri()) {
+    return writeMongoState("gallery", groups);
+  }
   return writeCollection("gallery", groups);
 }
