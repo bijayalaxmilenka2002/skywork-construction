@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, BookOpen, ExternalLink, Image as ImageIcon, Inbox, LogOut } from "lucide-react";
 import SeoHead from "@/components/seo/SeoHead";
@@ -60,11 +60,11 @@ export default function OwnerPortalPage({
   const [blogPosts, setBlogPosts] = useState(initialBlogPosts);
   const [galleryGroups, setGalleryGroups] = useState(initialGalleryGroups);
 
-  const loadProtectedData = async () => {
+  const loadProtectedData = useCallback(async () => {
     const [enqRes, blogRes, galRes] = await Promise.all([
-      fetch("/api/owner/enquiries"),
-      fetch("/api/blog"),
-      fetch("/api/gallery"),
+      fetch("/api/owner/enquiries", { cache: "no-store" }),
+      fetch("/api/blog", { cache: "no-store" }),
+      fetch("/api/gallery", { cache: "no-store" }),
     ]);
     if (enqRes.ok) {
       const data = await enqRes.json();
@@ -79,7 +79,13 @@ export default function OwnerPortalPage({
       setGalleryGroups(data.groups || []);
     }
     setAuthenticated(true);
-  };
+  }, []);
+
+  useEffect(() => {
+    if (initialAuth) {
+      loadProtectedData();
+    }
+  }, [initialAuth, loadProtectedData]);
 
   const handleLogout = async () => {
     await fetch("/api/owner/logout", { method: "POST" });

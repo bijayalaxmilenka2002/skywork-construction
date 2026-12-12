@@ -12,6 +12,13 @@ const STORE_KEYS = {
 const LOCAL_FILE = path.join(process.cwd(), "data", "portal-store.json");
 const TMP_FILE = path.join("/tmp", "skywork-portal-store.json");
 
+function getMemoryStore() {
+  if (!globalThis.__skyworkPortalMemory) {
+    globalThis.__skyworkPortalMemory = {};
+  }
+  return globalThis.__skyworkPortalMemory;
+}
+
 function getKvConfig() {
   const directPairs = [
     ["KV_REST_API_URL", "KV_REST_API_TOKEN"],
@@ -26,10 +33,10 @@ function getKvConfig() {
     }
   }
 
-  // Support custom Vercel Storage prefixes (e.g. SKYWORK_KV_REST_API_URL / *_REST_API_URL)
+  // Support any custom Vercel Storage REST prefix (e.g. *_KV_REST_API_URL, *_REST_API_URL)
   const urlEnvKey = Object.keys(process.env).find(
     (k) =>
-      (k.endsWith("_KV_REST_API_URL") || k.endsWith("_REDIS_REST_API_URL")) &&
+      k.endsWith("_REST_API_URL") &&
       String(process.env[k] || "").trim().startsWith("http")
   );
   if (urlEnvKey) {
@@ -82,24 +89,33 @@ async function kvSet(key, value) {
 }
 
 async function readLocalStore() {
+  const mem = getMemoryStore();
   for (const target of [LOCAL_FILE, TMP_FILE]) {
     try {
       const raw = await fs.readFile(target, "utf8");
-      return JSON.parse(raw);
+      const parsed = JSON.parse(raw);
+      Object.assign(mem, parsed);
+      return parsed;
     } catch {
       // try next store location
     }
   }
-  return {};
+  return mem;
 }
 
 async function writeLocalStore(data) {
+  const mem = getMemoryStore();
+  Object.assign(mem, data);
   const payload = JSON.stringify(data, null, 2);
   try {
     await fs.mkdir(path.dirname(LOCAL_FILE), { recursive: true });
     await fs.writeFile(LOCAL_FILE, payload, "utf8");
   } catch {
-    await fs.writeFile(TMP_FILE, payload, "utf8");
+    try {
+      await fs.writeFile(TMP_FILE, payload, "utf8");
+    } catch {
+      // ignore read-only /tmp errors, memory store already updated
+    }
   }
 }
 

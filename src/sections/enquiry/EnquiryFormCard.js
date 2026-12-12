@@ -59,6 +59,21 @@ export default function EnquiryFormCard() {
       location: "enquiry_section",
       project: formData.project,
     });
+    if (!submitted && !formData.website && formData.fullName.trim() && validateIndianPhone(formData.phone)) {
+      fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        keepalive: true,
+        body: JSON.stringify({
+          fullName: formData.fullName,
+          phone: formData.phone,
+          topic: `${formData.project} (WhatsApp)`,
+          query: `WhatsApp enquiry initiated for ${formData.project}`,
+          source: "enquiry_section_whatsapp",
+          website: formData.website,
+        }),
+      }).catch(() => {});
+    }
     const text = encodeURIComponent(
       `Hello Sky Work Construction!\nName: ${formData.fullName || "Prospective Buyer"}\nProject: ${
         formData.project

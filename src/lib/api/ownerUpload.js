@@ -3,14 +3,6 @@ import fs from "fs/promises";
 import path from "path";
 import { verifyOwnerRequest } from "@/lib/ownerAuth";
 
-export const config = {
-  api: {
-    bodyParser: {
-      sizeLimit: "6mb",
-    },
-  },
-};
-
 const EXT_MAP = {
   "image/jpeg": "jpg",
   "image/jpg": "jpg",

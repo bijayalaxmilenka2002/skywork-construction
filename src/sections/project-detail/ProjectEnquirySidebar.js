@@ -66,6 +66,21 @@ export default function ProjectEnquirySidebar({ project, onOpenBrochure }) {
       location: "project_detail",
       project: project.name,
     });
+    if (!submitted && !formState.website && formState.name.trim() && validateIndianPhone(formState.phone)) {
+      fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        keepalive: true,
+        body: JSON.stringify({
+          fullName: formState.name,
+          phone: formState.phone,
+          topic: `${project.name} (WhatsApp)`,
+          query: `WhatsApp enquiry from ${project.name} page`,
+          source: "project_detail_whatsapp",
+          website: formState.website,
+        }),
+      }).catch(() => {});
+    }
     const text = encodeURIComponent(
       `Hello Sky Work Construction! I would like to book a site visit for ${
         project.name

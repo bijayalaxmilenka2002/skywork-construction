@@ -93,6 +93,21 @@ export default function EnquiryModalForm({ defaultProject, onClose, onSubmitted 
 
   const handleWhatsApp = () => {
     trackEvent("whatsapp_click", { location: "enquiry_modal", topic: activeTopic.label });
+    if (!isSubmitted && !formData.website && formData.fullName.trim() && validateIndianPhone(formData.phone)) {
+      fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        keepalive: true,
+        body: JSON.stringify({
+          fullName: formData.fullName,
+          phone: formData.phone,
+          topic: `${activeTopic.label} (WhatsApp)`,
+          query: formData.query,
+          source: "enquiry_modal_whatsapp",
+          website: formData.website,
+        }),
+      }).catch(() => {});
+    }
     const text = encodeURIComponent(
       `Hello Sky Work Construction!\nRequest: ${activeTopic.label}\nQuery: ${formData.query || "Please share full details"}\nName: ${formData.fullName || "Enquirer"}\nPhone: ${formData.phone || "Not provided"}`
     );
