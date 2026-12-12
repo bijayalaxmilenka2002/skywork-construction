@@ -148,8 +148,11 @@ export default function OwnerPortalPage({
           {storageMode === "ephemeral-tmp" && (
             <div className="bg-white border border-gold/50 rounded-card p-4 flex items-start gap-3 text-xs text-navy shadow-soft">
               <AlertTriangle className="w-4 h-4 text-gold shrink-0 mt-0.5" />
-              <div>
-                <strong>Vercel Persistent Database Not Connected Yet:</strong> Queries and CMS changes are temporarily saved in serverless memory (`/tmp`). Add <code className="bg-sand px-1 rounded border border-line">UPSTASH_REDIS_REST_URL</code> + <code className="bg-sand px-1 rounded border border-line">UPSTASH_REDIS_REST_TOKEN</code> (or Vercel KV env vars) in Vercel Settings to persist permanently across all deployments and visitors.
+              <div className="space-y-1">
+                <strong>Database Required to Receive Client Queries on Vercel:</strong>
+                <p className="text-ink leading-relaxed">
+                  Without a shared database, Vercel runs client forms and the Owner Portal in separate serverless memory containers, so visitor queries cannot be read here. Connect a free <strong>Upstash Redis</strong> database under <strong>Vercel Dashboard → Storage → Create Database → Upstash Redis</strong>, then click <strong>Redeploy</strong>.
+                </p>
               </div>
             </div>
           )}

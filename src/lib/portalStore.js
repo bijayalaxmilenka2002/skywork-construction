@@ -13,9 +13,35 @@ const LOCAL_FILE = path.join(process.cwd(), "data", "portal-store.json");
 const TMP_FILE = path.join("/tmp", "skywork-portal-store.json");
 
 function getKvConfig() {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
-  return url && token ? { url: url.replace(/\/$/, ""), token } : null;
+  const directPairs = [
+    ["KV_REST_API_URL", "KV_REST_API_TOKEN"],
+    ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"],
+  ];
+
+  for (const [urlKey, tokenKey] of directPairs) {
+    const url = String(process.env[urlKey] || "").trim();
+    const token = String(process.env[tokenKey] || "").trim();
+    if (url && token) {
+      return { url: url.replace(/\/$/, ""), token };
+    }
+  }
+
+  // Support custom Vercel Storage prefixes (e.g. SKYWORK_KV_REST_API_URL / *_REST_API_URL)
+  const urlEnvKey = Object.keys(process.env).find(
+    (k) =>
+      (k.endsWith("_KV_REST_API_URL") || k.endsWith("_REDIS_REST_API_URL")) &&
+      String(process.env[k] || "").trim().startsWith("http")
+  );
+  if (urlEnvKey) {
+    const tokenEnvKey = urlEnvKey.replace(/_URL$/, "_TOKEN");
+    const url = String(process.env[urlEnvKey] || "").trim();
+    const token = String(process.env[tokenEnvKey] || "").trim();
+    if (url && token) {
+      return { url: url.replace(/\/$/, ""), token };
+    }
+  }
+
+  return null;
 }
 
 export async function getStorageMode() {
@@ -34,19 +60,23 @@ async function kvGet(key) {
   if (!res.ok) throw new Error(`KV read failed (${res.status})`);
   const json = await res.json();
   if (json.result === null || json.result === undefined) return null;
-  return typeof json.result === "string" ? JSON.parse(json.result) : json.result;
+  let parsed = typeof json.result === "string" ? JSON.parse(json.result) : json.result;
+  if (typeof parsed === "string") {
+    parsed = JSON.parse(parsed);
+  }
+  return parsed;
 }
 
 async function kvSet(key, value) {
   const cfg = getKvConfig();
   if (!cfg) return;
-  const res = await fetch(`${cfg.url}/set/${encodeURIComponent(key)}`, {
+  const res = await fetch(cfg.url, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${cfg.token}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(JSON.stringify(value)),
+    body: JSON.stringify(["SET", key, JSON.stringify(value)]),
   });
   if (!res.ok) throw new Error(`KV write failed (${res.status})`);
 }

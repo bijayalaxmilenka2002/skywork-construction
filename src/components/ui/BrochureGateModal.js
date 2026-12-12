@@ -54,6 +54,18 @@ export default function BrochureGateModal({
     }
 
     trackEvent("brochure_download", { project: projectName });
+    fetch("/api/enquiries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fullName: name.trim(),
+        phone: phone.trim(),
+        topic: `${projectName} Brochure`,
+        query: `Requested PDF brochure download for ${projectName}.`,
+        source: "brochure_download",
+        website: honeypot,
+      }),
+    }).catch(() => {});
     setUnlocked(true);
     window.open(brochureUrl, "_blank", "noopener,noreferrer");
   };

@@ -4,6 +4,7 @@ import { deleteEnquiry, getEnquiries, updateEnquiry } from "@/lib/portalStore";
 const VALID_STATUSES = new Set(["new", "contacted", "scheduled", "closed"]);
 
 export default async function handler(req, res) {
+  res.setHeader("Cache-Control", "no-store, max-age=0");
   const session = verifyOwnerRequest(req);
   if (!session) {
     return res.status(401).json({ error: "Unauthorized. Owner sign-in required." });

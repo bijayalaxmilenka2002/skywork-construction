@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Search } from "lucide-react";
+import { RefreshCw, Search } from "lucide-react";
 import QueryCard from "./QueryCard";
 
 export default function QueriesManager({ enquiries, onChange }) {
@@ -7,7 +7,23 @@ export default function QueriesManager({ enquiries, onChange }) {
   const [search, setSearch] = useState("");
   const [notesDraft, setNotesDraft] = useState({});
   const [busyId, setBusyId] = useState("");
+  const [refreshing, setRefreshing] = useState(false);
   const [feedback, setFeedback] = useState("");
+
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    setFeedback("");
+    try {
+      const res = await fetch("/api/owner/enquiries", { cache: "no-store" });
+      const json = await res.json();
+      if (res.ok && Array.isArray(json.enquiries)) {
+        onChange(json.enquiries);
+        setFeedback("Synced latest client queries.");
+      }
+    } finally {
+      setRefreshing(false);
+    }
+  };
 
   const counts = {
     all: enquiries.length,
@@ -122,15 +138,26 @@ export default function QueriesManager({ enquiries, onChange }) {
           ))}
         </div>
 
-        <div className="relative w-full lg:w-72">
-          <Search className="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search name, phone, query..."
-            className="w-full pl-9 pr-3.5 py-2 rounded-pill border border-line bg-sand/50 text-xs text-ink focus:outline-none focus:border-navy"
-          />
+        <div className="flex items-center gap-2 w-full lg:w-auto">
+          <div className="relative flex-1 lg:w-72">
+            <Search className="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search name, phone, query..."
+              className="w-full pl-9 pr-3.5 py-2 rounded-pill border border-line bg-sand/50 text-xs text-ink focus:outline-none focus:border-navy"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={handleRefresh}
+            disabled={refreshing}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-pill border border-line bg-sand hover:border-navy text-xs font-semibold text-navy shrink-0"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`} />
+            <span>Refresh</span>
+          </button>
         </div>
       </div>
 
